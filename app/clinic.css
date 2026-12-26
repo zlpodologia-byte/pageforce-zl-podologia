@@ -702,11 +702,6 @@ body:has(.clinic, .clinic-header) {
   font-size: clamp(44px, 4.6vw, 76px);
   color: var(--pine);
 }
-.clinic-service > section:first-child > div:last-child {
-  border: 0;
-  box-shadow: none;
-  border-radius: 150px 14px 14px 14px;
-}
 .clinic-service > section:first-child p {
   line-height: 1.5;
 }
@@ -818,11 +813,7 @@ body:has(.clinic, .clinic-header) {
     gap: 24px;
     padding-block: 32px;
   }
-  .clinic-service > section:first-child > div:last-child {
-    min-height: 315px;
-    border-radius: 80px 12px 12px 12px;
-  }
-  .clinic-service > section:first-child p {
+  .clinic-service > section:first-child .guide-note {
     margin-block: 10px 0;
   }
   .clinic-service h1 {

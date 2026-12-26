@@ -1,3 +1,5 @@
+import { GuideHero } from "./GuideHero";
+import { ZlFooterSection } from "./ZlFooterSection";
 import { ZlClinicHeader } from "./ZlClinicHeader";
 import { ZlCookieBanner } from "./ZlCookieBanner";
 import Image from "next/image";
@@ -13,10 +15,7 @@ import type {
   ZlSeoLandingPageDefinition,
   ZlSeoRelatedLink,
 } from "@/components/zl-podologia/zlSeoLandingTypes";
-import {
-  buildWhatsappLink,
-  zlLinks,
-} from "@/components/zl-podologia/zlPodologiaContent";
+import { buildWhatsappLink } from "@/components/zl-podologia/zlPodologiaContent";
 
 export function ZlSeoLandingPage({
   page,
@@ -34,7 +33,7 @@ export function ZlSeoLandingPage({
         className="clinic-service min-h-screen bg-[#F8F7F4] text-[#26302B]"
         data-service-view={analyticsService}
       >
-        <HeroSection page={page} whatsappHref={whatsappHref} />
+        <GuideHero page={page} whatsappHref={whatsappHref} />
         <ZlCookieBanner />
         {["reflexologia_podal", "massagem_relaxante_pes"].includes(analyticsService) && (
           <section className="clinic-wellness clinic-width">
@@ -48,13 +47,13 @@ export function ZlSeoLandingPage({
             </dl>
           </section>
         )}
-        <section className="border-y border-[#E4E0D8] bg-white">
+        <section id="orientacoes" className="border-y border-[#E4E0D8] bg-white">
           <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-2 md:px-8">
             <Checklist checklist={page.primaryChecklist} />
             <Checklist checklist={page.secondaryChecklist} />
           </div>
         </section>
-        <section className="mx-auto max-w-6xl px-5 py-16 md:px-8">
+        <section id="etapas" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
           <SectionHeader
             eyebrow="Como funciona"
             title="Atendimento com leitura do caso e orientação clara"
@@ -82,74 +81,14 @@ export function ZlSeoLandingPage({
         <ProofSection page={page} />
         <FaqSection page={page} whatsappHref={whatsappHref} />
       </main>
+      <ZlFooterSection />
     </>
-  );
-}
-
-function HeroSection({
-  page,
-  whatsappHref,
-}: {
-  page: ZlSeoLandingPageDefinition;
-  whatsappHref: string;
-}) {
-  return (
-    <section className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-16 pt-8 md:grid-cols-[1.05fr_0.95fr] md:px-8 md:pb-20 md:pt-12">
-      <div className="flex flex-col justify-center">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6B46]">
-          {page.eyebrow}
-        </p>
-        <h1 className="max-w-2xl text-4xl font-semibold tracking-[-0.02em] text-[#14211A] md:text-6xl">
-          {page.h1}
-        </h1>
-        <p className="mt-6 max-w-xl text-base leading-8 text-[#4B5650] md:text-lg">
-          {page.intro}
-        </p>
-        <div className="clinic-tariff mt-8 grid gap-3 text-sm text-[#26302B] sm:grid-cols-2">
-          {page.prices.map((price) => (
-            <PriceCard
-              key={price.label}
-              label={price.label}
-              value={price.value}
-            />
-          ))}
-        </div>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row" data-cta-placement="hero">
-          <ZlPrimaryLink
-            href={whatsappHref}
-            label={page.ctaLabel}
-            icon={<ZlWhatsappIcon />}
-          />
-          <ZlSecondaryLink
-            href={page.routeHref ?? zlLinks.maps}
-            label="Ver rota"
-            icon={<ZlPinIcon />}
-          />
-        </div>
-        <p className="clinic-time">Terça a sexta, 9h às 16h · Sábado, 9h às 12h</p>
-        <p className="mt-5 max-w-xl text-sm leading-6 text-[#6B746F]">
-          {page.locationNote}
-        </p>
-      </div>
-      <div className="relative min-h-[420px] overflow-hidden rounded-[28px] border border-[#E4E0D8] bg-white shadow-[0_24px_70px_rgba(38,48,43,0.12)]">
-        <Image
-          src={page.heroImage}
-          quality={78}
-          alt={page.heroAlt}
-          fill
-          loading="eager"
-          fetchPriority="high"
-          sizes="(min-width: 768px) 46vw, 100vw"
-          className="object-cover"
-        />
-      </div>
-    </section>
   );
 }
 
 function ProofSection({ page }: { page: ZlSeoLandingPageDefinition }) {
   return (
-    <section className="bg-[#EEF2EC]">
+    <section className="guide-proof bg-[#EEF2EC]">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-[0.92fr_1.08fr] md:px-8">
         <div className="relative min-h-[360px] overflow-hidden rounded-[24px] border border-[#D9DAD7] bg-white">
           <Image
@@ -166,6 +105,11 @@ function ProofSection({ page }: { page: ZlSeoLandingPageDefinition }) {
             title={page.proof.title}
             body={page.proof.body}
           />
+          {page.routeHref && (
+            <div className="guide-route">
+              <ZlSecondaryLink href={page.routeHref} label="Traçar rota até a clínica" icon={<ZlPinIcon />} />
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -180,7 +124,7 @@ function FaqSection({
   whatsappHref: string;
 }) {
   return (
-    <section className="mx-auto max-w-6xl px-5 py-16 md:px-8">
+    <section id="perguntas" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
       <SectionHeader
         eyebrow="Dúvidas rápidas"
         title="FAQ"
@@ -211,7 +155,7 @@ function FaqSection({
       {page.relatedLinks?.length ? (
         <ZlRelatedLinks links={page.relatedLinks} />
       ) : null}
-      <div className="mt-10 rounded-[26px] border border-[#D9DAD7] bg-[#14211A] p-6 text-white md:flex md:items-center md:justify-between">
+      <div className="guide-contact mt-10 rounded-[26px] border border-[#D9DAD7] bg-[#14211A] p-6 text-white md:flex md:items-center md:justify-between">
         <div>
           <h2 className="text-xl font-semibold">Quer orientação da ZL?</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-white/72">
@@ -266,16 +210,6 @@ export function ZlRelatedLinks({
         ))}
       </div>
     </nav>
-  );
-}
-
-function PriceCard({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-[18px] border border-[#E4E0D8] bg-white p-4">
-      <p className="text-lg font-semibold text-[#14211A]">
-        {label}: {value}
-      </p>
-    </div>
   );
 }
 

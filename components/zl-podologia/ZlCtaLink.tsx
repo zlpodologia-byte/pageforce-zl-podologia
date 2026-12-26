@@ -26,6 +26,7 @@ export function ZlPrimaryLink({ href, label, icon, tone = "whatsapp" }: ZlCtaLin
 
   return (
     <Link
+      prefetch={false}
       href={href}
       target="_blank"
       rel="noreferrer"
@@ -48,6 +49,7 @@ export function ZlPrimaryLink({ href, label, icon, tone = "whatsapp" }: ZlCtaLin
 export function ZlSecondaryLink({ href, label, icon }: ZlCtaLinkProps) {
   return (
     <Link
+      prefetch={false}
       href={href}
       target="_blank"
       rel="noreferrer"

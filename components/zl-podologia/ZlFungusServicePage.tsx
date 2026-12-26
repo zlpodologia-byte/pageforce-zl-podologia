@@ -1,12 +1,12 @@
+import { GuideHero } from "./GuideHero";
+import { ZlFooterSection } from "./ZlFooterSection";
 import { ZlClinicHeader } from "./ZlClinicHeader";
 import { ZlCookieBanner } from "./ZlCookieBanner";
 import Image from "next/image";
 import { ZlAnalytics } from "@/components/zl-podologia/ZlAnalytics";
 import { ZlRelatedLinks } from "@/components/zl-podologia/ZlSeoLandingPage";
 import {
-  ZlPinIcon,
   ZlPrimaryLink,
-  ZlSecondaryLink,
   ZlWhatsappIcon,
 } from "@/components/zl-podologia/ZlCtaLink";
 import {
@@ -21,7 +21,6 @@ import {
   zlFungusSignals,
   zlFungusSteps,
 } from "@/components/zl-podologia/zlFungusServiceContent";
-import { zlLinks } from "@/components/zl-podologia/zlPodologiaContent";
 
 export function ZlFungusServicePage() {
   return (
@@ -29,9 +28,21 @@ export function ZlFungusServicePage() {
       <ZlAnalytics />
       <ZlClinicHeader />
       <main data-service-view="fungus" className="clinic-service min-h-screen bg-[#F8F7F4] text-[#26302B]">
-        <HeroSection />
+        <GuideHero
+          whatsappHref={ZL_FUNGUS_WHATSAPP_HREF}
+          page={{
+            eyebrow: "Onicomicose com acompanhamento",
+            h1: "Fungo na unha em Fortaleza",
+            intro: "O tratamento de fungos custa R$ 100 por unha, por sessão. Já o protocolo avançado é cobrado por sessão. Confirme a indicação e o número de unhas antes de marcar.",
+            prices: zlFungusPrices,
+            ctaLabel: "Avaliar meu caso",
+            locationNote: "ZL Podologia fica na Parquelândia, na Av. Bezerra de Menezes, 2203, Sala 5, Galeria José Bernardo. Onicomicose não é tratamento de sessão única; a evolução depende do caso e da continuidade.",
+            heroImage: ZL_FUNGUS_HERO_IMAGE,
+            heroAlt: "Atendimento podológico para fungo na unha na ZL Podologia Fortaleza",
+          }}
+        />
         <ZlCookieBanner />
-        <section className="border-y border-[#E4E0D8] bg-white">
+        <section id="orientacoes" className="border-y border-[#E4E0D8] bg-white">
           <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-2 md:px-8">
             <Checklist title="Sinais comuns" items={zlFungusSignals} />
             <Checklist
@@ -42,7 +53,7 @@ export function ZlFungusServicePage() {
             />
           </div>
         </section>
-        <section className="mx-auto max-w-6xl px-5 py-16 md:px-8">
+        <section id="etapas" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
           <SectionHeader
             eyebrow="Protocolo"
             title="Fungo na unha pede constância, não promessa rápida"
@@ -70,70 +81,14 @@ export function ZlFungusServicePage() {
         <CaseSection />
         <FaqSection />
       </main>
+      <ZlFooterSection />
     </>
-  );
-}
-
-function HeroSection() {
-  return (
-    <section className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-16 pt-8 md:grid-cols-[1.05fr_0.95fr] md:px-8 md:pb-20 md:pt-12">
-      <div className="flex flex-col justify-center">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6B46]">
-          Onicomicose com acompanhamento
-        </p>
-        <h1 className="max-w-2xl text-4xl font-semibold tracking-[-0.02em] text-[#14211A] md:text-6xl">
-          Fungo na unha em Fortaleza
-        </h1>
-        <p className="mt-6 max-w-xl text-base leading-8 text-[#4B5650] md:text-lg">
-          O tratamento de fungos custa R$ 100 por unha, por sessão. Já o protocolo
-          avançado é cobrado por sessão. Confirme a indicação e o número de unhas antes de marcar.
-        </p>
-        <div className="clinic-tariff mt-8 grid gap-3 text-sm text-[#26302B] sm:grid-cols-2">
-          {zlFungusPrices.map((price) => (
-            <PriceCard
-              key={price.label}
-              label={price.label}
-              value={price.value}
-            />
-          ))}
-        </div>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row" data-cta-placement="hero">
-          <ZlPrimaryLink
-            href={ZL_FUNGUS_WHATSAPP_HREF}
-            label="Avaliar meu caso"
-            icon={<ZlWhatsappIcon />}
-          />
-          <ZlSecondaryLink
-            href={zlLinks.maps}
-            label="Ver rota"
-            icon={<ZlPinIcon />}
-          />
-        </div>
-        <p className="clinic-time">Terça a sexta, 9h às 16h · Sábado, 9h às 12h</p>
-        <p className="mt-5 max-w-xl text-sm leading-6 text-[#6B746F]">
-          ZL Podologia fica na Parquelândia, na Av. Bezerra de Menezes, 2203,
-          Sala 5, Galeria José Bernardo. Onicomicose não é tratamento de sessão
-          única; a evolução depende do caso e da continuidade.
-        </p>
-      </div>
-      <div className="relative min-h-[420px] overflow-hidden rounded-[28px] border border-[#E4E0D8] bg-white shadow-[0_24px_70px_rgba(38,48,43,0.12)]">
-        <Image
-          src={ZL_FUNGUS_HERO_IMAGE}
-          alt="Atendimento podológico para fungo na unha na ZL Podologia Fortaleza"
-          fill
-          loading="eager"
-          fetchPriority="high"
-          sizes="(min-width: 768px) 46vw, 100vw"
-          className="object-cover"
-        />
-      </div>
-    </section>
   );
 }
 
 function CaseSection() {
   return (
-    <section className="bg-[#EEF2EC]">
+    <section className="guide-proof bg-[#EEF2EC]">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-[1fr_1fr] md:px-8">
         <div className="grid grid-cols-2 gap-3">
           <CaseImage
@@ -164,7 +119,7 @@ function CaseSection() {
 
 function FaqSection() {
   return (
-    <section className="mx-auto max-w-6xl px-5 py-16 md:px-8">
+    <section id="perguntas" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
       <SectionHeader
         eyebrow="Dúvidas rápidas"
         title="FAQ sobre onicomicose"
@@ -193,7 +148,7 @@ function FaqSection() {
         ))}
       </div>
       <ZlRelatedLinks links={zlFungusRelatedLinks} />
-      <div className="mt-10 rounded-[26px] border border-[#D9DAD7] bg-[#14211A] p-6 text-white md:flex md:items-center md:justify-between">
+      <div className="guide-contact mt-10 rounded-[26px] border border-[#D9DAD7] bg-[#14211A] p-6 text-white md:flex md:items-center md:justify-between">
         <div>
           <h2 className="text-xl font-semibold">
             Quer saber se sua unha parece fungo?
@@ -203,7 +158,7 @@ function FaqSection() {
             melhor próximo passo pelo WhatsApp.
           </p>
         </div>
-        <div className="mt-6 md:mt-0">
+        <div className="mt-6 md:mt-0" data-cta-placement="faq_end">
           <ZlPrimaryLink
             href={ZL_FUNGUS_WHATSAPP_HREF}
             label="Chamar a ZL"
@@ -224,18 +179,8 @@ function CaseImage({ src, alt }: { src: string; alt: string }) {
         alt={alt}
         fill
         sizes="(min-width: 768px) 24vw, 48vw"
-        className="object-cover"
+        className="object-contain"
       />
-    </div>
-  );
-}
-
-function PriceCard({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-[18px] border border-[#E4E0D8] bg-white p-4">
-      <p className="text-lg font-semibold text-[#14211A]">
-        {label}: {value}
-      </p>
     </div>
   );
 }

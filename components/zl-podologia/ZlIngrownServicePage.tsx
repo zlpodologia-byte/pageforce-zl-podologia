@@ -1,12 +1,12 @@
+import { GuideHero } from "./GuideHero";
+import { ZlFooterSection } from "./ZlFooterSection";
 import { ZlClinicHeader } from "./ZlClinicHeader";
 import { ZlCookieBanner } from "./ZlCookieBanner";
 import Image from "next/image";
 import { ZlAnalytics } from "@/components/zl-podologia/ZlAnalytics";
 import { ZlRelatedLinks } from "@/components/zl-podologia/ZlSeoLandingPage";
 import {
-  ZlPinIcon,
   ZlPrimaryLink,
-  ZlSecondaryLink,
   ZlWhatsappIcon,
 } from "@/components/zl-podologia/ZlCtaLink";
 import {
@@ -20,7 +20,6 @@ import {
   zlIngrownRelatedLinks,
   zlIngrownSteps,
 } from "@/components/zl-podologia/zlIngrownServiceContent";
-import { zlLinks } from "@/components/zl-podologia/zlPodologiaContent";
 
 export function ZlIngrownServicePage() {
   return (
@@ -28,9 +27,21 @@ export function ZlIngrownServicePage() {
       <ZlAnalytics />
       <ZlClinicHeader />
       <main data-service-view="ingrown" className="clinic-service min-h-screen bg-[#F8F7F4] text-[#26302B]">
-        <HeroSection />
+        <GuideHero
+          whatsappHref={ZL_INGROWN_WHATSAPP_HREF}
+          page={{
+            eyebrow: "Podologia clínica na Parquelândia",
+            h1: "Unha encravada em Fortaleza",
+            intro: "Quanto custa tratar a unha encravada? O preço varia conforme o grau. A podóloga confirma o valor na avaliação presencial. Consulte a próxima vaga e as condições de retorno pelo WhatsApp.",
+            prices: zlIngrownPrices,
+            ctaLabel: "Consultar horários",
+            locationNote: "ZL Podologia fica na Parquelândia, na Av. Bezerra de Menezes, 2203, Sala 5, Galeria José Bernardo. O atendimento não substitui avaliação médica quando há sinais de alerta.",
+            heroImage: ZL_INGROWN_HERO_IMAGE,
+            heroAlt: "Podóloga da ZL Podologia em atendimento para unha encravada",
+          }}
+        />
         <ZlCookieBanner />
-        <section className="border-y border-[#E4E0D8] bg-white">
+        <section id="orientacoes" className="border-y border-[#E4E0D8] bg-white">
           <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-2 md:px-8">
             <Checklist
               title="Quando procurar podologia"
@@ -44,7 +55,7 @@ export function ZlIngrownServicePage() {
             />
           </div>
         </section>
-        <section className="mx-auto max-w-6xl px-5 py-16 md:px-8">
+        <section id="etapas" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
           <SectionHeader
             eyebrow="Como funciona"
             title="Atendimento com triagem, alívio e continuidade"
@@ -72,70 +83,14 @@ export function ZlIngrownServicePage() {
         <CaseSection />
         <FaqSection />
       </main>
+      <ZlFooterSection />
     </>
-  );
-}
-
-function HeroSection() {
-  return (
-    <section className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-16 pt-8 md:grid-cols-[1.05fr_0.95fr] md:px-8 md:pb-20 md:pt-12">
-      <div className="flex flex-col justify-center">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6B46]">
-          Podologia clínica na Parquelândia
-        </p>
-        <h1 className="max-w-2xl text-4xl font-semibold tracking-[-0.02em] text-[#14211A] md:text-6xl">
-          Unha encravada em Fortaleza
-        </h1>
-        <p className="mt-6 max-w-xl text-base leading-8 text-[#4B5650] md:text-lg">
-          Quanto custa tratar a unha encravada? O preço varia conforme o grau.
-          A podóloga confirma o valor na avaliação presencial. Consulte a próxima vaga e as condições de retorno pelo WhatsApp.
-        </p>
-        <div className="clinic-tariff mt-8 grid gap-3 text-sm text-[#26302B] sm:grid-cols-2">
-          {zlIngrownPrices.map((price) => (
-            <PriceCard
-              key={price.label}
-              label={price.label}
-              value={price.value}
-            />
-          ))}
-        </div>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row" data-cta-placement="hero">
-          <ZlPrimaryLink
-            href={ZL_INGROWN_WHATSAPP_HREF}
-            label="Consultar horários"
-            icon={<ZlWhatsappIcon />}
-          />
-          <ZlSecondaryLink
-            href={zlLinks.maps}
-            label="Ver rota"
-            icon={<ZlPinIcon />}
-          />
-        </div>
-        <p className="clinic-time">Terça a sexta, 9h às 16h · Sábado, 9h às 12h</p>
-        <p className="mt-5 max-w-xl text-sm leading-6 text-[#6B746F]">
-          ZL Podologia fica na Parquelândia, na Av. Bezerra de Menezes, 2203,
-          Sala 5, Galeria José Bernardo. O atendimento não substitui avaliação
-          médica quando há sinais de alerta.
-        </p>
-      </div>
-      <div className="relative min-h-[420px] overflow-hidden rounded-[28px] border border-[#E4E0D8] bg-white shadow-[0_24px_70px_rgba(38,48,43,0.12)]">
-        <Image
-          src={ZL_INGROWN_HERO_IMAGE}
-          alt="Podóloga da ZL Podologia em atendimento para unha encravada"
-          fill
-          loading="eager"
-          fetchPriority="high"
-          sizes="(min-width: 768px) 46vw, 100vw"
-          className="object-cover"
-        />
-      </div>
-    </section>
   );
 }
 
 function CaseSection() {
   return (
-    <section className="bg-[#EEF2EC]">
+    <section className="guide-proof bg-[#EEF2EC]">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-[0.92fr_1.08fr] md:px-8">
         <div className="relative min-h-[360px] overflow-hidden rounded-[24px] border border-[#D9DAD7] bg-white">
           <Image
@@ -143,7 +98,7 @@ function CaseSection() {
             alt="Resultado com bandagem após atendimento de unha encravada"
             fill
             sizes="(min-width: 768px) 42vw, 100vw"
-            className="object-cover"
+            className="object-contain"
           />
         </div>
         <div className="flex flex-col justify-center">
@@ -166,7 +121,7 @@ function CaseSection() {
 
 function FaqSection() {
   return (
-    <section className="mx-auto max-w-6xl px-5 py-16 md:px-8">
+    <section id="perguntas" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
       <SectionHeader
         eyebrow="Dúvidas rápidas"
         title="FAQ de unha encravada"
@@ -195,7 +150,7 @@ function FaqSection() {
         ))}
       </div>
       <ZlRelatedLinks links={zlIngrownRelatedLinks} />
-      <div className="mt-10 rounded-[26px] border border-[#D9DAD7] bg-[#14211A] p-6 text-white md:flex md:items-center md:justify-between">
+      <div className="guide-contact mt-10 rounded-[26px] border border-[#D9DAD7] bg-[#14211A] p-6 text-white md:flex md:items-center md:justify-between">
         <div>
           <h2 className="text-xl font-semibold">
             Quer avaliar se seu caso é podologia?
@@ -205,7 +160,7 @@ function FaqSection() {
             alerta, a orientação será procurar avaliação médica.
           </p>
         </div>
-        <div className="mt-6 md:mt-0">
+        <div className="mt-6 md:mt-0" data-cta-placement="faq_end">
           <ZlPrimaryLink
             href={ZL_INGROWN_WHATSAPP_HREF}
             label="Chamar a ZL"
@@ -215,16 +170,6 @@ function FaqSection() {
         </div>
       </div>
     </section>
-  );
-}
-
-function PriceCard({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-[18px] border border-[#E4E0D8] bg-white p-4">
-      <p className="text-lg font-semibold text-[#14211A]">
-        {label}: {value}
-      </p>
-    </div>
   );
 }
 

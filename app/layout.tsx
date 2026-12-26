@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./clinic.css";
 import "./editorial.css";
+import "./guide.css";
 import { display, sans } from "@/lib/fonts";
 import {
   DEFAULT_OG_IMAGE_PATH,

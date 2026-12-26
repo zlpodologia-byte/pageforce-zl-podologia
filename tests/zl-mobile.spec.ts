@@ -290,3 +290,37 @@ test("clinic copy remains visible without hydration", async ({
     await page.close();
   }
 });
+
+test("guides keep local navigation, booking and neighborhood directions", async ({ page }) => {
+  const requests: string[] = [];
+  await page.route("**/api/wa?*", (route) => {
+    requests.push(route.request().url());
+    return route.fulfill({ status: 204 });
+  });
+  const guides = PUBLIC_STATIC_ROUTES.filter(
+    (path) => path !== "/" && path !== "/politica-de-imagens",
+  );
+  for (const path of guides) {
+    await page.goto(path);
+    const hero = page.locator('[data-cta-placement="hero"] a');
+    const booking = await hero.first().getAttribute("href");
+    expect(booking).toContain("/api/wa?");
+    const index = page.locator(".guide-index");
+    await expect(index.locator("a").last()).toHaveAttribute("href", booking!);
+    await expect(page.locator('[data-cta-placement="faq_end"] a')).toHaveAttribute("href", booking!);
+    if (path.startsWith("/podologia-")) {
+      const route = await hero.last().getAttribute("href");
+      expect(route).toContain("origin=");
+      await expect(page.locator(".guide-route a")).toHaveAttribute("href", route!);
+    }
+    for (const id of ["orientacoes", "etapas", "perguntas"]) {
+      await index.locator(`a[href="#${id}"]`).click();
+      const heading = page.locator(`#${id} h2`).first();
+      await expect(heading).toBeInViewport();
+      expect(await heading.evaluate((el) => el.getBoundingClientRect().top))
+        .toBeGreaterThanOrEqual(await index.evaluate((el) => el.getBoundingClientRect().bottom));
+    }
+    await expect(page.locator("footer [data-zl-seo-footer-links]")).toBeVisible();
+  }
+  expect(requests).toEqual([]);
+});
