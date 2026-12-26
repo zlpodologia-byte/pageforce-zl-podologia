@@ -1,34 +1,60 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { ZlCookieBanner } from "./ZlCookieBanner";
-import { ZlAnalytics, trackZlEvent } from "./ZlAnalytics";
-import { ZlClinicHeader } from "./ZlClinicHeader";
-import { ZlWhatsappIcon, ZlPinIcon } from "./ZlCtaLink";
-import { ZlMobileStickyCta } from "./ZlLandingSections";
+import { useCallback, useState } from "react";
+import { Reveal } from "@/components/reveal/Reveal";
+import {
+  ZlAnalytics,
+  trackZlEvent,
+} from "@/components/zl-podologia/ZlAnalytics";
+import { ZlCookieBanner } from "@/components/zl-podologia/ZlCookieBanner";
+import { ZlPinIcon, ZlWhatsappIcon } from "@/components/zl-podologia/ZlCtaLink";
+import { ZlIngrownStoryteller } from "@/components/zl-podologia/ZlIngrownStoryteller";
+import {
+  ZlFaqSection,
+  ZlFinalCtaSection,
+  ZlMobileStickyCta,
+} from "@/components/zl-podologia/ZlLandingSections";
+import { ZlCasesSection } from "@/components/zl-podologia/ZlCasesSection";
 import {
   ZlAmbienteSection,
   ZlBiosafetySection,
   ZlDiagnosticQuiz,
-} from "./ZlNewSections";
-import { ZlIngrownStoryteller } from "./ZlIngrownStoryteller";
-import { ZlCasesSection } from "./ZlCasesSection";
-import { ZlServiceExplorer } from "./ZlServiceExplorer";
-import { ZlFooterSection } from "./ZlFooterSection";
-import { zlSeoServiceLinks, zlSeoNeighborhoodLinks } from "./zlSeoClusterLinks";
+  ZlHeroJourneySection,
+} from "@/components/zl-podologia/ZlNewSections";
+import { ZlTeamSection } from "@/components/zl-podologia/ZlTeamSection";
+import {
+  ZlDecisionGuideSection,
+  ZlLegitimacySection,
+} from "@/components/zl-podologia/ZlTopFlowSections";
+import { ZlValueSection } from "@/components/zl-podologia/ZlValueSection";
+
+import { ZlSeoClusterSection } from "@/components/zl-podologia/ZlSeoClusterSection";
+import { ZlServiceExplorer } from "@/components/zl-podologia/ZlServiceExplorer";
+import { ZlSmoothScroll } from "@/components/zl-podologia/ZlSmoothScroll";
+import { BodyText } from "@/components/zl-podologia/system";
+import {
+  ZL_MAIN_SERVICE_IDS,
+  zlHeroMicroReview,
+  zlHeroProof,
+  zlLinks,
+  type ZlServiceId,
+} from "@/components/zl-podologia/zlPodologiaContent";
+import { ZlFooterSection } from "@/components/zl-podologia/ZlFooterSection";
+import { ZlOpenStatus } from "@/components/zl-podologia/ZlOpenStatus";
+
+const DEFAULT_SERVICE_ID: ZlServiceId = ZL_MAIN_SERVICE_IDS[0];
+
+import { Botanical } from "./Botanical";
+import { ZlClinicHeader } from "./ZlClinicHeader";
 import {
   ZL_GOOGLE_RATING,
   ZL_GOOGLE_REVIEW_COUNT,
-  zlLinks,
-  zlFaq,
   zlLocation,
   zlPricing,
   zlProfessionals,
-  zlTestimonials,
   buildWhatsappLink,
 } from "./zlPodologiaContent";
-
 const photos = [
   {
     src: zlProfessionals[0].photo.src,
@@ -143,6 +169,7 @@ function Hero() {
         </div>
         <div className="clinic-art">
           <Portrait />
+          <Botanical />
           <svg
             className="clinic-sprig"
             aria-hidden="true"
@@ -281,152 +308,394 @@ function PriceGuide() {
   );
 }
 
-function Clinic() {
-  return (
-    <section id="equipe" className="clinic-team">
-      <div className="clinic-width clinic-block clinic-columns">
-        <Image
-          src="/zl-podologia/social/edited-pro/ambiente/sala-wide-institucional-pro.jpg"
-          width={900}
-            quality={78}
-          height={760}
-          sizes="(max-width: 760px) 100vw, 45vw"
-          alt="Interior da sala da ZL Podologia na Galeria José Bernardo"
-        />
-        <div>
-          <p className="clinic-kicker">A clínica</p>
-          <h2>
-            Quem cuida <em>dos seus pés</em>
-          </h2>
-          {zlProfessionals.map((person) => (
-            <details key={person.name}>
-              <summary>
-                {person.name} · {person.role}
-              </summary>
-              <p>{person.bio}</p>
-            </details>
-          ))}
-          <blockquote>
-            “{zlTestimonials[2].body}”
-            <cite>{zlTestimonials[2].firstName} · Google</cite>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Guides() {
-  return (
-    <section
-      className="clinic-width clinic-block"
-      id="cuidados-podologicos-fortaleza"
-      data-zl-home-seo-cluster
-    >
-      <div className="clinic-columns" id="duvidas">
-        <div>
-          <p className="clinic-kicker">Antes de agendar</p>
-          <h2>
-            Dúvidas <em>frequentes</em>
-          </h2>
-          <p>Escolha um assunto para saber como funciona a primeira visita.</p>
-        </div>
-        <div>
-          {zlFaq.map(({ q, a }) => (
-            <details key={q}>
-              <summary data-zl-faq-question>{q}</summary>
-              <p data-zl-faq-answer>{a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-      <div className="clinic-guides">
-        <h3>Guias de atendimento</h3>
-        <nav aria-label="Cuidados podológicos">
-          {zlSeoServiceLinks.map((item) => (
-            <a href={item.href} key={item.href}>
-              {item.shortLabel}
-            </a>
-          ))}
-        </nav>
-        <h3>Como chegar à Parquelândia</h3>
-        <p>
-          Atendemos na Galeria José Bernardo, em Fortaleza. Selecione o bairro
-          de onde você sai.
-        </p>
-        <nav aria-label="Bairros de origem">
-          {zlSeoNeighborhoodLinks.map((item) => (
-            <a href={item.href} key={item.href}>
-              {item.shortLabel}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </section>
-  );
-}
-
 export function ZlPodologiaLanding() {
+  // Lifted state: Symptom grid picks a service, ServiceExplorer reads it.
+  const [activeServiceId, setActiveServiceId] =
+    useState<ZlServiceId>(DEFAULT_SERVICE_ID);
+
+  const handlePickSymptom = useCallback((serviceId: ZlServiceId) => {
+    setActiveServiceId(serviceId);
+    if (typeof window !== "undefined") {
+      const el = document.getElementById("servicos");
+      if (el) {
+        el.scrollIntoView({
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+          block: "start",
+        });
+      }
+    }
+  }, []);
+
   return (
     <div id="top" className="clinic">
+      <ZlSmoothScroll />
+      <div className="zl-grain" aria-hidden="true" />
       <ZlAnalytics />
       <ZlClinicHeader home />
       <main>
         <Hero />
         <ZlCookieBanner />
+        <div className="clinic-width">
+          <ZlHeroDecisionBand onPick={handlePickSymptom} />
+          <nav aria-label="Explore a clínica" className="clinic-index">
+            <a href="#servicos">Serviços</a>
+            <a href="#storyteller-encravada">Tratamentos</a>
+            <a href="#biosseguranca">Biossegurança</a>
+            <a href="#ambiente">Ambiente</a>
+            <a href="#equipe">Equipe</a>
+            <a href="#quiz">Para você</a>
+            <a href="#fechar">Contato</a>
+          </nav>
+        </div>
         <PriceGuide />
-        <Clinic />
-        <section className="clinic-more">
-          <h2 className="clinic-width">
-            Conheça o <em>atendimento</em>
-          </h2>
-          <details>
-            <summary>Ajuda para escolher um atendimento</summary>
-            <ZlDiagnosticQuiz />
-          </details>
-          <details>
-            <summary>Tratamentos e procedimentos</summary>
-            <ZlServiceExplorer />
-          </details>
-          <details>
-            <summary>Higiene e segurança</summary>
-            <ZlBiosafetySection />
-          </details>
-          <details>
-            <summary>Conheça o espaço</summary>
-            <ZlAmbienteSection />
-          </details>
-          <details>
-            <summary>Unha encravada e outros casos da clínica</summary>
-            <ZlIngrownStoryteller />
-            <ZlCasesSection />
-          </details>
+        <section className="clinic-width clinic-block">
+          <div className="clinic-columns">
+            <div>
+              <p className="clinic-kicker">Atendimento clínico · Fortaleza</p>
+              <h2>
+                Tratamento especializado para a <em>saúde dos seus pés.</em>
+              </h2>
+              <p>
+                Atendimento delicado e real. Precisa de um encaixe hoje?
+                Consulte a disponibilidade antes de sair.
+              </p>
+              <ZlOpenStatus variant="inline" />
+            </div>
+            <div>
+              <BodyText
+                as="p"
+                size="md"
+                className="mt-6 max-w-[38ch] text-[0.96rem] leading-[1.62] text-[#6F746F] sm:text-[1rem]"
+              >
+                Podologia clínica especializada em onicocriptose, onicomicose,
+                podoprofilaxia, órtese ungueal, laserterapia, verruga plantar,
+                tungíase e reflexologia podal. Avaliação clínica no atendimento,
+                procedimentos seguros e acompanhamento orientado, com foco na
+                saúde dos pés.
+              </BodyText>
+
+              <Reveal
+                as="figure"
+                delay={180}
+                className="mt-7 max-w-[48ch] border-l border-[#0F6B46]/70 pl-5"
+              >
+                <blockquote
+                  className="text-[0.92rem] italic leading-[1.55] text-[#6F746F]"
+                  style={{ fontFamily: "var(--font-display)", fontWeight: 400 }}
+                >
+                  &ldquo;{zlHeroMicroReview.quote}&rdquo;
+                </blockquote>
+                <figcaption className="mt-2 text-[0.74rem] uppercase tracking-[0.18em] text-[#6F746F]">
+                  - {zlHeroMicroReview.author}, {zlHeroMicroReview.source}
+                </figcaption>
+              </Reveal>
+            </div>
+          </div>{" "}
+          <div className="mt-7 grid gap-5 border-t border-[#D9DAD7] pt-5 sm:grid-cols-3">
+            {zlHeroProof.map((item, idx) => (
+              <Reveal key={item.label} as="div" delay={220 + idx * 40}>
+                <p className="text-[0.62rem] uppercase tracking-[0.26em] text-[#6F746F]">
+                  {item.label}
+                </p>
+                <p
+                  className="mt-2 text-[clamp(1.5rem,2.4vw,2.1rem)] leading-none tracking-[-0.02em] text-[#26302B]"
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontWeight: 400,
+                  }}
+                >
+                  {item.value}
+                </p>
+                <p className="mt-2 text-[0.84rem] leading-[1.55] text-[#6F746F]">
+                  {item.caption}
+                </p>
+              </Reveal>
+            ))}
+          </div>
         </section>
-        <Guides />
-        <section id="fechar" className="clinic-closing">
-          <p className="clinic-kicker">Atendimento com hora marcada</p>
-          <h2>
-            Vamos encontrar <em>um horário?</em>
-          </h2>
-          <p>{zlLocation.hours}</p>
-          <a
-            className="clinic-book"
-            href={zlLinks.whatsappFinalCta}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackZlEvent("wa_click", { source: "cta_final" })}
-          >
-            <ZlWhatsappIcon /> Consultar horários
-          </a>
-        </section>
+        <ZlLegitimacySection />
+        <ZlDecisionGuideSection
+          activeId={activeServiceId}
+          onPick={handlePickSymptom}
+        />
+        <ZlServiceExplorer
+          activeId={activeServiceId}
+          onChange={setActiveServiceId}
+        />
+        <ZlIngrownStoryteller />
+        <ZlBiosafetySection />
+        <ZlAmbienteSection />
+        <ZlTeamSection />
+        <ZlHeroJourneySection />
+        <ZlCasesSection />
+        <ZlValueSection />
+        <ZlSeoClusterSection />
+        <ZlDiagnosticQuiz />
+        <div id="duvidas">
+          <ZlFaqSection />
+        </div>
+        <ZlFinalCtaSection />
       </main>
+      <ZlProjectCredits />
       <ZlFooterSection />
-      <div className="clinic-credits">
-        Desenvolvimento por{" "}
-        <a href="https://yuriqueiroz.com.br/sobre">Yuri Queiroz</a> · Estratégia
-        digital por <a href="https://pageforce.com.br/sobre/">PageForce</a>
-      </div>
       <ZlMobileStickyCta />
     </div>
+  );
+}
+function ZlProjectCredits() {
+  return (
+    <section
+      aria-labelledby="zl-project-credits-title"
+      className="border-t border-[#D9DAD7] bg-[#EFEAE4] px-5 py-8 sm:px-8 sm:py-9 lg:px-14 lg:py-10"
+    >
+      <div className="mx-auto max-w-[1180px]">
+        <div className="flex flex-col gap-5 rounded-[1rem] border border-white/15 bg-[#091116] px-5 py-5 text-[#FFFDF8] shadow-[0_18px_48px_rgba(9,17,22,0.18)] sm:px-7 sm:py-6 md:flex-row md:items-center md:justify-between md:gap-8">
+          <div className="max-w-[54rem]">
+            <p className="text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-[#9FAEAA]">
+              Quem respondeu pela entrega
+            </p>
+            <h2
+              id="zl-project-credits-title"
+              className="mt-2 text-[clamp(1.45rem,2.6vw,2rem)] leading-tight text-[#FFFDF8]"
+              style={{ fontFamily: "var(--font-display)", fontWeight: 400 }}
+            >
+              Este site tem nome e responsável.
+            </h2>
+            <p className="mt-2 max-w-[58ch] text-[0.84rem] leading-relaxed text-white/75 sm:text-[0.9rem]">
+              Yuri Queiroz, da PageForce, conduziu o desenvolvimento deste site.
+              A PageForce respondeu pela estratégia digital e pela presença
+              online.
+            </p>
+          </div>
+
+          <div className="flex shrink-0 flex-col gap-2 sm:flex-row md:flex-col lg:flex-row">
+            <a
+              href="https://yuriqueiroz.com.br/sobre"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Conheça Yuri Queiroz"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-white/30 px-4 py-3 text-sm font-semibold text-[#FFFDF8] outline-none transition hover:border-white focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-[#091116]"
+            >
+              Yuri Queiroz <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://pageforce.com.br/sobre/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Conheça a PageForce"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-3 text-sm font-bold text-[#092415] outline-none transition hover:bg-[#36DF78] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#091116]"
+            >
+              Conheça a PageForce <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+const heroDecisionItems: readonly {
+  label: string;
+  body: string;
+  serviceId?: ZlServiceId;
+  href: string;
+  icon: "pain" | "fungus" | "care" | "whatsapp";
+}[] = [
+  {
+    label: "Estou com dor",
+    body: "Unha encravada, inflamação ou dor ao calçar.",
+    serviceId: "ingrown",
+    href: "#servicos",
+    icon: "pain",
+  },
+  {
+    label: "Quero tratar fungos",
+    body: "Unha amarelada, grossa, frágil ou com odor.",
+    serviceId: "fungus",
+    href: "#servicos",
+    icon: "fungus",
+  },
+  {
+    label: "Quero manutenção",
+    body: "Limpeza e prevenção para manter os pés saudáveis.",
+    serviceId: "podoprofilaxia",
+    href: "#servicos",
+    icon: "care",
+  },
+  {
+    label: "Falar no WhatsApp",
+    body: "Explique a queixa e receba direcionamento.",
+    href: zlLinks.whatsapp,
+    icon: "whatsapp",
+  },
+];
+
+function ZlHeroDecisionBand({
+  onPick,
+  variant = "wide",
+  className = "",
+}: {
+  onPick: (serviceId: ZlServiceId) => void;
+  variant?: "inline" | "wide";
+  className?: string;
+}) {
+  const isInline = variant === "inline";
+  const wrapperClassName = isInline
+    ? "mt-5 overflow-hidden rounded-[0.75rem] border border-[#D9DAD7] bg-[#D9DAD7] shadow-[0_16px_38px_rgba(23,79,63,0.045)]"
+    : "mt-9 overflow-hidden border-y border-[#D9DAD7] bg-white/72 shadow-[0_18px_50px_rgba(23,79,63,0.05)] backdrop-blur-sm";
+  const gridClassName = isInline
+    ? "grid grid-cols-2 gap-px"
+    : "grid divide-y divide-[#D9DAD7] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4";
+  const serviceLinkClassName = isInline
+    ? "group flex min-h-[4.85rem] items-center gap-3 bg-white/84 px-3 py-3 text-left transition-colors duration-300 hover:bg-[#F8F7F4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0F6B46]"
+    : "group flex min-h-[6.25rem] items-center gap-3 px-4 py-4 text-left transition-colors duration-300 hover:bg-[#F8F7F4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0F6B46] sm:px-5";
+  const whatsappLinkClassName = isInline
+    ? "group flex min-h-[4.85rem] items-center gap-3 bg-[#174F3F] px-3 py-3 text-left text-white transition-colors duration-300 hover:bg-[#0F6B46] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+    : "group flex min-h-[6.25rem] items-center gap-3 bg-[#174F3F] px-4 py-4 text-left text-white transition-colors duration-300 hover:bg-[#0F6B46] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white sm:px-5";
+  const serviceBodyClassName = isInline
+    ? "mt-1 hidden text-[0.72rem] leading-[1.38] text-[#6F746F] min-[520px]:block"
+    : "mt-1 block text-[0.72rem] leading-[1.38] text-[#6F746F]";
+  const whatsappBodyClassName = isInline
+    ? "mt-1 hidden text-[0.72rem] leading-[1.38] text-white/72 min-[520px]:block"
+    : "mt-1 block text-[0.72rem] leading-[1.38] text-white/72";
+
+  return (
+    <nav
+      aria-label="Atalhos para direcionar o atendimento"
+      className={`${wrapperClassName} ${className}`}
+    >
+      <div className={gridClassName}>
+        {heroDecisionItems.map((item) => {
+          const serviceId = item.serviceId;
+          const content = (
+            <>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.45rem] border border-[#D9DAD7] bg-[#F8F7F4] text-[#0F6B46]">
+                <ZlHeroDecisionIcon kind={item.icon} />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[0.78rem] font-medium leading-[1.18] text-[#26302B]">
+                  {item.label}
+                </span>
+                <span className={serviceBodyClassName}>{item.body}</span>
+              </span>
+            </>
+          );
+
+          if (serviceId) {
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onPick(serviceId);
+                  trackZlEvent("service_select", {
+                    source: "hero_decision_band",
+                    service: serviceId,
+                  });
+                }}
+                className={serviceLinkClassName}
+              >
+                {content}
+              </a>
+            );
+          }
+
+          return (
+            <a
+              key={item.label}
+              href={item.href}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() =>
+                trackZlEvent("wa_click", { source: "hero_decision_band" })
+              }
+              className={whatsappLinkClassName}
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.45rem] border border-white/20 bg-white/10 text-white">
+                <ZlHeroDecisionIcon kind={item.icon} />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[0.78rem] font-medium leading-[1.18]">
+                  {item.label}
+                </span>
+                <span className={whatsappBodyClassName}>{item.body}</span>
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
+function ZlHeroDecisionIcon({
+  kind,
+}: {
+  kind: "pain" | "fungus" | "care" | "whatsapp";
+}) {
+  if (kind === "whatsapp") return <ZlWhatsappIcon />;
+
+  if (kind === "fungus") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        className="h-4 w-4"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 4.2c3.4 1.7 5.1 4.2 5.1 7.2 0 3.4-2.2 6.1-5.1 8.4-2.9-2.3-5.1-5-5.1-8.4 0-3 1.7-5.5 5.1-7.2Z"
+          stroke="currentColor"
+          strokeWidth="1.7"
+        />
+        <path
+          d="M9.3 12.2h5.4M10.3 15h3.4"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
+  if (kind === "care") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        className="h-4 w-4"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 5.2v13.6M5.2 12h13.6"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M7.4 7.4c2.6-2.6 6.8-2.6 9.2 0 2.6 2.6 2.6 6.8 0 9.2-2.4 2.6-6.6 2.6-9.2 0-2.6-2.4-2.6-6.6 0-9.2Z"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden="true">
+      <path
+        d="M8.5 4.4c2.6 1.2 4.2 3.3 4.2 6.1v2.1c0 2.4 1.3 3.5 3.3 3.5h.5c1.4 0 2.3.9 2.3 2.1 0 1.1-.8 1.9-2.1 1.9h-2.3c-3.9 0-7.1-3-7.1-7V7.3c0-1.5.4-2.4 1.2-2.9Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M10.3 8.4h.1M10.4 11.2h.1M11 14h.1"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }

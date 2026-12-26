@@ -1,7 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { PUBLIC_STATIC_ROUTES } from "../lib/site";
 
-test.use({ viewport: { width: 390, height: 844 }, contextOptions: { reducedMotion: "reduce" } });
+test.use({
+  viewport: { width: 390, height: 844 },
+  contextOptions: { reducedMotion: "reduce" },
+});
 
 test("mobile navigation and booking stay accessible", async ({ page }) => {
   await page.goto("/");
@@ -92,4 +95,49 @@ test("no horizontal overflow on the 14 public routes", async ({ page }) => {
       ).toBeLessThanOrEqual(width);
     }
   }
+});
+
+test("homepage preserves the full clinic journey and service shortcuts", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByText("Recusar", { exact: true }).click();
+  for (const id of [
+    "servicos",
+    "storyteller-encravada",
+    "biosseguranca",
+    "ambiente",
+    "equipe",
+    "cuidados-podologicos-fortaleza",
+    "quiz",
+    "duvidas",
+    "fechar",
+    "zl-project-credits-title",
+  ]) {
+    await expect(page.locator("#" + id)).toBeVisible();
+  }
+  await expect(page.locator(".clinic-botanical")).not.toHaveAttribute(
+    "data-ready",
+    "true",
+  );
+  const links = page.locator('nav[aria-label^="Atalhos"] a');
+  for (const [i, service] of [
+    "ingrown",
+    "fungus",
+    "podoprofilaxia",
+  ].entries()) {
+    await links.nth(i).click();
+    await expect(
+      page.locator("#panel-" + service + "-atendimento"),
+    ).toBeVisible();
+    await expect(page.locator("#servicos")).toBeInViewport();
+  }
+  await page.route("https://www.google.com/maps**", (route) =>
+    route.fulfill({ body: "map" }),
+  );
+  await expect(page.locator("#zl-map iframe")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Carregar mapa do Google aqui" })
+    .click();
+  await expect(page.locator("#zl-map iframe")).toBeVisible();
 });

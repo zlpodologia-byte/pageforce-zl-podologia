@@ -8,15 +8,17 @@ Na pasta do clone, execute os comandos abaixo. Use npm.cmd ci somente se as depe
 
     npm.cmd ci
     npm.cmd run build
-    npm.cmd run start -- --hostname 127.0.0.1 --port 3264
+    npm.cmd run start -- --hostname 127.0.0.1 --port 3265
 
-O endereço da versão nova é http://127.0.0.1:3264/ e o da anterior é http://127.0.0.1:3261/. Para reiniciar a antiga, use o comando de start em work/antes com a porta 3261.
+O endereço da versão nova é http://127.0.0.1:3265/ e o da anterior é http://127.0.0.1:3261/. Para reiniciar a antiga, use o comando de start em work/antes com a porta 3261.
 
 ## Conferência da clínica
 
+- Confira o ramo em Three.js na primeira foto, a alternativa estática com movimento reduzido e os atalhos para os três serviços. As seções originais aparecem na sequência da página. O mapa do Google só carrega ao tocar no botão do rodapé.
+
 - Na primeira tela, confira a foto de Zucarina, a grafia de Jannié e os horários. O número de avaliações é uma fotografia do Maps de 26/12/2026, atualizado na constante ZL_GOOGLE_REVIEW_COUNT.
 - Em /#precos confira as faixas da unha encravada, o valor por unha e por sessão para fungos, o cartão de R$ 105 informado na página de podoprofilaxia e o combinado de R$ 180. Confirmar com a responsável antes da publicação. A inclusão de retorno depende do caso e precisa de confirmação.
-- Confira as páginas de bem-estar, o quiz em Conheça o atendimento, os links de mapa por bairro, o WhatsApp e a política de imagens. Os botões externos são reais. Para revisar o texto, não é necessário enviar a mensagem.
+- Confira as páginas de bem-estar, o quiz em /#quiz, os links de mapa por bairro, o WhatsApp e a política de imagens. Os botões externos são reais. Para revisar o texto, não é necessário enviar a mensagem.
 - A clínica continua tendo uma unidade na Parquelândia. As rotas de bairro usam o centro aproximado de cada bairro como origem e as coordenadas existentes da clínica como destino.
 - A prévia não carrega Google Analytics nem Vercel Analytics. O rastreamento do navegador depende de consentimento. Confirmar consentimento e eventos no domínio oficial depois de um deploy autorizado. Cliques e visitas não são agendamentos.
 - A agenda em docs/agenda-zl.html fica fora das rotas públicas. Use uma única cópia, no mesmo navegador. Registre apenas totais e exporte cada revisão. O preenchimento é manual, sem sincronização com o WhatsApp ou com o GA4.
@@ -32,7 +34,7 @@ O endereço da versão nova é http://127.0.0.1:3264/ e o da anterior é http://
     npm.cmd run check:sacred-catalog
     npx.cmd playwright test tests/zl-mobile.spec.ts tests/zl-seo-public.spec.ts
 
-O teste HTTP pressupõe build pronto e porta 3017 livre. O Playwright padrão do repositório usa a porta 3001 e Chromium. Para a aferição local de produção foi usado Chrome com um arquivo de configuração externo apontando à porta 3264.
+O teste HTTP pressupõe build pronto e porta 3017 livre. O Playwright padrão do repositório usa a porta 3001 e Chromium. Para a aferição local de produção foi usado Chrome com um arquivo de configuração externo apontando à porta 3265.
 
 ## Depois da aprovação
 

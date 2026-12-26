@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { trackZlEvent } from "@/components/zl-podologia/ZlAnalytics";
@@ -22,6 +23,10 @@ import {
 } from "@/components/zl-podologia/zlSeoClusterLinks";
 
 export function ZlFooterSection() {
+  const [showMap, setShowMap] = useState(false);
+  const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(
+    `${zlLocation.streetAddress}, ${zlLocation.district}, ${zlLocation.city}`
+  )}&hl=pt-BR&z=17&output=embed`;
   const footerPillClassName =
     "inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[0.84rem] text-white ring-1 ring-white/18 backdrop-blur-sm transition-colors hover:bg-white/15";
 
@@ -159,6 +164,15 @@ export function ZlFooterSection() {
               </div>
             </a>
           </div>
+        </div>
+        <button type="button" aria-expanded={showMap} aria-controls="zl-map"
+          className="mt-4 min-h-11 rounded-full border border-white/40 px-5 text-sm text-white"
+          onClick={() => setShowMap(!showMap)}>
+          {showMap ? "Fechar mapa" : "Carregar mapa do Google aqui"}
+        </button>
+        <div id="zl-map">
+          {showMap && <iframe title="Mapa da ZL Podologia em Fortaleza" src={mapUrl}
+            className="mt-4 h-80 w-full rounded-2xl border-0" />}
         </div>
 
         <nav

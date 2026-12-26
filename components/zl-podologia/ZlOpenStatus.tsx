@@ -66,7 +66,7 @@ function computeStatus(now: Date): Computed {
     if (slot) {
       const label =
         offset === 1
-          ? "amanha"
+          ? "amanhã"
           : slot.dayLabel.toLowerCase();
       return {
         open: false,
@@ -111,7 +111,8 @@ export function ZlOpenStatus({
 
   useEffect(() => {
     const update = () => {
-      setStatus(computeStatus(dateOverride ?? new Date()));
+      const local = new Date().toLocaleString("sv-SE", { timeZone: "America/Fortaleza" });
+      setStatus(computeStatus(dateOverride ?? new Date(local.replace(" ", "T"))));
     };
     update();
     setHydrated(true);
@@ -136,7 +137,7 @@ export function ZlOpenStatus({
     );
   }
 
-  const dotColor = status.open ? "bg-[#0F6B46]" : "bg-[#0F6B46]";
+  const dotColor = status.open ? "bg-[#0F6B46]" : "bg-[#737973]";
   const dotPulse = status.open ? "animate-pulse" : "";
 
   if (variant === "block") {
