@@ -331,7 +331,7 @@ export function ZlPodologiaLanding() {
       <main>
         <Hero />
         <ZlCookieBanner />
-        <div className="clinic-width">
+        <div className="clinic-width clinic-shortcuts">
           <ZlHeroDecisionBand onPick={handlePickSymptom} />
           <nav aria-label="Explore a clínica" className="clinic-index">
             <a href="#servicos">Serviços</a>
@@ -344,7 +344,7 @@ export function ZlPodologiaLanding() {
           </nav>
         </div>
         <PriceGuide />
-        <section className="clinic-width clinic-block">
+        <section id="cuidado" className="clinic-width clinic-block">
           <div className="clinic-columns">
             <div>
               <p className="clinic-kicker">Atendimento clínico · Fortaleza</p>
@@ -441,7 +441,7 @@ export function ZlPodologiaLanding() {
 function ZlProjectCredits() {
   return (
     <section
-      aria-labelledby="zl-project-credits-title"
+      id="creditos" aria-labelledby="zl-project-credits-title"
       className="border-t border-[#D9DAD7] bg-[#EFEAE4] px-5 py-8 sm:px-8 sm:py-9 lg:px-14 lg:py-10"
     >
       <div className="mx-auto max-w-[1180px]">

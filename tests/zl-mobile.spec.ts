@@ -196,3 +196,29 @@ test("collapsed FAQs fully hide answers and the footer clears the mobile bar", a
     await policy.evaluate((e) => e.getBoundingClientRect().bottom),
   ).toBeLessThan(844 - 76);
 });
+
+test("mobile gallery keeps the three photos and quiz moves focus with each answer", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByText("Recusar", { exact: true }).click();
+  const gallery = page.locator(".clinic-gallery");
+  await expect(gallery.locator("figure")).toHaveCount(3);
+  for (const n of [2, 3, 1]) {
+    await gallery.getByRole("button", { name: "Próximo ambiente" }).click();
+    await expect(gallery.locator("[aria-live]")).toHaveText("0" + n + " / 03");
+    await expect(gallery.locator("figure").nth(n - 1)).toBeInViewport({
+      ratio: 0.7,
+    });
+  }
+  await gallery.getByRole("button", { name: "Ambiente anterior" }).click();
+  await expect(gallery.locator("[aria-live]")).toHaveText("03 / 03");
+  const quiz = page.locator(".clinic-quiz-panel");
+  for (let i = 0; i < 3; i++) {
+    await quiz.locator("button[aria-pressed]").first().click();
+    await expect(quiz.locator("h3")).toBeFocused();
+  }
+  await expect(quiz.locator("dd")).toHaveCount(3);
+  await quiz.getByRole("button", { name: "Refazer quiz" }).click();
+  await expect(quiz.locator("button[aria-pressed]").first()).toBeVisible();
+});

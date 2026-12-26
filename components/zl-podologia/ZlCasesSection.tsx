@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import { ClinicAccent } from "./ClinicAccent";
 import Image from "next/image";
 import { Reveal } from "@/components/reveal/Reveal";
 import { ZlCaseArtwork } from "@/components/zl-podologia/ZlClinicIllustrations";
@@ -16,7 +17,7 @@ const proofServiceContext: Record<string, string> = {
 
 export function ZlCasesSection() {
   return (
-    <section className="relative border-t border-[#D9DAD7] bg-[#F8F7F4] py-8 lg:py-10">
+    <section id="casos" className="relative border-t border-[#D9DAD7] bg-[#F8F7F4] py-8 lg:py-10">
       <div className="container-x relative mx-auto max-w-[1600px]">
         <div className="relative py-8 md:py-10 lg:py-12">
               <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
@@ -273,7 +274,7 @@ function SectionIntro({
         className="mt-4 max-w-[15ch] text-[clamp(1.95rem,3.4vw,3rem)] leading-[0.98] tracking-[-0.04em] text-[#26302B]"
         style={{ fontFamily: "var(--font-display)", fontWeight: 400 }}
       >
-        {title}
+        <ClinicAccent text={title} phrase="com autorização." />
       </Reveal>
       <Reveal
         as="p"

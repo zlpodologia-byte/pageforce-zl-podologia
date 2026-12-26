@@ -118,7 +118,7 @@ export function ZlServiceExplorer({
                 className="mt-4 text-[clamp(2rem,3.6vw,3.3rem)] leading-[0.98] tracking-[-0.04em] text-[#26302B]"
                 style={{ fontFamily: "var(--font-display)", fontWeight: 400 }}
               >
-                Escolha o cuidado que combina com o seu momento.
+                Escolha o cuidado que combina com <em>o seu momento.</em>
               </Reveal>
               <Reveal
                 as="p"

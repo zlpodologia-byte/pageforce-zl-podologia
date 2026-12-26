@@ -15,7 +15,7 @@ type RevealVariant = "fade" | "line";
 
 const REVEAL_EASING = "cubic-bezier(0.16, 1, 0.3, 1)";
 const REVEAL_THRESHOLD = 0.12;
-const REVEAL_ROOT_MARGIN = "0px 0px -10% 0px";
+const REVEAL_ROOT_MARGIN = "0px 0px 48px 0px";
 
 interface RevealProps {
   [key: `data-${string}`]: string | number | boolean | undefined;
@@ -84,7 +84,7 @@ export function Reveal({
     transform: isVisible || reducedMotion ? "translateY(0px)" : "translateY(14px)",
     transition: reducedMotion
       ? "none"
-      : `opacity 900ms ${REVEAL_EASING} ${delay}ms, transform 900ms ${REVEAL_EASING} ${delay}ms`,
+      : `opacity 520ms ${REVEAL_EASING} ${Math.min(delay, 160)}ms, transform 680ms ${REVEAL_EASING} ${Math.min(delay, 160)}ms`,
     willChange: isVisible || reducedMotion ? "auto" : "opacity, transform",
   };
 

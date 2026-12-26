@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ZlImagePolicyPage() {
   return (
-    <main className="relative min-h-screen bg-[#FFFFFF] px-6 py-16 text-[#26302B] md:py-24">
+    <main className="clinic-policy relative min-h-screen bg-[#FFFFFF] px-6 py-16 text-[#26302B] md:py-24">
       <div className="mx-auto max-w-[44rem]">
         <nav aria-label="breadcrumb" className="mb-10 text-[0.78rem] text-[#6F746F]">
           <ol className="flex flex-wrap items-center gap-1.5">

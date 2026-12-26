@@ -25,7 +25,7 @@ export function ZlSeoClusterSection() {
             className="mt-3 max-w-[25ch] text-[clamp(1.85rem,4vw,2.55rem)] leading-[1.05] tracking-[-0.025em] text-[#26302B]"
             style={{ fontFamily: "var(--font-display)", fontWeight: 500 }}
           >
-            Encontre a página mais próxima da sua dúvida.
+            Encontre a página mais próxima <em>da sua dúvida.</em>
           </h2>
           <p className="mt-4 max-w-[60ch] text-[0.98rem] leading-[1.62] text-[#6F746F]">
             Consulte informações sobre cuidados podológicos, sinais que merecem

@@ -1,5 +1,6 @@
 "use client";
 
+import { ClinicAccent } from "./ClinicAccent";
 import Image from "next/image";
 import { Reveal } from "@/components/reveal/Reveal";
 import { trackZlEvent } from "@/components/zl-podologia/ZlAnalytics";
@@ -57,7 +58,7 @@ export function ZlValueSection() {
   };
 
   return (
-    <section className="relative border-t border-[#D9DAD7] bg-[#EFEAE4] py-10 lg:py-12">
+    <section id="valores" className="relative border-t border-[#D9DAD7] bg-[#EFEAE4] py-10 lg:py-12">
       <div className="container-x mx-auto max-w-[1400px]">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
           <div>
@@ -73,7 +74,7 @@ export function ZlValueSection() {
               className="mt-4 max-w-[14ch] text-[clamp(1.95rem,3.6vw,3.35rem)] leading-[0.96] tracking-[-0.045em] text-[#26302B]"
               style={{ fontFamily: "var(--font-display)", fontWeight: 400 }}
             >
-              {zlValueSectionCopy.title}
+              <ClinicAccent text={zlValueSectionCopy.title} phrase="do cuidado." />
             </Reveal>
           </div>
 

@@ -1,5 +1,7 @@
 ﻿"use client";
 
+import { ClinicGallery } from "./ClinicGallery";
+import { ClinicAccent } from "./ClinicAccent";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/reveal/Reveal";
@@ -67,7 +69,7 @@ export function ZlBiosafetySection() {
               className="mt-4 max-w-[22ch] text-[clamp(2rem,3.6vw,3.3rem)] leading-[0.98] tracking-[-0.04em] text-[#26302B]"
               style={{ fontFamily: "var(--font-display)", fontWeight: 400 }}
             >
-              Protocolo de biossegurança hospitalar em Fortaleza.
+              Protocolo de biossegurança hospitalar <em>em Fortaleza.</em>
             </Reveal>
             <Reveal
               as="p"
@@ -148,7 +150,7 @@ export function ZlBiosafetySection() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-[0.66rem] uppercase tracking-[0.22em] text-[#0F6B46]">
-                    Etapa
+                    Etapa 0{idx + 1}
                   </p>
                   <h3 className="mt-1 text-[1rem] font-medium leading-[1.3] text-[#26302B]">
                     {item.title}
@@ -306,7 +308,7 @@ export function ZlAmbienteSection() {
               className="mt-4 max-w-[22ch] text-[clamp(2rem,3.6vw,3.3rem)] leading-[0.98] tracking-[-0.04em] text-[#26302B]"
               style={{ fontFamily: "var(--font-display)", fontWeight: 400 }}
             >
-              Um espaço pensado para o pé descansar antes de ser cuidado.
+              Um espaço pensado para o pé <em>descansar</em> antes de ser cuidado.
             </Reveal>
           </div>
           <Reveal
@@ -320,7 +322,7 @@ export function ZlAmbienteSection() {
           </Reveal>
         </div>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ClinicGallery>
           {photos.map((photo, idx) => (
             <Reveal
               key={photo.src}
@@ -350,7 +352,7 @@ export function ZlAmbienteSection() {
               </div>
             </Reveal>
           ))}
-        </div>
+        </ClinicGallery>
 
         <Reveal
           as="figure"
@@ -562,7 +564,7 @@ function SymptomIcon({ kind }: { kind: ZlSymptomKind }) {
 
 export function ZlHeroJourneySection() {
   return (
-    <section className="relative border-t border-[#D9DAD7] bg-[#FFFFFF]">
+    <section id="avaliacoes" className="relative">
       <div className="container-x mx-auto max-w-[1440px] py-10 lg:py-12">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
           <div>
@@ -578,7 +580,7 @@ export function ZlHeroJourneySection() {
               className="mt-4 max-w-[22ch] text-[clamp(2rem,3.6vw,3.3rem)] leading-[0.98] tracking-[-0.04em] text-[#26302B]"
               style={{ fontFamily: "var(--font-display)", fontWeight: 400 }}
             >
-              {zlTestimonialsCopy.title}
+              <ClinicAccent text={zlTestimonialsCopy.title} phrase="no Google." />
             </Reveal>
           </div>
           <Reveal
@@ -591,7 +593,7 @@ export function ZlHeroJourneySection() {
         </div>
 
         {/* Reviews publicos reais do Google (ZL Podologia - 5,0 / 34 avaliacoes). */}
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="clinic-reviews mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {zlTestimonials.map((t, idx) => (
             <Reveal
               key={t.firstName}
@@ -695,6 +697,21 @@ export function ZlDiagnosticQuiz() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswers>(emptyAnswers);
   const startedRef = useRef(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const moveFocus = useRef(false);
+
+  useEffect(() => {
+    if (!moveFocus.current) return;
+    moveFocus.current = false;
+    const title = panel.current?.querySelector("h3");
+    if (!title) return;
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+    const { top, bottom } = title.getBoundingClientRect();
+    if (top < 48 || bottom > window.innerHeight * 0.55) {
+      title.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [step]);
 
   const total = zlQuizQuestions.length;
   const isResult = step >= total;
@@ -705,22 +722,16 @@ export function ZlDiagnosticQuiz() {
       startedRef.current = true;
       trackZlEvent("quiz_start");
     }
-    setAnswers((prev) => {
-      const next = { ...prev, [id]: value };
-      trackZlEvent("quiz_progress", { step: step + 1 });
-      return next;
-    });
-    setStep((prev) => {
-      const next = prev + 1;
-      if (next >= total) {
-        trackZlEvent("quiz_complete");
-      }
-      return next;
-    });
+    setAnswers((prev) => ({ ...prev, [id]: value }));
+    trackZlEvent("quiz_progress", { step: step + 1 });
+    if (step + 1 >= total) trackZlEvent("quiz_complete");
+    moveFocus.current = true;
+    setStep(step + 1);
   };
 
   const handleRestart = () => {
     setAnswers(emptyAnswers);
+    moveFocus.current = true;
     setStep(0);
     startedRef.current = false;
   };
@@ -743,7 +754,7 @@ export function ZlDiagnosticQuiz() {
               className="mt-4 max-w-[18ch] text-[clamp(2rem,3.6vw,3.3rem)] leading-[0.98] tracking-[-0.04em] text-[#26302B]"
               style={{ fontFamily: "var(--font-display)", fontWeight: 400 }}
             >
-              {zlQuizCopy.title}
+              <ClinicAccent text={zlQuizCopy.title} phrase="3 perguntas." />
             </Reveal>
             <Reveal
               as="p"
@@ -794,9 +805,9 @@ export function ZlDiagnosticQuiz() {
           <Reveal
             as="div"
             delay={120}
-            className="relative rounded-[2rem] bg-[linear-gradient(180deg,#EFEAE4_0%,#D9DAD7_100%)] p-1.5 ring-1 ring-[#0F6B46]/50 shadow-[0_30px_72px_-30px_rgba(23,79,63,0.45)]"
+            className="clinic-quiz-panel relative rounded-[2rem] bg-[linear-gradient(180deg,#EFEAE4_0%,#D9DAD7_100%)] p-1.5 ring-1 ring-[#0F6B46]/50 shadow-[0_30px_72px_-30px_rgba(23,79,63,0.45)]"
           >
-            <div className="overflow-hidden rounded-[calc(2rem-0.375rem)] bg-white/95 p-5 backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] md:p-7">
+            <div ref={panel} className="overflow-hidden rounded-[calc(2rem-0.375rem)] bg-white/95 p-5 backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] md:p-7">
             {/* Progress */}
             <div className="mb-5 flex items-center gap-4">
               <div className="flex h-1.5 flex-1 overflow-hidden rounded-full bg-[#EFEAE4]">
@@ -817,7 +828,7 @@ export function ZlDiagnosticQuiz() {
             {isResult ?(
               <QuizResult answers={answers} onRestart={handleRestart} />
             ) : (
-              <QuizStep
+              <QuizStep key={step}
                 question={zlQuizQuestions[step]}
                 selectedValue={answers[zlQuizQuestions[step].id]}
                 onPick={(value) => handlePick(zlQuizQuestions[step].id, value)}
@@ -896,13 +907,6 @@ function QuizResult({
     { label: "Histórico", value: answers.history },
   ] as const;
 
-  useEffect(() => {
-    // Fire when the result is rendered ? useful for funnel drop-off.
-    trackZlEvent("quiz_cta_click", { recommended_service: recommendedId });
-    // We only want to fire on mount of the result.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   return (
     <div>
       <p className="text-[0.68rem] uppercase tracking-[0.22em] text-[#0F6B46]">
@@ -959,11 +963,13 @@ function QuizResult({
       </div>
 
       <div className="mt-7 flex flex-wrap items-center gap-3">
-        <ZlPrimaryLink
-          href={href}
-          label={zlQuizCopy.resultCta}
-          icon={<ZlWhatsappIcon />}
-        />
+        <div onClick={() => trackZlEvent("quiz_cta_click", { recommended_service: recommendedId })}>
+          <ZlPrimaryLink
+            href={href}
+            label={zlQuizCopy.resultCta}
+            icon={<ZlWhatsappIcon />}
+          />
+        </div>
         <button
           type="button"
           onClick={onRestart}

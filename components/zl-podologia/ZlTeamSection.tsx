@@ -1,5 +1,6 @@
 "use client";
 
+import { ClinicAccent } from "./ClinicAccent";
 import Image from "next/image";
 import { Reveal } from "@/components/reveal/Reveal";
 import {
@@ -461,7 +462,7 @@ function SectionIntro({
         className="mt-4 max-w-[18ch] text-[clamp(1.9rem,3.3vw,3rem)] leading-[0.98] tracking-[-0.04em] text-[#26302B]"
         style={{ fontFamily: "var(--font-display)", fontWeight: 400 }}
       >
-        {title}
+        <ClinicAccent text={title} phrase="reflexologia podal." />
       </Reveal>
       <Reveal
         as="p"

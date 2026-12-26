@@ -1,5 +1,6 @@
 "use client";
 
+import { ClinicAccent } from "./ClinicAccent";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -877,7 +878,7 @@ export function ZlFinalCtaSection() {
         </div>
       </Reveal>
 
-      <div className="relative overflow-hidden rounded-[2.4rem] bg-[linear-gradient(135deg,#EFEAE4_0%,#D9DAD7_100%)] p-1.5 ring-1 ring-[#D9DAD7] shadow-[0_34px_88px_-34px_rgba(23,79,63,0.3)]">
+      <div className="clinic-contact relative overflow-hidden rounded-[2.4rem] bg-[linear-gradient(135deg,#EFEAE4_0%,#D9DAD7_100%)] p-1.5 ring-1 ring-[#D9DAD7] shadow-[0_34px_88px_-34px_rgba(23,79,63,0.3)]">
         <div className="relative overflow-hidden rounded-[calc(2.4rem-0.375rem)] bg-[linear-gradient(135deg,#FFFFFF_0%,#EFE6D3_50%,#EFEAE4_100%)] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] md:p-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_-10%,rgba(184,155,119,0.35),transparent_36%),radial-gradient(circle_at_90%_0%,rgba(154,127,92,0.3),transparent_34%)]" />
 
@@ -890,7 +891,7 @@ export function ZlFinalCtaSection() {
               className="mt-4 max-w-[14ch] text-[clamp(2.2rem,4vw,3.6rem)] leading-[0.96] tracking-[-0.04em] text-[#26302B]"
               style={{ fontFamily: "var(--font-display)", fontWeight: 400 }}
             >
-              Agende seu horário pelo WhatsApp.
+              Agende seu horário <em>pelo WhatsApp.</em>
             </h2>
             <p
               className="mt-4 max-w-[30ch] text-[0.98rem] italic leading-[1.55] text-[#0F6B46]"
@@ -1099,7 +1100,7 @@ function SectionIntro({
         className="mt-4 max-w-[18ch] text-[clamp(2rem,3.6vw,3.3rem)] leading-[0.98] tracking-[-0.04em] text-[#26302B]"
         style={{ fontFamily: "var(--font-display)", fontWeight: 400 }}
       >
-        {title}
+        <ClinicAccent text={title} phrase="antes do agendamento." />
       </Reveal>
       <Reveal
         as="p"

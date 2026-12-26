@@ -1,0 +1,1149 @@
+/* Shared editorial palette and scale. The lead image retains its own 3D scene. */
+:where(.clinic, .clinic-policy, .clinic-service, .clinic-header, footer) {
+  --forest: #103e33;
+  --fern: #14644b;
+  --moss: #eaf0e8;
+  --ivory: #faf9f4;
+  --brass: #a17a3c;
+  --hairline: #cbd8ce;
+  --sprig: url("/zl-podologia/ramo.svg");
+  --soft-ease: cubic-bezier(0.22, 0.72, 0.24, 1);
+  --section-space: clamp(58px, 6.5vw, 102px);
+}
+.clinic main > section:not(:where(.clinic-hero, .clinic-block, #fechar)),
+#duvidas section {
+  background: var(--ivory);
+  border-color: var(--hairline);
+}
+.clinic main > section:is(#queixas, #biosseguranca, #equipe, #valores, #quiz),
+.clinic-service > section.bg-white {
+  background: var(--moss);
+}
+#quiz > .absolute,
+#duvidas section > .absolute,
+#servicos > .absolute {
+  background: none;
+}
+.clinic main :is(section:not(.clinic-hero), #duvidas) > .container-x,
+.clinic main > section#fechar,
+#cuidados-podologicos-fortaleza > div {
+  width: min(88%, 1320px);
+  padding-inline: 0;
+  margin-inline: auto;
+}
+.clinic
+  main
+  > section:is(
+    #visita,
+    #queixas,
+    #ambiente,
+    #equipe,
+    #casos,
+    #valores,
+    #cuidados-podologicos-fortaleza
+  ),
+.clinic
+  main
+  > section:is(#visita, #queixas, #ambiente, #equipe, #casos, #valores)
+  > .container-x
+  > .py-8 {
+  padding: 0;
+}
+.clinic main section > .container-x,
+#cuidados-podologicos-fortaleza > div,
+#duvidas section > .container-x {
+  padding-block: var(--section-space);
+}
+.clinic main section h2,
+.clinic-service section h2,
+.clinic-policy :is(h1, h2) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.043em;
+  color: var(--forest);
+  line-height: 1.055;
+  text-wrap: balance;
+}
+.clinic main section h2 {
+  font-size: clamp(37px, 4vw, 63px);
+  max-width: 23ch;
+}
+.clinic main section h2 em {
+  color: var(--fern);
+  font-style: italic;
+}
+.clinic main section :is(p, span).uppercase:has(+ h2),
+.clinic-kicker:not(.clinic-intro *) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  line-height: 1.55;
+  color: var(--fern);
+}
+.clinic main section p.uppercase:has(+ h2)::before,
+.clinic-kicker:not(.clinic-intro *)::before,
+.clinic-service section:not(:first-child) p.uppercase:has(+ h2)::before {
+  content: "";
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--brass);
+  flex: none;
+  transform-origin: left;
+}
+.clinic main h2 + p:not(.uppercase) {
+  font-size: 16px;
+  line-height: 1.65;
+}
+.clinic main :is(a, button, summary):focus-visible,
+.clinic-service :is(a, button, summary):focus-visible {
+  outline: 3px solid #b38740;
+  outline-offset: 4px;
+}
+.clinic main :is(a, button):active,
+.clinic-service :is(a, button):active {
+  scale: 0.98;
+}
+.clinic main a.group.rounded-full,
+.clinic-service a.group.rounded-full {
+  letter-spacing: 0;
+  min-height: 48px;
+  font-size: 15px;
+  box-shadow: none;
+}
+.clinic main a.group.rounded-full.text-white,
+.clinic-service a.group.rounded-full.text-white {
+  background: var(--fern);
+}
+.clinic main a.group.rounded-full.text-white:hover {
+  background: var(--forest);
+}
+.clinic main button,
+.clinic main summary,
+.clinic-service summary {
+  cursor: pointer;
+}
+.clinic-shortcuts > nav:first-child {
+  box-shadow: none;
+  background: none;
+  border-color: var(--hairline);
+}
+.clinic-shortcuts > nav:first-child a {
+  padding: 20px 14px;
+  min-height: 88px;
+}
+.clinic-shortcuts > nav:first-child a > span:first-child {
+  border-radius: 50%;
+}
+.clinic-shortcuts > nav:first-child a > span + span > span:first-child {
+  font-size: 16px;
+}
+.clinic-shortcuts > nav:first-child a > span + span > span + span {
+  font-size: 14px;
+}
+.clinic-index {
+  gap: 4px 28px;
+}
+.clinic-index a {
+  text-decoration: none;
+  position: relative;
+}
+.clinic-index a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 7px;
+  height: 1px;
+  background: var(--brass);
+  scale: 0 1;
+  transition: scale 0.3s;
+}
+.clinic-index a:is(:hover, :focus-visible)::after {
+  scale: 1 1;
+}
+#precos {
+  position: relative;
+}
+#precos .clinic-prices summary {
+  color: var(--fern);
+  font-size: 17px;
+}
+#precos .clinic-prices dl div {
+  cursor: default;
+}
+#cuidado {
+  border-top: 1px solid var(--hairline);
+  padding-bottom: 0;
+}
+#cuidado blockquote {
+  font-size: clamp(22px, 2vw, 31px);
+  line-height: 1.35;
+  color: var(--fern);
+}
+#cuidado figure {
+  border-color: var(--brass);
+}
+#cuidado > .grid {
+  margin-block: var(--section-space);
+  border: 0;
+  background: var(--forest);
+  color: var(--ivory);
+  padding: clamp(25px, 4vw, 60px);
+  border-radius: 10px 72px 10px 10px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+#cuidado > .grid::after,
+#avaliacoes::before,
+.clinic-contact::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: clamp(165px, 20vw, 300px);
+  aspect-ratio: 182/222;
+  right: -14px;
+  bottom: -45px;
+  background: var(--sprig) center/contain no-repeat;
+  opacity: 0.32;
+  z-index: -1;
+}
+#cuidado > .grid > div > p:first-child {
+  color: #e8cb94;
+  font-size: 11px;
+}
+#cuidado > .grid > div > p:nth-child(2) {
+  color: white;
+  font-size: clamp(30px, 3vw, 47px);
+  font-style: italic;
+}
+#cuidado > .grid > div > p:last-child {
+  color: #e1eee7;
+  font-size: 15px;
+}
+#visita a.rounded-full {
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 15px;
+}
+#visita .zl-integrated-photo,
+#biosseguranca .zl-integrated-photo,
+#casos figure.zl-integrated-photo {
+  border-radius: clamp(52px, 7vw, 106px) 10px 10px;
+  box-shadow: none;
+}
+#queixas button[aria-pressed] {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid #aabeb1;
+  padding: 22px 14px 22px 0;
+  box-shadow: none;
+}
+#queixas button[aria-pressed] h3,
+#biosseguranca article h3,
+#valores article h3 {
+  font: 400 clamp(24px, 2vw, 31px) / 1.16 var(--font-display);
+  color: var(--forest);
+  letter-spacing: -0.03em;
+}
+#queixas button[aria-pressed="true"],
+#queixas button[aria-pressed]:hover {
+  background: var(--ivory);
+  border-color: var(--fern);
+  padding-left: 18px;
+  border-radius: 0 24px 8px 8px;
+}
+#queixas button[aria-pressed] p:not(.uppercase) {
+  font-size: 15px;
+}
+#queixas button[aria-pressed] > span:last-child {
+  margin-top: 12px;
+}
+#servicos .clinic-service-picker button {
+  background: transparent;
+  border-color: #bacbbe;
+  border-radius: 12px;
+}
+#servicos .clinic-service-picker button[aria-pressed="true"] {
+  background: var(--forest);
+  border-color: var(--forest);
+  box-shadow: none;
+}
+#servicos .clinic-service-picker button[aria-pressed="true"] p {
+  color: white;
+}
+#servicos .clinic-service-picker button[aria-pressed="true"] > div > span {
+  background: #f2e5ca;
+  color: var(--forest);
+}
+#servicos .clinic-service-picker button[aria-pressed="true"] > span {
+  color: #f2e5ca;
+}
+#servicos .clinic-service-picker button:not([aria-pressed="true"]):hover {
+  background: var(--moss);
+}
+#service-summary h3 {
+  font-size: clamp(30px, 3vw, 46px);
+}
+#service-summary > div > div:last-child p:nth-child(2) {
+  color: var(--fern);
+  font-style: italic;
+}
+#storyteller-encravada figure > div:first-child {
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+}
+#storyteller-encravada figure figcaption {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--forest);
+}
+#biosseguranca article {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border-top: 1px solid #abc1b4;
+  padding: 22px 0;
+}
+#biosseguranca article > span:first-child {
+  background: var(--ivory);
+  color: var(--fern);
+}
+#biosseguranca article p:last-child {
+  font-size: 15px;
+}
+#biosseguranca article p.uppercase {
+  font-size: 11px;
+  letter-spacing: 0.13em;
+}
+#biosseguranca .zl-integrated-photo::before,
+.gallery-rail .zl-integrated-photo::before,
+#fechar figure > div::before,
+.clinic-service > section:first-child > div:last-child::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+  border: 1px solid #fff3cf87;
+}
+.clinic-gallery {
+  margin-top: 36px;
+}
+.gallery-rail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  position: relative;
+}
+.gallery-rail figure {
+  rotate: none;
+  min-width: 0;
+}
+.gallery-rail .zl-integrated-photo {
+  border-radius: 10px;
+  box-shadow: none;
+}
+.gallery-rail figure:first-child .zl-integrated-photo {
+  border-top-left-radius: 36%;
+}
+.gallery-rail figure:last-child .zl-integrated-photo {
+  border-top-right-radius: 36%;
+}
+.gallery-rail figure:nth-child(2) {
+  margin-top: 40px;
+}
+.gallery-rail figcaption {
+  padding: 64px 22px 24px;
+  background: linear-gradient(transparent, #092c24cf);
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.gallery-rail figcaption span:first-child {
+  font: italic clamp(22px, 2vw, 30px) / 1.05 var(--font-display);
+  letter-spacing: -0.025em;
+  text-transform: none;
+}
+.gallery-controls {
+  display: none;
+}
+#equipe article {
+  border-color: #b2c7b9;
+}
+#equipe article .zl-integrated-photo {
+  border-radius: 100px 100px 10px 10px;
+  box-shadow: none;
+}
+#equipe article p:not(.uppercase) {
+  line-height: 1.55;
+}
+#avaliacoes {
+  background: var(--forest);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+#avaliacoes::before {
+  top: -15px;
+  right: 2%;
+  bottom: auto;
+  transform: rotate(25deg);
+}
+#avaliacoes h2 {
+  color: var(--ivory);
+}
+#avaliacoes h2 em,
+#avaliacoes p.uppercase:has(+ h2) {
+  color: #e6cc9e;
+}
+#avaliacoes .container-x > .grid:first-child > p,
+#avaliacoes .container-x > div:last-child > p {
+  color: #d7e9df;
+}
+#avaliacoes .clinic-reviews article {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#avaliacoes .clinic-reviews article > div {
+  background: var(--ivory);
+  border-radius: 12px 42px 12px 12px;
+  box-shadow: none;
+  padding: clamp(20px, 2.3vw, 36px);
+}
+#avaliacoes article > div > p:first-of-type {
+  font: 400 clamp(20px, 1.55vw, 23px) / 1.5 var(--font-display);
+  color: var(--forest);
+  letter-spacing: -0.012em;
+}
+#avaliacoes article > div > div > .ml-auto {
+  color: var(--brass);
+}
+#avaliacoes article p.uppercase {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+#avaliacoes article > div > span:first-child {
+  color: #d9c59972;
+}
+#casos article {
+  border-color: var(--hairline);
+  padding-top: 28px;
+}
+#casos article h3 {
+  color: var(--forest);
+}
+#valores article:has(ul) {
+  background: var(--ivory);
+  border: 0;
+  border-radius: 10px 40px 10px 10px;
+  box-shadow: none;
+  padding: clamp(22px, 2.5vw, 36px);
+}
+#valores article li {
+  border-color: var(--hairline);
+  padding-block: 16px;
+}
+#valores article li .rounded-full {
+  color: var(--fern);
+  background: var(--moss);
+  border-color: transparent;
+}
+#cuidados-podologicos-fortaleza a {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 24px 8px 20px 0;
+}
+#cuidados-podologicos-fortaleza a:hover {
+  border-color: var(--fern);
+}
+#cuidados-podologicos-fortaleza a :is(h3, h4) {
+  font: 400 26px/1.15 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--forest);
+}
+#cuidados-podologicos-fortaleza a p:not(.uppercase) {
+  font-size: 15px;
+  line-height: 1.55;
+}
+#quiz .clinic-quiz-panel {
+  border-radius: 14px 48px 14px 14px;
+  background: var(--ivory);
+  padding: 0;
+  box-shadow: 0 18px 48px #113f330d;
+}
+#quiz .clinic-quiz-panel > div {
+  background: transparent;
+  padding: clamp(22px, 3vw, 42px);
+  box-shadow: none;
+}
+#quiz h3 {
+  font: 400 clamp(27px, 2.7vw, 38px) / 1.1 var(--font-display);
+  color: var(--forest);
+  letter-spacing: -0.035em;
+}
+#quiz button {
+  border-color: var(--hairline);
+  box-shadow: none;
+}
+#duvidas [data-zl-faq-item] {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  box-shadow: none;
+}
+#duvidas [data-zl-faq-item] button {
+  padding: 20px 0;
+}
+#duvidas [data-zl-faq-question] {
+  color: var(--forest);
+  font: 400 clamp(21px, 1.7vw, 26px) / 1.22 var(--font-display);
+  letter-spacing: -0.025em;
+}
+#duvidas [data-zl-faq-answer] {
+  padding-inline: 0 24px;
+  font-size: 16px;
+}
+#duvidas [aria-expanded="true"] span[aria-hidden="true"] {
+  background: var(--forest);
+  color: white;
+}
+#duvidas [aria-expanded="true"] [data-zl-faq-question] {
+  color: var(--fern);
+  font-style: italic;
+}
+
+/* Contact, secondary routes, footer */
+#fechar figure {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 12px 90px 12px 12px;
+}
+#fechar figure > div {
+  border-radius: inherit;
+}
+#fechar figure figcaption {
+  padding: 65px 24px 24px;
+  background: linear-gradient(transparent, #092c24c7);
+}
+.clinic-contact {
+  isolation: isolate;
+  background: var(--forest);
+  color: var(--ivory);
+  padding: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.clinic-contact > div {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: clamp(24px, 5vw, 72px);
+}
+.clinic-contact > div > .absolute {
+  background: none;
+}
+.clinic main .clinic-contact h2 {
+  color: var(--ivory);
+  max-width: 16ch;
+}
+.clinic main .clinic-contact h2 em,
+.clinic main .clinic-contact h2 ~ p.italic,
+.clinic main .clinic-contact p.uppercase:has(+ h2) {
+  color: #e9cea1;
+}
+.clinic main .clinic-contact h2 ~ p:not(.italic),
+.clinic main .clinic-contact [aria-live] p {
+  color: #dbe7de;
+}
+.clinic main .clinic-contact a.group.rounded-full {
+  background: var(--ivory);
+  color: var(--forest);
+}
+.clinic main .clinic-contact a.group.rounded-full.text-white {
+  background: #e9cea1;
+  color: var(--forest);
+}
+.clinic-contact a.group span:last-child:has(svg) {
+  background: var(--forest);
+  color: white;
+}
+.clinic-contact > div > .grid > div:nth-child(2) {
+  background: var(--ivory);
+  box-shadow: none;
+  border-radius: 10px 40px 10px 10px;
+}
+#creditos {
+  background: var(--ivory);
+  border: 0;
+  padding: 48px 0;
+}
+#creditos > div {
+  width: min(88%, 1320px);
+}
+#creditos > div > div {
+  background: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+}
+#creditos h2,
+#creditos p,
+#creditos a {
+  color: var(--forest);
+}
+#creditos p.uppercase {
+  color: var(--fern);
+}
+#creditos a {
+  border-radius: 50px;
+  border: 1px solid var(--hairline);
+  font-weight: 500;
+  background: var(--moss);
+}
+#creditos a:hover {
+  background: var(--forest);
+  color: white;
+}
+footer:has([data-zl-seo-footer-links]) {
+  background: var(--forest);
+}
+footer:has([data-zl-seo-footer-links]) > .container-x {
+  padding-inline: 0;
+  width: min(88%, 1320px);
+  padding-block: var(--section-space);
+}
+footer [data-zl-seo-footer-links] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+}
+.clinic-service section:not(:first-child) h2:not(article h2) {
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1.12;
+}
+.clinic-service section article h2 {
+  font-size: clamp(23px, 2vw, 30px);
+  line-height: 1.18;
+}
+.clinic-service section:not(:first-child) article:not(.clinic-steps article) {
+  border: 0;
+  background: var(--ivory);
+  border-radius: 10px 42px 10px 10px;
+  padding: clamp(22px, 3vw, 40px);
+}
+.clinic-service section:not(:first-child) article p {
+  line-height: 1.65;
+}
+.clinic-service [data-zl-related-links] {
+  background: var(--moss);
+  border: 0;
+  padding: clamp(24px, 3vw, 46px);
+  border-radius: 10px 50px 10px 10px;
+}
+.clinic-service section .text-white:has([data-cta-placement]) {
+  background: var(--forest);
+  padding: clamp(24px, 3vw, 46px);
+  border-radius: 10px 50px 10px 10px;
+  gap: 24px;
+}
+.clinic-service section .text-white h2 {
+  color: var(--ivory);
+}
+.clinic-service section .text-white [data-cta-placement] {
+  flex-shrink: 0;
+}
+.clinic-service section .text-white a.group {
+  color: var(--forest);
+  background: var(--ivory);
+}
+.clinic-policy {
+  background: var(--ivory);
+  color: var(--forest);
+}
+.clinic-policy h1 {
+  font-size: clamp(42px, 5vw, 72px);
+}
+.clinic-policy h2 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+.clinic-policy article {
+  color: #38554c;
+  border-top: 1px solid var(--hairline);
+  padding-top: 30px;
+}
+@media (min-width: 1001px) {
+  #precos > div:first-child::after {
+    content: "";
+    display: block;
+    background: var(--sprig) center/contain no-repeat;
+    width: 150px;
+    aspect-ratio: 182/222;
+    margin: 30px 0 0 45%;
+    rotate: 24deg;
+    opacity: 0.7;
+  }
+  #casos .border-l {
+    align-self: center;
+    padding: 30px;
+    border-color: var(--brass);
+  }
+  #casos .border-l p:last-child {
+    font: 400 clamp(22px, 2vw, 30px) / 1.4 var(--font-display);
+    color: var(--forest);
+  }
+}
+@media (max-width: 1000px) {
+  .clinic main :is(section:not(.clinic-hero), #duvidas) > .container-x,
+  .clinic main > section#fechar,
+  #cuidados-podologicos-fortaleza > div,
+  #creditos > div,
+  footer:has([data-zl-seo-footer-links]) > .container-x {
+    width: 90%;
+  }
+  .clinic main section h2 {
+    font-size: clamp(35px, 6vw, 48px);
+  }
+  .clinic main h2 + p:not(.uppercase) {
+    margin-top: 16px;
+  }
+  .clinic main .clinic-reviews {
+    grid-template-columns: 1fr;
+  }
+  #avaliacoes .clinic-reviews article > div {
+    padding: 26px;
+  }
+}
+@media (max-width: 760px) {
+  .clinic-shortcuts > nav:first-child {
+    margin-top: 24px;
+  }
+  .clinic-shortcuts > nav:first-child > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--hairline);
+  }
+  .clinic-shortcuts > nav:first-child a {
+    background: var(--ivory);
+    padding: 16px 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    border: 0;
+  }
+  .clinic-shortcuts > nav:first-child a:last-child {
+    background: var(--forest);
+    color: var(--ivory);
+  }
+  .clinic-shortcuts > nav:first-child a > span + span > span:first-child {
+    font-size: 15px;
+    line-height: 1.28;
+  }
+  .clinic-shortcuts > nav:first-child a > span + span > span + span {
+    font-size: 13px;
+    line-height: 1.42;
+  }
+  .clinic-index {
+    gap: 0 17px;
+  }
+  .clinic-index a {
+    font-size: 14px;
+  }
+  .clinic main section h2 {
+    font-size: clamp(33px, 9.4vw, 46px);
+    line-height: 1.055;
+  }
+  .clinic main .clinic-block h2 {
+    font-size: clamp(37px, 10.3vw, 50px);
+  }
+  #cuidado > .grid {
+    margin-block: 38px 52px;
+    gap: 18px;
+  }
+  #cuidado > .grid > div + div {
+    border-top: 1px solid #ffffff38;
+    padding-top: 18px;
+  }
+  #cuidado > .grid > div > p:last-child {
+    margin-top: 5px;
+    max-width: 26ch;
+  }
+  #queixas button[aria-pressed] {
+    padding-block: 18px;
+  }
+  #queixas button[aria-pressed] h3 {
+    margin-top: 8px;
+  }
+  #queixas button[aria-pressed] p:not(.uppercase) {
+    margin-top: 6px;
+  }
+  #biosseguranca article {
+    padding: 18px 0;
+  }
+  #biosseguranca article + article {
+    margin-top: -16px;
+  }
+  #ambiente .gallery-rail {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  #ambiente .gallery-rail figure {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    margin: 0;
+  }
+  #ambiente .gallery-rail .zl-integrated-photo {
+    border-radius: 43vw 43vw 12px 12px;
+    aspect-ratio: 1/1.1;
+  }
+  .gallery-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .gallery-controls span {
+    font: italic 20px var(--font-display);
+  }
+  .gallery-controls > div {
+    height: 2px;
+    flex: 1;
+    background: var(--hairline);
+    margin: 0 12px;
+  }
+  .gallery-controls i {
+    display: block;
+    background: var(--brass);
+    height: 100%;
+    transition: transform 0.45s var(--soft-ease);
+  }
+  .gallery-controls button {
+    border-radius: 50%;
+    border: 1px solid #829c90;
+    color: var(--forest);
+    font-size: 21px;
+    width: 46px;
+    height: 46px;
+  }
+  .gallery-controls button:active {
+    background: var(--forest);
+    color: white;
+  }
+  #avaliacoes .clinic-reviews article > div {
+    padding: 22px;
+  }
+  #avaliacoes article > div > div.flex {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #avaliacoes article > div > div.flex > div:not(.ml-auto) {
+    flex: 1;
+    min-width: 104px;
+  }
+  #avaliacoes article > div > div.flex > .ml-auto {
+    margin-left: 0;
+  }
+  #valores article li {
+    padding-block: 14px;
+  }
+  #cuidados-podologicos-fortaleza .grid {
+    gap: 0;
+  }
+  #cuidados-podologicos-fortaleza a {
+    padding-block: 20px;
+    gap: 8px;
+  }
+  #duvidas [data-zl-faq-item] button {
+    padding-block: 17px;
+  }
+  #duvidas .grid:has(> [data-zl-faq-item]) {
+    gap: 0;
+  }
+  #fechar figure > div {
+    aspect-ratio: 1.28;
+  }
+  #fechar figure figcaption {
+    gap: 4px;
+    padding: 55px 16px 16px;
+  }
+  .clinic-contact > div {
+    padding: 24px 18px;
+  }
+  .clinic-contact a.group {
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+  }
+  .clinic-contact > div > .grid > div:nth-child(2) {
+    padding: 18px 14px;
+  }
+  #creditos > div > div {
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .clinic main :is(a, button),
+  .clinic-service :is(a, button) {
+    transition:
+      background-color 0.26s,
+      color 0.26s,
+      border-color 0.26s,
+      scale 0.24s,
+      box-shadow 0.26s,
+      translate 0.26s;
+  }
+  #quiz .clinic-quiz-panel > div > div:nth-child(2),
+  #servicos [role="tabpanel"]:not([hidden]),
+  .clinic-prices details[open] dl,
+  .clinic-header nav[data-open="true"] {
+    animation: clinic-choice 0.42s var(--soft-ease) both;
+  }
+  .clinic main :is(a, button) span[aria-hidden="true"]:last-child {
+    transition: translate 0.32s var(--soft-ease);
+  }
+  @media (hover: hover) {
+    .clinic
+      main
+      :is(a, button):hover
+      span[aria-hidden="true"]:last-child:not(.relative) {
+      translate: 3px 0;
+    }
+    .clinic
+      main
+      :is(
+        .clinic-service-picker button,
+        .gallery-controls button,
+        .clinic-book
+      ):hover {
+      translate: 0 -3px;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .clinic main section p.uppercase:has(+ h2)::before,
+    .clinic-kicker:not(.clinic-intro *)::before,
+    .clinic-service section:not(:first-child) p.uppercase:has(+ h2)::before {
+      animation: clinic-stroke linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+    .gallery-rail img,
+    #biosseguranca .zl-integrated-photo img,
+    #fechar figure img {
+      animation: clinic-depth linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    #cuidado > .grid::after,
+    #avaliacoes::before,
+    .clinic-contact::after,
+    #precos > div:first-child::after {
+      animation: clinic-breeze linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .clinic-service section:not(:first-child) article,
+    .clinic-service [data-zl-related-links],
+    .clinic-prices > a {
+      animation: clinic-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+@keyframes clinic-choice {
+  from {
+    opacity: 0.45;
+    translate: 0 9px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes clinic-stroke {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes clinic-breeze {
+  from {
+    translate: 0 14px;
+    rotate: -4deg;
+  }
+  to {
+    translate: 0 -12px;
+    rotate: 4deg;
+  }
+}
+@keyframes clinic-depth {
+  from {
+    scale: 1.06;
+    translate: 0 -1.5%;
+  }
+  to {
+    scale: 1.04;
+    translate: 0 1.5%;
+  }
+}
+@keyframes clinic-rise {
+  from {
+    translate: 0 12px;
+    opacity: 0.7;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+#storyteller-encravada,
+#storyteller-encravada > .container-x > .py-8 {
+  padding-block: 0;
+}
+#equipe article .zl-integrated-photo .absolute.top-4 {
+  top: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 84%;
+  line-height: 1.4;
+  text-align: center;
+  border-radius: 99px;
+  letter-spacing: 0.1em;
+}
+#quiz .clinic-quiz-panel h3 {
+  scroll-margin-top: 88px;
+}
+#quiz .clinic-quiz-panel button {
+  min-height: 44px;
+}
+#quiz .clinic-quiz-panel button:hover {
+  border-color: var(--fern);
+  background: var(--moss);
+}
+#quiz .clinic-quiz-panel button:active {
+  background: var(--forest);
+}
+#quiz .clinic-quiz-panel button:active span {
+  color: var(--ivory);
+}
+.clinic-service section .text-white a.group span[aria-hidden] {
+  background: var(--forest);
+  color: white;
+}
+.clinic-service [data-zl-related-links] a {
+  background: transparent;
+  box-shadow: none;
+  padding: 18px 5px;
+  border: 0;
+  border-top: 1px solid #b4c8ba;
+  border-radius: 0;
+}
+#fechar .clinic-contact .grid > div:nth-child(2) {
+  color: var(--forest);
+}
+@media (min-width: 1024px) and (max-width: 1220px) {
+  #biosseguranca article {
+    flex-direction: column;
+    gap: 10px;
+  }
+  #biosseguranca article h3 {
+    font-size: 23px;
+  }
+  #equipe article.grid {
+    grid-template-columns: 1fr;
+  }
+  #avaliacoes article > div > div.flex {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  #ambiente .gallery-rail figure {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  #quiz .clinic-quiz-panel button[aria-pressed] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  #quiz .clinic-quiz-panel button[aria-pressed] span + span {
+    margin-top: 0;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    flex: none;
+  }
+  #quiz .clinic-quiz-panel button[aria-pressed] span:first-child {
+    min-width: 0;
+  }
+  #quiz .clinic-quiz-panel button[aria-pressed] span:last-child {
+    max-width: 85px;
+  }
+  #quiz .clinic-quiz-panel .grid:has(> button) {
+    grid-template-columns: 1fr;
+  }
+  .clinic-service section:not(:first-child) .grid {
+    row-gap: 22px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .clinic main h2 em {
+    animation: clinic-ink 0.8s var(--soft-ease) both;
+  }
+  @supports (animation-timeline: view()) {
+    .clinic main h2 em {
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+    .clinic main .gallery-rail img {
+      animation-timeline: view(block);
+    }
+  }
+}
+@keyframes clinic-ink {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 760px) {
+  .clinic-gallery {
+    margin-top: 20px;
+  }
+  .gallery-controls {
+    margin: 0 0 14px;
+  }
+  .clinic-contact span:has(> a.group) {
+    width: 100%;
+  }
+  #ambiente .container-x > .relative > .grid:first-child {
+    gap: 18px;
+  }
+  #ambiente .gallery-rail .zl-integrated-photo {
+    aspect-ratio: 1 / 1.04;
+  }
+}

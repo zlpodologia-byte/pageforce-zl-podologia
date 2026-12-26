@@ -64,7 +64,7 @@ export function ZlLegitimacySection() {
   };
 
   return (
-    <section className="relative border-t border-[#D9DAD7] bg-[linear-gradient(180deg,#EFEAE4_0%,#F8F7F4_100%)] py-12 lg:py-16">
+    <section id="visita" className="relative border-t border-[#D9DAD7] bg-[linear-gradient(180deg,#EFEAE4_0%,#F8F7F4_100%)] py-12 lg:py-16">
       <div className="container-x mx-auto max-w-[1600px]">
         <div className="relative">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#D9DAD7,transparent)]" />
@@ -75,7 +75,7 @@ export function ZlLegitimacySection() {
                 </Reveal>
                 <Reveal as="div" delay={70} className="mt-4 text-balance">
                   <DisplayHeading as="h2" size="md">
-                    Atendimento com hora marcada e endereço fácil de encontrar.
+                    Atendimento com hora marcada e endereço <em>fácil de encontrar.</em>
                   </DisplayHeading>
                 </Reveal>
                 <Reveal as="div" delay={140} className="mt-5 max-w-[48ch]">
@@ -217,7 +217,7 @@ export function ZlDecisionGuideSection({
   onPick,
 }: ZlDecisionGuideSectionProps) {
   return (
-    <section className="relative border-t border-[#D9DAD7] bg-[#FFFFFF] py-10 lg:py-12">
+    <section id="queixas" className="relative border-t border-[#D9DAD7] bg-[#FFFFFF] py-10 lg:py-12">
       <div className="container-x mx-auto max-w-[1600px]">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:items-start lg:gap-10">
           <div>
@@ -226,7 +226,7 @@ export function ZlDecisionGuideSection({
                 Queixas frequentes
               </EyebrowLabel>
               <DisplayHeading as="h2" size="md" className="mt-4 text-balance">
-                Qual destas situações se parece com o seu caso?
+                Qual destas situações se parece com <em>o seu caso?</em>
               </DisplayHeading>
               <BodyText as="p" size="md" className="mt-5 max-w-[42ch]">
                 Selecione a situação mais parecida com o que você está sentindo
