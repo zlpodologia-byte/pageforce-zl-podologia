@@ -1027,16 +1027,17 @@ export function ZlMobileStickyCta() {
       />
 
     <div
-      className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pb-3 transition-all duration-500 [transition-timing-function:var(--ease-haptic)] md:hidden ${
+      className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pb-[max(12px,env(safe-area-inset-bottom))] transition-all duration-500 [transition-timing-function:var(--ease-haptic)] md:hidden ${
         visible ?"translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
       aria-hidden={!visible}
+      inert={!visible}
     >
       <div className="pointer-events-auto mx-3 flex w-[calc(100%-1.5rem)] max-w-md items-center gap-2 rounded-full border border-[#D9DAD7] bg-white/95 p-1.5 shadow-[0_18px_46px_rgba(23,79,63,0.22)] backdrop-blur-sm">
         <a
           href={zlLinks.phoneTel}
           onClick={() => trackZlEvent("phone_click", { source: "sticky_mobile" })}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D9DAD7] bg-white text-[#26302B]"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D9DAD7] bg-white text-[#26302B]"
           aria-label="Ligar para a ZL Podologia"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
@@ -1048,17 +1049,17 @@ export function ZlMobileStickyCta() {
           target="_blank"
           rel="noreferrer"
           onClick={() => trackZlEvent("wa_click", { source: "sticky_mobile" })}
-          className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-[linear-gradient(135deg,#25d366_0%,#128c7e_100%)] px-3 py-2.5 text-[0.78rem] font-medium text-white shadow-[0_12px_32px_rgba(18,140,126,0.32)]"
+          className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-[#14644b] px-3 py-2.5 text-[0.78rem] font-medium text-white shadow-[0_12px_32px_rgba(18,140,126,0.32)]"
         >
           <ZlWhatsappIcon />
-          <span className="truncate">Agendar WhatsApp</span>
+          <span className="truncate">Agendar pelo WhatsApp</span>
         </a>
         <a
           href={zlLinks.maps}
           target="_blank"
           rel="noreferrer"
           onClick={() => trackZlEvent("maps_click", { source: "sticky_mobile" })}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D9DAD7] bg-white text-[#174F3F]"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D9DAD7] bg-white text-[#174F3F]"
           aria-label="Abrir no Google Maps"
         >
           <ZlPinIcon />

@@ -42,6 +42,7 @@ export interface ZlSeoLandingPageDefinition {
   eyebrow: string;
   intro: string;
   locationNote: string;
+  routeHref?: string;
   ctaLabel: string;
   ctaMessage: string;
   ctaSource: ZlWhatsappSource;

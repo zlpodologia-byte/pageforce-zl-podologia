@@ -1,0 +1,909 @@
+/* ZL — shared scale for the clinic and the public service guides */
+html:has(.clinic, .clinic-header) {
+  font-size: 16px;
+  scroll-padding-block: 0 100px;
+  --pine: #113f33;
+  --leaf: #14644b;
+  --paper: #faf9f4;
+  --rule: #cbd8ce;
+}
+body:has(.clinic, .clinic-header) {
+  font-size: 16px;
+  background: var(--paper);
+  color: var(--pine);
+}
+.clinic-width,
+.clinic-more > details > summary {
+  width: min(88%, 1320px);
+  margin-inline: auto;
+}
+.clinic-header {
+  position: relative;
+  z-index: 5;
+  background: var(--paper);
+}
+.clinic-header > div,
+.clinic-header nav,
+.clinic-brand,
+.clinic-actions,
+.clinic-book,
+.clinic-stars,
+.clinic-kicker,
+.clinic-ribbon .clinic-width,
+.clinic-ribbon .clinic-width > div,
+.clinic-portrait figcaption,
+.clinic-text {
+  display: flex;
+  align-items: center;
+}
+.clinic-header > div {
+  min-height: 94px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+}
+.clinic-brand {
+  font: 500 25px var(--font-display);
+  letter-spacing: -1.1px;
+  gap: 8px;
+}
+.clinic-brand span {
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+}
+.clinic-brand img {
+  width: 100%;
+  transform: scale(1.55);
+}
+.clinic-header nav {
+  gap: clamp(22px, 3vw, 56px);
+  font-size: 16px;
+}
+.clinic-header nav a {
+  padding-block: 12px;
+}
+.clinic-header nav a:hover,
+.clinic-text:hover,
+.clinic-stars:hover {
+  color: var(--leaf);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.clinic-toggle {
+  display: none;
+}
+.clinic-book,
+.clinic-text {
+  width: fit-content;
+  min-height: 48px;
+  gap: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  justify-content: center;
+}
+.clinic-book {
+  background: var(--leaf);
+  color: white;
+  padding: 0 26px;
+  border-radius: 100px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.clinic-header .clinic-book {
+  border: 1px solid var(--leaf);
+  background: none;
+  color: var(--pine);
+}
+.clinic-book:hover,
+.clinic-header .clinic-book:hover {
+  background: var(--pine);
+  color: white;
+  transform: translateY(-2px);
+}
+.clinic-book svg {
+  width: 21px;
+  height: 21px;
+}
+.clinic-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: clamp(32px, 3.2vw, 55px) 0;
+  gap: 3vw;
+}
+.clinic-intro {
+  padding: 25px 0;
+}
+.clinic-kicker {
+  font-size: 12px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  gap: 9px;
+  font-weight: 600;
+  color: var(--leaf);
+}
+.clinic-kicker svg {
+  width: 18px;
+  height: 18px;
+}
+.clinic-intro h1,
+.clinic-block h2,
+.clinic-more > h2,
+.clinic-closing h2,
+.clinic-service h1,
+.clinic-guides h3 {
+  font: 400 clamp(52px, 5.65vw, 86px) / 1.06 var(--font-display);
+  letter-spacing: -0.059em;
+  text-wrap: balance;
+}
+.clinic-intro h1 {
+  margin: 24px 0;
+}
+.clinic em {
+  color: var(--leaf);
+  font-style: italic;
+}
+.clinic-lead,
+.clinic-block p:not(.clinic-kicker),
+.clinic-closing p:not(.clinic-kicker) {
+  font-size: clamp(17px, 1.36vw, 21px);
+  line-height: 1.55;
+  color: #496058;
+  max-width: 43ch;
+}
+.clinic-actions {
+  gap: clamp(20px, 2.4vw, 42px);
+  margin: 32px 0 36px;
+}
+.clinic-actions .clinic-book,
+.clinic-closing .clinic-book {
+  min-height: 58px;
+  font-size: 17px;
+}
+.clinic-text {
+  color: var(--leaf);
+  font-size: 17px;
+  border-bottom: 1px solid currentColor;
+  min-height: 42px;
+}
+.clinic-text span,
+.clinic-ribbon a span {
+  font-size: 21px;
+  font-weight: 400;
+}
+.clinic-stars {
+  font-size: 15px;
+  gap: 10px;
+  width: fit-content;
+}
+.clinic-stars span {
+  letter-spacing: 2px;
+  color: #a66e24;
+  font-size: 18px;
+}
+.clinic-stars i {
+  height: 16px;
+  border-right: 1px solid #b6c2b6;
+}
+.clinic-portrait {
+  position: relative;
+  isolation: isolate;
+  height: clamp(500px, 42vw, 650px);
+  overflow: hidden;
+  background: #d4e0d6;
+  border-radius: 48% 48% 18px 18px / 44% 44% 18px 18px;
+}
+.clinic-portrait img {
+  object-fit: cover;
+  object-position: 50% 4%;
+  z-index: -1;
+}
+.clinic-portrait figcaption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 88px 32px 28px;
+  color: white;
+  background: linear-gradient(transparent, rgba(7, 37, 26, 0.78));
+  gap: 10px;
+  font-size: 15px;
+}
+.clinic-portrait strong {
+  display: block;
+  font: 400 29px var(--font-display);
+  letter-spacing: -0.03em;
+}
+.clinic-portrait span {
+  margin-right: auto;
+}
+.clinic-portrait button,
+.clinic-toggle {
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+}
+.clinic-portrait button {
+  display: grid;
+  border: 1px solid #ffffffa6;
+  border-radius: 50%;
+  background: #0a302827;
+}
+.clinic-portrait button:hover {
+  background: #0d3e32;
+}
+.clinic-ribbon {
+  background: var(--pine);
+  color: #d6e6da;
+}
+.clinic-ribbon .clinic-width {
+  padding-block: 32px;
+  justify-content: space-between;
+  gap: 24px;
+}
+.clinic-ribbon .clinic-width > div {
+  gap: 18px;
+  line-height: 1.6;
+}
+.clinic-ribbon strong {
+  display: block;
+  font-weight: 500;
+  font-size: 17px;
+  color: white;
+}
+.clinic-ribbon svg {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+}
+.clinic-ribbon a {
+  white-space: nowrap;
+  color: white;
+  border-bottom: 1px solid #97b4a6;
+  padding: 6px 0;
+}
+.clinic-ribbon a span {
+  margin-left: 12px;
+}
+.clinic-block,
+.clinic-closing {
+  padding-block: clamp(68px, 7vw, 116px);
+}
+.clinic-columns {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 8vw;
+  align-items: start;
+}
+.clinic-block h2,
+.clinic-more > h2,
+.clinic-closing h2 {
+  font-size: clamp(40px, 4.25vw, 68px);
+  margin: 20px 0 24px;
+}
+.clinic-block h2 em {
+  display: block;
+}
+.clinic-block .clinic-text {
+  margin-top: 24px;
+}
+.clinic-prices > a,
+.clinic-block summary,
+.clinic-more > details > summary,
+.clinic-prices dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid var(--rule);
+  padding: 21px 0;
+  cursor: pointer;
+}
+.clinic-prices > a {
+  color: #496058;
+  line-height: 1.5;
+}
+.clinic-prices > a strong,
+.clinic-guides h3 {
+  display: block;
+  font: 500 clamp(22px, 1.9vw, 29px) / 1.3 var(--font-display);
+  letter-spacing: -0.035em;
+  margin-bottom: 5px;
+  color: var(--pine);
+}
+.clinic-prices > a span:last-child {
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  flex: 0 0 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  transition: 0.25s;
+}
+.clinic-prices > a:hover span:last-child {
+  color: white;
+  background: var(--leaf);
+  transform: rotate(12deg);
+}
+.clinic-block summary,
+.clinic-more > details > summary {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.35;
+  list-style: none;
+}
+.clinic summary::-webkit-details-marker {
+  display: none;
+}
+.clinic-block summary::after,
+.clinic-more > details > summary::after {
+  content: "+";
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--leaf);
+}
+.clinic-block details[open] > summary::after,
+.clinic-more > details[open] > summary::after {
+  content: "−";
+}
+.clinic-block details p:not(.clinic-kicker) {
+  font-size: 17px;
+  max-width: 62ch;
+  padding-bottom: 24px;
+}
+.clinic-prices dl div {
+  padding: 14px 0;
+  cursor: auto;
+  align-items: start;
+}
+.clinic-prices dd {
+  text-align: right;
+  color: var(--leaf);
+  font-weight: 500;
+}
+.clinic-team,
+.clinic-closing {
+  background: #e4ece3;
+}
+.clinic-team .clinic-columns {
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+}
+.clinic-team img {
+  width: 100%;
+  height: 100%;
+  max-height: 570px;
+  object-fit: cover;
+  border-radius: 12px 120px 12px 12px;
+}
+.clinic-team blockquote {
+  margin-top: 24px;
+  font: italic 21px/1.5 var(--font-display);
+}
+.clinic-team cite {
+  display: block;
+  font: 500 14px var(--font-sans);
+  margin-top: 16px;
+}
+.clinic-more {
+  padding-top: 64px;
+}
+.clinic-more > h2 {
+  margin-inline: auto;
+  margin-bottom: 32px;
+}
+.clinic-more > details > summary {
+  font-size: 21px;
+}
+.clinic-more > details:last-child > summary {
+  border-bottom: 1px solid var(--rule);
+}
+.clinic-guides {
+  border-top: 1px solid var(--rule);
+  margin-top: 72px;
+  padding-top: 8px;
+}
+.clinic-guides h3 {
+  margin: 30px 0 12px;
+}
+.clinic-guides p:not(.clinic-kicker) {
+  max-width: none;
+  font-size: 17px;
+}
+.clinic-guides nav {
+  display: flex;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.clinic-guides a,
+.clinic-credits a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  padding-block: 8px;
+}
+.clinic-closing {
+  text-align: center;
+  padding-inline: 20px;
+}
+.clinic-closing p,
+.clinic-closing a {
+  margin-inline: auto;
+  justify-content: center;
+}
+.clinic-closing a {
+  margin-top: 24px;
+}
+.clinic-credits {
+  text-align: center;
+  padding: 24px;
+  font-size: 14px;
+}
+.clinic :focus-visible,
+.clinic-header :focus-visible,
+.clinic-service :focus-visible {
+  outline: 3px solid #ac722a;
+  outline-offset: 4px;
+}
+@media (min-width: 1000px) {
+  #precos > div:first-child {
+    position: sticky;
+    top: 56px;
+  }
+}
+@media (max-width: 1000px) {
+  .clinic-width,
+  .clinic-more > details > summary {
+    width: 92%;
+  }
+  .clinic-header nav {
+    gap: 15px;
+    font-size: 14px;
+  }
+  .clinic-brand {
+    font-size: 21px;
+  }
+  .clinic-actions {
+    gap: 14px;
+  }
+  .clinic-actions .clinic-book {
+    padding-inline: 16px;
+    font-size: 15px;
+  }
+  .clinic-ribbon .clinic-width > div {
+    gap: 10px;
+    font-size: 14px;
+  }
+  .clinic-ribbon strong {
+    font-size: 15px;
+  }
+  .clinic-ribbon .clinic-width {
+    gap: 12px;
+  }
+  .clinic-columns {
+    gap: 4vw;
+  }
+}
+@media (max-width: 860px) {
+  .clinic-header > div {
+    min-height: 72px;
+    gap: 12px;
+  }
+  .clinic-header nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--paper);
+    padding: 14px 5% 26px;
+    box-shadow: 0 24px 35px #15312320;
+  }
+  .clinic-header nav[data-open="true"] {
+    display: grid;
+    gap: 0;
+    font-size: 18px;
+  }
+  .clinic-toggle {
+    display: grid;
+    order: 3;
+    margin-right: -9px;
+  }
+  .clinic-header .clinic-book {
+    margin-left: auto;
+    min-height: 42px;
+    padding-inline: 16px;
+    font-size: 15px;
+    gap: 7px;
+  }
+  .clinic-header .clinic-book svg {
+    width: 17px;
+  }
+  .clinic-brand span {
+    width: 43px;
+    height: 43px;
+  }
+  .clinic-header nav a {
+    border-bottom: 1px solid var(--rule);
+  }
+}
+@media (max-width: 760px) {
+  .clinic-width,
+  .clinic-more > details > summary {
+    width: 90%;
+  }
+  .clinic-hero,
+  .clinic-columns,
+  .clinic-team .clinic-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .clinic-hero {
+    padding: 25px 0 22px;
+    gap: 22px;
+  }
+  .clinic-intro {
+    padding: 0;
+  }
+  .clinic-intro h1 {
+    font-size: clamp(40px, 11.35vw, 65px);
+    margin: 14px 0;
+    line-height: 1.05;
+  }
+  .clinic-kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.135em;
+    gap: 6px;
+  }
+  .clinic-kicker svg {
+    width: 15px;
+    height: 15px;
+  }
+  .clinic-lead {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .clinic-actions {
+    margin: 19px 0 14px;
+    gap: 18px;
+  }
+  .clinic-actions .clinic-book {
+    min-height: 50px;
+    padding-inline: 18px;
+    gap: 8px;
+  }
+  .clinic-actions .clinic-text {
+    font-size: 15px;
+    gap: 5px;
+  }
+  .clinic-stars {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .clinic-stars span {
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+  .clinic-portrait {
+    height: clamp(300px, 82vw, 445px);
+    border-radius: 150px 150px 12px 12px;
+  }
+  .clinic-portrait figcaption {
+    padding: 58px 16px 16px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  .clinic-portrait strong {
+    font-size: 22px;
+  }
+  .clinic-ribbon .clinic-width {
+    align-items: start;
+    flex-direction: column;
+    padding-block: 25px;
+    gap: 18px;
+  }
+  .clinic-ribbon svg {
+    width: 23px;
+    height: 23px;
+  }
+  .clinic-ribbon .clinic-width > div {
+    gap: 16px;
+  }
+  .clinic-ribbon a {
+    margin-left: 39px;
+  }
+  .clinic-block,
+  .clinic-closing {
+    padding-block: 50px;
+  }
+  .clinic-team img {
+    height: 275px;
+    object-position: 50% 16%;
+    border-radius: 10px 76px 10px 10px;
+  }
+  .clinic-block h2 {
+    margin: 13px 0 18px;
+  }
+  .clinic-more {
+    padding-top: 32px;
+  }
+  .clinic-more > details > summary {
+    font-size: 17px;
+  }
+  .clinic-prices > a {
+    font-size: 14px;
+    padding: 16px 0;
+  }
+  .clinic-block summary {
+    font-size: 16px;
+  }
+  .clinic-prices dl div {
+    font-size: 14px;
+  }
+  .clinic-credits {
+    padding-bottom: 96px;
+  }
+}
+@media (max-width: 385px) {
+  .clinic-header > div {
+    gap: 6px;
+  }
+  .clinic-brand {
+    font-size: 18px;
+    gap: 3px;
+  }
+  .clinic-actions {
+    gap: 12px;
+  }
+  .clinic-actions .clinic-book,
+  .clinic-header .clinic-book {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+  .clinic-actions .clinic-text {
+    font-size: 14px;
+  }
+}
+@media (max-width: 348px) {
+  .clinic-header .clinic-book svg,
+  .clinic-actions .clinic-text span {
+    display: none;
+  }
+  .clinic-brand span {
+    width: 35px;
+    height: 35px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clinic *,
+  .clinic-header *,
+  .clinic-service * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.clinic-service {
+  background: var(--paper);
+  color: var(--pine);
+}
+.clinic-service > section:first-child {
+  width: min(88%, 1320px);
+  max-width: none;
+  padding: 50px 0 64px;
+  gap: 6vw;
+}
+.clinic-service h1 {
+  font-size: clamp(44px, 4.6vw, 76px);
+  color: var(--pine);
+}
+.clinic-service > section:first-child > div:last-child {
+  border: 0;
+  box-shadow: none;
+  border-radius: 150px 14px 14px 14px;
+}
+.clinic-service > section:first-child p {
+  line-height: 1.5;
+}
+.clinic-service > section:first-child a {
+  font-size: 15px;
+  letter-spacing: 0;
+  font-weight: 500;
+  min-height: 48px;
+  box-shadow: none;
+}
+.clinic-service > section:first-child a:first-child {
+  background: var(--leaf);
+}
+.clinic-service .clinic-time {
+  margin-top: 22px;
+  color: var(--leaf);
+  font-weight: 500;
+}
+.clinic-service .clinic-time + p {
+  margin-top: 6px;
+}
+.clinic-tariff {
+  display: block;
+  margin-top: 20px;
+}
+.clinic-tariff > div {
+  background: none;
+  border: none;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 11px 0;
+}
+.clinic-tariff > div p {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--pine);
+}
+.clinic-service [data-cta-placement="hero"] {
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.clinic-service h2 {
+  letter-spacing: -0.025em;
+  color: var(--pine);
+}
+.clinic-service section:not(:first-child) p.text-sm {
+  font-size: 16px;
+}
+.clinic-wellness {
+  padding: 40px 0 60px;
+}
+.clinic-wellness h2 {
+  font: 400 36px var(--font-display);
+}
+.clinic-wellness dl {
+  margin-top: 24px;
+}
+.clinic-wellness dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 22px;
+  padding-block: 16px;
+  border-top: 1px solid var(--rule);
+}
+.clinic-wellness dd {
+  font-weight: 500;
+  text-align: right;
+}
+.clinic-consent,
+.clinic-preferences {
+  color: #38594e;
+  font-size: 14px;
+}
+.clinic-consent,
+.clinic-consent div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.clinic-consent {
+  padding: 14px 5%;
+  background: #edf1ea;
+}
+.clinic-consent button,
+.clinic-preferences {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 19px;
+}
+.clinic-consent button {
+  border: 1px solid #83978b;
+  border-radius: 26px;
+}
+.clinic-consent button:hover {
+  background: white;
+}
+.clinic-preferences {
+  margin: 0 auto;
+  display: block;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13px;
+}
+@media (max-width: 960px) {
+  .clinic-service > section:first-child {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 32px;
+  }
+  .clinic-service > section:first-child > div:last-child {
+    min-height: 315px;
+    border-radius: 80px 12px 12px 12px;
+  }
+  .clinic-service > section:first-child p {
+    margin-block: 10px 0;
+  }
+  .clinic-service h1 {
+    font-size: clamp(36px, 9vw, 54px);
+    margin-top: 10px;
+  }
+  .clinic-service .clinic-tariff p {
+    margin: 0;
+    font-size: 16px;
+  }
+  .clinic-service [data-cta-placement="hero"] {
+    flex-direction: row;
+    gap: 10px;
+  }
+  .clinic-service [data-cta-placement="hero"] a {
+    justify-content: center;
+    font-size: 14px;
+    padding: 8px 14px;
+    gap: 7px;
+  }
+  .clinic-service [data-cta-placement="hero"] a:first-child span:last-child {
+    display: none;
+  }
+  .clinic-service .clinic-time {
+    font-size: 14px;
+  }
+}
+.clinic-art {
+  position: relative;
+}
+.clinic-sprig {
+  position: absolute;
+  width: 23%;
+  top: 2%;
+  left: 1%;
+  color: #63846b;
+  pointer-events: none;
+  transform: rotate(-6deg);
+}
+.clinic-service .clinic-steps article {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  background: none;
+  padding: 24px 14px 18px 0;
+}
+.clinic-service .clinic-steps article > span {
+  background: none;
+  font: italic 34px var(--font-display);
+  color: var(--leaf);
+}
+.clinic-service .clinic-steps article h2 {
+  font: 500 23px/1.3 var(--font-display);
+}
+.clinic-service .clinic-tariff p {
+  margin: 0;
+}
+.clinic-prices > a,
+.clinic-block summary {
+  scroll-margin-bottom: 100px;
+}
+@media (max-width: 760px) {
+  .clinic-sprig {
+    width: 21%;
+    top: 0;
+    left: 0;
+  }
+  .clinic-prices > a strong {
+    line-height: 1.25;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .clinic-portrait img {
+    animation: zl-portrait 0.52s ease-out both;
+  }
+}
+@keyframes zl-portrait {
+  from {
+    transform: scale(1.035);
+  }
+  to {
+    transform: scale(1);
+  }
+}

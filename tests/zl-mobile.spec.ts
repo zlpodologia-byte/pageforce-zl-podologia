@@ -1,0 +1,95 @@
+import { expect, test } from "@playwright/test";
+import { PUBLIC_STATIC_ROUTES } from "../lib/site";
+
+test.use({ viewport: { width: 390, height: 844 }, contextOptions: { reducedMotion: "reduce" } });
+
+test("mobile navigation and booking stay accessible", async ({ page }) => {
+  await page.goto("/");
+  const heading = page.locator("h1");
+  await expect(heading).toHaveCount(1);
+  await expect(page.locator(".clinic-actions .clinic-book")).toBeInViewport();
+  await expect(page.getByText(/Atendimento imediato/i)).toHaveCount(0);
+  await page.getByRole("button", { name: "Próxima foto" }).click();
+  await expect(page.locator("figcaption strong").first()).toHaveText(
+    "A clínica",
+  );
+  await page.getByRole("button", { name: "Foto anterior" }).click();
+  await page.getByRole("button", { name: "Abrir menu" }).click();
+  await page
+    .getByRole("link", { name: "Serviços e preços", exact: true })
+    .click();
+  await expect(page.locator("#precos h2")).toBeInViewport();
+  await page.getByText("Tabela completa e formas de pagamento").click();
+  await expect(page.locator(".clinic-prices dl")).toBeVisible();
+  await page.locator(".clinic-prices a").first().click();
+  await expect(page).toHaveURL(/unha-encravada-fortaleza$/);
+});
+
+test("consent gates analytics and one WhatsApp click records one event", async ({
+  page,
+  context,
+}) => {
+  const events: Record<string, unknown>[] = [];
+  await context.route("**/api/wa?*", (route) => route.fulfill({ status: 204 }));
+  await context.route("**/api/zl-events", (route) => {
+    events.push(route.request().postDataJSON());
+    return route.fulfill({ status: 204 });
+  });
+  await page.goto("/?utm_source=test");
+  await page.getByText("Recusar", { exact: true }).click();
+  await page.locator(".clinic-actions .clinic-book").click();
+  expect(events).toHaveLength(0);
+  await page.getByText("Preferências de cookies", { exact: true }).click();
+  await page.getByText("Aceitar", { exact: true }).click();
+  for (const [path, source] of [
+    ["/", "hero_primary"],
+    ["/unha-encravada-fortaleza", "service_ingrown_page"],
+    ["/onicomicose-fortaleza", "service_fungus_page"],
+  ]) {
+    await page.goto(path + "?utm_source=test");
+    await page
+      .locator(".clinic-actions .clinic-book, [data-cta-placement=hero] a")
+      .first()
+      .click();
+    await expect
+      .poll(
+        () =>
+          events.filter((e) => e.event === "wa_click" && e.source === source)
+            .length,
+      )
+      .toBe(1);
+  }
+  expect(events.filter((e) => e.event === "wa_click")).toHaveLength(3);
+  expect(JSON.stringify(events)).not.toMatch(/utm_source|session_id/);
+});
+
+test("retains canonical redirects and rejects nonexistent pages", async ({
+  request,
+}) => {
+  const old = await request.get("/lab/zl-podologia", { maxRedirects: 0 });
+  expect(old.status()).toBe(308);
+  expect((await request.get("/pricing", { maxRedirects: 0 })).status()).toBe(
+    404,
+  );
+  const wa = await request.get("/api/wa?source=hero_primary", {
+    maxRedirects: 0,
+  });
+  expect(wa.status()).toBe(307);
+  expect(new URL(wa.headers().location).searchParams.get("phone")).toBe(
+    "5585994358505",
+  );
+  expect(wa.headers()["x-robots-tag"]).toContain("noindex");
+});
+
+test("no horizontal overflow on the 14 public routes", async ({ page }) => {
+  for (const path of PUBLIC_STATIC_ROUTES) {
+    await page.goto(path);
+    for (const width of [360, 390, 430, 768, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        path,
+      ).toBeLessThanOrEqual(width);
+    }
+  }
+});

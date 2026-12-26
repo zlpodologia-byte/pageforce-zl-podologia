@@ -19,15 +19,14 @@ const EVENT_NAMES = new Set([
 ]);
 
 const STRING_FIELDS = [
+  "channel",
   "source",
   "service",
   "placement",
   "tab",
   "recommended_service",
   "zl_event_schema",
-  "sent_at",
   "page_path",
-  "session_id",
 ] as const;
 
 const NUMBER_FIELDS = ["step", "card_index"] as const;
@@ -71,7 +70,7 @@ export async function POST(request: Request) {
 
   for (const key of STRING_FIELDS) {
     const value = cleanString(input[key]);
-    if (value) {
+    if (value && /^[a-zA-Z0-9_./-]+$/.test(value)) {
       logPayload[key] = value;
     }
   }

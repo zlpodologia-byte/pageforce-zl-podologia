@@ -22,9 +22,6 @@ import {
 } from "@/components/zl-podologia/zlSeoClusterLinks";
 
 export function ZlFooterSection() {
-  const footerMapPreviewSrc = `https://www.google.com/maps?q=${encodeURIComponent(
-    `${zlLocation.streetAddress}, ${zlLocation.district}, ${zlLocation.city}`
-  )}&hl=pt-BR&z=17&output=embed`;
   const footerPillClassName =
     "inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[0.84rem] text-white ring-1 ring-white/18 backdrop-blur-sm transition-colors hover:bg-white/15";
 
@@ -120,13 +117,9 @@ export function ZlFooterSection() {
           </div>
 
           <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-[linear-gradient(180deg,rgba(255,255,255,0.1)_0%,rgba(255,255,255,0.035)_100%)] shadow-[0_22px_54px_rgba(8,32,25,0.2)]">
-            <iframe
-              title="Previa do mapa da ZL Podologia em Fortaleza"
-              src={footerMapPreviewSrc}
-              className="pointer-events-none absolute inset-0 h-full min-h-[17rem] w-full border-0 opacity-90 saturate-[0.82]"
-              loading="lazy"
-              tabIndex={-1}
-            />
+            <Image src="/zl-podologia/social/edited-pro/marca/fachada-clinica-sem-grade-2026-04-28.jpg"
+              fill sizes="(max-width:1024px) 100vw, 55vw" className="object-cover opacity-50"
+              alt="Entrada da ZL Podologia na Galeria José Bernardo" />
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(23,79,63,0.12)_0%,rgba(23,79,63,0.56)_100%)]" />
 
             <a
@@ -136,7 +129,7 @@ export function ZlFooterSection() {
               onClick={() =>
                 trackZlEvent("maps_click", { source: "footer_preview" })
               }
-              aria-label="Abrir localizacao da ZL Podologia no Google Maps"
+              aria-label="Abrir localização da ZL Podologia no Google Maps"
               className="relative flex h-full min-h-[18rem] flex-col justify-between p-5 text-white transition-colors hover:bg-white/[0.03] sm:p-6"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -160,7 +153,7 @@ export function ZlFooterSection() {
                   Veja a rota antes de sair.
                 </h3>
                 <p className="mt-3 max-w-[30ch] text-[0.86rem] leading-[1.55] text-white/78">
-                  {zlLocation.streetAddress}. Um clique abre a localizacao
+                  {zlLocation.streetAddress}. Um clique abre a localização
                   oficial da ZL no Google Maps.
                 </p>
               </div>

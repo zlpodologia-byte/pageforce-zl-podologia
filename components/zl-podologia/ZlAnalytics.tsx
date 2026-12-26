@@ -1,10 +1,33 @@
 "use client";
 
+import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 const ZL_EVENT_ENDPOINT = "/api/zl-events";
-const ZL_SESSION_STORAGE_KEY = "zl_funnel_session_id";
+export const CONSENT_KEY = "zl-cookie-consent";
+export const CONSENT_CHANGE = "zl-consent-change";
+
+export function consentChoice() {
+  try {
+    return window.localStorage.getItem(CONSENT_KEY);
+  } catch {
+    return "declined";
+  }
+}
+
+function allowed() {
+  return consentChoice() === "accepted";
+}
+
+export function subscribeConsent(callback: () => void) {
+  window.addEventListener(CONSENT_CHANGE, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(CONSENT_CHANGE, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
 const ZL_GA_MEASUREMENT_ID = "G-JX1Y5LNLT5";
 
 /**
@@ -62,28 +85,10 @@ interface ZlTrackEventParams {
   [key: string]: string | number | boolean | undefined;
 }
 
-function getZlSessionId(): string | undefined {
-  try {
-    const existing = window.localStorage.getItem(ZL_SESSION_STORAGE_KEY);
-    if (existing) return existing;
-
-    const next =
-      typeof window.crypto?.randomUUID === "function"
-        ? window.crypto.randomUUID()
-        : `zl-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-
-    window.localStorage.setItem(ZL_SESSION_STORAGE_KEY, next);
-    return next;
-  } catch {
-    return undefined;
-  }
-}
-
 function sendZlServerEvent(payload: Record<string, unknown>): void {
   const serverPayload = {
     ...payload,
-    page_path: `${window.location.pathname}${window.location.search}`,
-    session_id: getZlSessionId(),
+    page_path: window.location.pathname,
   };
   const body = JSON.stringify(serverPayload);
 
@@ -91,7 +96,7 @@ function sendZlServerEvent(payload: Record<string, unknown>): void {
     if (typeof window.navigator.sendBeacon === "function") {
       const sent = window.navigator.sendBeacon(
         ZL_EVENT_ENDPOINT,
-        new Blob([body], { type: "application/json" })
+        new Blob([body], { type: "application/json" }),
       );
       if (sent) return;
     }
@@ -113,7 +118,7 @@ declare global {
     gtag?: (
       command: string,
       eventName: string,
-      params?: Record<string, unknown>
+      params?: Record<string, unknown>,
     ) => void;
     dataLayer?: unknown[];
   }
@@ -125,12 +130,17 @@ declare global {
  */
 export function trackZlEvent(
   name: ZlTrackEventName,
-  params: ZlTrackEventParams = {}
+  params: ZlTrackEventParams = {},
 ): void {
   if (typeof window === "undefined") return;
 
-  // Always push to dataLayer (works with GTM too).
+  if (!allowed()) return;
+  const source = new URLSearchParams(window.location.search).get("utm_source")?.toLowerCase();
+  const channel = source && ["google","ig","instagram","facebook","chatgpt","gemini","maps"].includes(source)
+    ? source
+    : undefined;
   const payload = {
+    channel,
     event: name,
     ...params,
     zl_event_schema: "v7a",
@@ -142,13 +152,12 @@ export function trackZlEvent(
 
   // Gtag direct (GA4) when loaded.
   if (typeof window.gtag === "function") {
-    window.gtag("event", name, params);
+    window.gtag("event", name, { ...params, channel });
     return;
   }
 
   // Dev stub — console only so it's visible in QA.
   if (process.env.NODE_ENV !== "production") {
-    // eslint-disable-next-line no-console
     console.info("[zl-analytics]", name, params);
   }
 }
@@ -163,12 +172,13 @@ export function trackZlEvent(
  * dedupe on element presence).
  */
 export function ZlAnalytics() {
+  const consent = useSyncExternalStore(subscribeConsent, allowed, () => false);
   const gaId = process.env.NEXT_PUBLIC_GA_ID ?? ZL_GA_MEASUREMENT_ID;
   const observersRef = useRef<IntersectionObserver[]>([]);
 
   // Scroll observers — depth markers for key sections.
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (!consent) return;
 
     const firedOnce = new Set<string>();
     const observers: IntersectionObserver[] = [];
@@ -187,7 +197,7 @@ export function ZlAnalytics() {
             }
           }
         },
-        { threshold: 0.25 }
+        { threshold: 0.25 },
       );
       io.observe(node);
       observers.push(io);
@@ -202,36 +212,34 @@ export function ZlAnalytics() {
     return () => {
       for (const o of observers) o.disconnect();
     };
-  }, []);
+  }, [consent]);
 
   // Service landing tracking — `service_view` + `wa_click` delegado.
   // Escopo restrito a `[data-service-view]` (paginas de servico): a home
   // ja dispara `wa_click` manual nos CTAs, entao o listener delegado
   // ignora qualquer clique fora desse container (sem double-fire).
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (!consent) return;
 
     const serviceHost = document.querySelector("[data-service-view]");
     if (!serviceHost) return;
 
-    const service =
-      serviceHost.getAttribute("data-service-view") ?? undefined;
+    const service = serviceHost.getAttribute("data-service-view") ?? undefined;
     trackZlEvent("service_view", { service });
 
     const onClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
-      const anchor = target?.closest?.('a[href*="/api/wa"]') as
-        | HTMLAnchorElement
-        | null;
+      const anchor = target?.closest?.(
+        'a[href*="/api/wa"]',
+      ) as HTMLAnchorElement | null;
       if (!anchor || !serviceHost.contains(anchor)) return;
 
       let source: string | undefined;
       try {
         source =
-          new URL(
-            anchor.href,
-            window.location.origin
-          ).searchParams.get("source") ?? undefined;
+          new URL(anchor.href, window.location.origin).searchParams.get(
+            "source",
+          ) ?? undefined;
       } catch {
         source = undefined;
       }
@@ -247,15 +255,20 @@ export function ZlAnalytics() {
     return () => {
       document.removeEventListener("click", onClick);
     };
-  }, []);
+  }, [consent]);
 
-  if (!gaId) {
-    // No GA_ID configured — dev mode, we just rely on dataLayer + console.
+  if (
+    !consent ||
+    !gaId ||
+    window.location.hostname !== "www.zlpodologia.com.br"
+  ) {
+    // Keep local previews out of production reports.
     return null;
   }
 
   return (
     <>
+      <Analytics />
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
         strategy="afterInteractive"

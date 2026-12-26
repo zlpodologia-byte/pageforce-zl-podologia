@@ -4,7 +4,6 @@ import { resolve } from "node:path";
 import { notFound } from "next/navigation";
 import {
   type AssetManifest,
-  ZL_ASSET_MANIFEST_RELATIVE_PATH,
   assetManifestSchema,
 } from "@/scripts/zl-asset-pipeline";
 
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 async function readAssetManifest(): Promise<AssetManifest> {
-  const manifestPath = resolve(process.cwd(), ZL_ASSET_MANIFEST_RELATIVE_PATH);
+  const manifestPath = resolve(process.cwd(), "public/zl-podologia/generated/v10/manifest.json");
   const raw = await readFile(manifestPath, "utf8");
 
   return assetManifestSchema.parse(JSON.parse(raw));

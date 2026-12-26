@@ -1,5 +1,6 @@
+import { ZlClinicHeader } from "./ZlClinicHeader";
+import { ZlCookieBanner } from "./ZlCookieBanner";
 import Image from "next/image";
-import Link from "next/link";
 import { ZlAnalytics } from "@/components/zl-podologia/ZlAnalytics";
 import { ZlRelatedLinks } from "@/components/zl-podologia/ZlSeoLandingPage";
 import {
@@ -25,8 +26,10 @@ export function ZlIngrownServicePage() {
   return (
     <>
       <ZlAnalytics />
-      <main className="min-h-screen bg-[#F8F7F4] text-[#26302B]">
+      <ZlClinicHeader />
+      <main data-service-view="ingrown" className="clinic-service min-h-screen bg-[#F8F7F4] text-[#26302B]">
         <HeroSection />
+        <ZlCookieBanner />
         <section className="border-y border-[#E4E0D8] bg-white">
           <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-2 md:px-8">
             <Checklist
@@ -45,9 +48,9 @@ export function ZlIngrownServicePage() {
           <SectionHeader
             eyebrow="Como funciona"
             title="Atendimento com triagem, alívio e continuidade"
-            body="O objetivo é resolver a queixa possível dentro da podologia e não empurrar promessa de cura. Quando o caso pede médico, isso precisa vir antes."
+            body="A podóloga explica o procedimento, os cuidados em casa e quando procurar avaliação médica."
           />
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="clinic-steps mt-8 grid gap-4 md:grid-cols-3">
             {zlIngrownSteps.map((step, index) => (
               <article
                 key={step.title}
@@ -77,12 +80,6 @@ function HeroSection() {
   return (
     <section className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-16 pt-8 md:grid-cols-[1.05fr_0.95fr] md:px-8 md:pb-20 md:pt-12">
       <div className="flex flex-col justify-center">
-        <Link
-          href="/"
-          className="mb-8 w-fit rounded-full border border-[#D9DAD7] bg-white/70 px-4 py-2 text-xs font-medium text-[#0F6B46] transition hover:border-[#0F6B46]"
-        >
-          ZL Podologia
-        </Link>
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6B46]">
           Podologia clínica na Parquelândia
         </p>
@@ -90,11 +87,10 @@ function HeroSection() {
           Unha encravada em Fortaleza
         </h1>
         <p className="mt-6 max-w-xl text-base leading-8 text-[#4B5650] md:text-lg">
-          Atendimento para dor, inflamação e unha que volta a encravar, com
-          triagem prévia, instrumental rastreado e orientação clara sobre quando
-          a podologia é indicada.
+          Quanto custa tratar a unha encravada? O preço varia conforme o grau.
+          A podóloga confirma o valor na avaliação presencial. Consulte a próxima vaga e as condições de retorno pelo WhatsApp.
         </p>
-        <div className="mt-8 grid gap-3 text-sm text-[#26302B] sm:grid-cols-2">
+        <div className="clinic-tariff mt-8 grid gap-3 text-sm text-[#26302B] sm:grid-cols-2">
           {zlIngrownPrices.map((price) => (
             <PriceCard
               key={price.label}
@@ -103,10 +99,10 @@ function HeroSection() {
             />
           ))}
         </div>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row" data-cta-placement="hero">
           <ZlPrimaryLink
             href={ZL_INGROWN_WHATSAPP_HREF}
-            label="Avaliar pelo WhatsApp"
+            label="Consultar horários"
             icon={<ZlWhatsappIcon />}
           />
           <ZlSecondaryLink
@@ -115,6 +111,7 @@ function HeroSection() {
             icon={<ZlPinIcon />}
           />
         </div>
+        <p className="clinic-time">Terça a sexta, 9h às 16h · Sábado, 9h às 12h</p>
         <p className="mt-5 max-w-xl text-sm leading-6 text-[#6B746F]">
           ZL Podologia fica na Parquelândia, na Av. Bezerra de Menezes, 2203,
           Sala 5, Galeria José Bernardo. O atendimento não substitui avaliação
@@ -126,7 +123,8 @@ function HeroSection() {
           src={ZL_INGROWN_HERO_IMAGE}
           alt="Podóloga da ZL Podologia em atendimento para unha encravada"
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="(min-width: 768px) 46vw, 100vw"
           className="object-cover"
         />
@@ -174,7 +172,7 @@ function FaqSection() {
         title="FAQ de unha encravada"
         body="Respostas curtas para decidir se vale chamar a clínica agora ou procurar atendimento médico primeiro."
       />
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
+      <div className="clinic-steps mt-8 grid gap-4 md:grid-cols-3">
         {zlIngrownFaqs.map((item) => (
           <article
             key={item.question}

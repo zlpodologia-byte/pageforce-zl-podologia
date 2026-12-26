@@ -8,7 +8,6 @@ import {
   zlFaq,
   zlLocation,
   zlScheduleSchema,
-  zlInteractiveServices,
   zlPricingGroups,
 } from "@/components/zl-podologia/zlPodologiaContent";
 
@@ -17,10 +16,10 @@ import {
 /* ------------------------------------------------------------------ */
 
 const description =
-  "Podologia clínica em Fortaleza (Parquelândia) para unha encravada, fungos, podoprofilaxia e reflexologia podal. 5,0 no Google, cuidado humanizado com Zucarina e Jannié. Agende pelo WhatsApp.";
+  "Veja preços para unha encravada, fungos e limpeza dos pés. Atendimento com hora marcada na Av. Bezerra de Menezes, 2203, sala 5. Agende pelo WhatsApp.";
 
 export const metadata: Metadata = {
-  title: "Podóloga em Fortaleza | ZL Podologia na Parquelândia",
+  title: "Podóloga em Fortaleza | Preços e horários na Parquelândia · ZL",
   description,
   authors: [{ name: "ZL Podologia" }],
   alternates: { canonical: "/" },
@@ -78,6 +77,18 @@ interface JsonLdObject {
 }
 type JsonLdArray = JsonLdValue[];
 
+function offerPrice(text: string): JsonLdObject {
+  const [first, last] = Array.from(text.matchAll(/R\$\s*([0-9]+(?:,[0-9]+)?)/g),
+    match => Number(match[1].replace(",", ".")));
+  if (first === undefined) return {};
+  const range = last !== undefined || /a partir/i.test(text);
+  return { priceSpecification: {
+    "@type": "PriceSpecification", priceCurrency: "BRL", description: text,
+    ...(range ? { minPrice: first } : { price: first }),
+    ...(last !== undefined ? { maxPrice: last } : {}),
+  } };
+}
+
 function buildSchemaGraph(): JsonLdObject {
   // LocalBusiness + HealthAndBeautyBusiness ligados à ficha oficial
   // de Fortaleza (Galeria Jose Bernardo, Parquelandia).
@@ -85,19 +96,15 @@ function buildSchemaGraph(): JsonLdObject {
   // 3 buckets, cada linha com valor numerico (ou faixa) + descricao.
   const offerCatalog: JsonLdObject = {
     "@type": "OfferCatalog",
-    name: "Servicos ZL Podologia",
+    name: "Serviços ZL Podologia",
+    url: `${ZL_CANONICAL_URL}/#precos`,
     itemListElement: zlPricingGroups.flatMap((group) =>
       group.rows.map((row) => ({
         "@type": "Offer",
         name: row.label,
         description: row.note,
         category: group.title,
-        priceCurrency: "BRL",
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          price: row.price,
-          priceCurrency: "BRL",
-        },
+        ...offerPrice(row.price),
       }))
     ),
   };
@@ -121,12 +128,8 @@ function buildSchemaGraph(): JsonLdObject {
     url: ZL_CANONICAL_URL,
     telephone: "+5585994358505",
     email: zlContact.email,
-    // v7-final: priceRange cobre o intervalo real (R$ 60 ortese simples
-    // ate R$ 200 encravada com inflamacao).
-    priceRange: "R$ 60-200",
+    priceRange: "R$ 60–200+",
     description,
-    // 2026-04-30: aggregateRating habilitado pra ativar rich snippet de
-    // estrelas no Google. Fonte unica em ZL_GOOGLE_RATING/COUNT.
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: ZL_GOOGLE_RATING.replace(",", "."),
@@ -174,16 +177,6 @@ function buildSchemaGraph(): JsonLdObject {
       "https://www.facebook.com/zl.podologia",
       "https://linktr.ee/zlpodologia",
     ],
-    // makesOffer = servicos principais como Offer plano (resumo).
-    makesOffer: zlInteractiveServices.slice(0, 6).map((s) => ({
-      "@type": "Offer",
-      name: s.title,
-      description: s.promise,
-      price: s.price,
-      priceCurrency: "BRL",
-      category: "MedicalProcedure",
-    })),
-    // hasOfferCatalog = catalogo completo e preciso.
     hasOfferCatalog: offerCatalog,
   };
 

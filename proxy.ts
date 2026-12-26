@@ -75,7 +75,10 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  return NextResponse.redirect(new URL("/", request.url), 308);
+  return new NextResponse(
+    '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Página não encontrada · ZL Podologia</title><main style="margin:14vh auto;width:85%;max-width:600px;color:#113f33;font:20px system-ui"><h1>Página não encontrada</h1><p>Consulte os serviços da ZL Podologia na Parquelândia.</p><a style="color:inherit" href="/#precos">Ver serviços e preços</a></main></html>',
+    { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } }
+  );
 }
 
 export const config = {

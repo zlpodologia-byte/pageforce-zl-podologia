@@ -1,5 +1,6 @@
+import { ZlClinicHeader } from "./ZlClinicHeader";
+import { ZlCookieBanner } from "./ZlCookieBanner";
 import Image from "next/image";
-import Link from "next/link";
 import { ZlAnalytics } from "@/components/zl-podologia/ZlAnalytics";
 import { ZlRelatedLinks } from "@/components/zl-podologia/ZlSeoLandingPage";
 import {
@@ -26,8 +27,10 @@ export function ZlFungusServicePage() {
   return (
     <>
       <ZlAnalytics />
-      <main className="min-h-screen bg-[#F8F7F4] text-[#26302B]">
+      <ZlClinicHeader />
+      <main data-service-view="fungus" className="clinic-service min-h-screen bg-[#F8F7F4] text-[#26302B]">
         <HeroSection />
+        <ZlCookieBanner />
         <section className="border-y border-[#E4E0D8] bg-white">
           <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-2 md:px-8">
             <Checklist title="Sinais comuns" items={zlFungusSignals} />
@@ -45,7 +48,7 @@ export function ZlFungusServicePage() {
             title="Fungo na unha pede constância, não promessa rápida"
             body="A ZL trata onicomicose como um processo: avaliação, conduta técnica, orientação de cuidado em casa e retorno quando indicado."
           />
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="clinic-steps mt-8 grid gap-4 md:grid-cols-3">
             {zlFungusSteps.map((step, index) => (
               <article
                 key={step.title}
@@ -75,12 +78,6 @@ function HeroSection() {
   return (
     <section className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-16 pt-8 md:grid-cols-[1.05fr_0.95fr] md:px-8 md:pb-20 md:pt-12">
       <div className="flex flex-col justify-center">
-        <Link
-          href="/"
-          className="mb-8 w-fit rounded-full border border-[#D9DAD7] bg-white/70 px-4 py-2 text-xs font-medium text-[#0F6B46] transition hover:border-[#0F6B46]"
-        >
-          ZL Podologia
-        </Link>
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6B46]">
           Onicomicose com acompanhamento
         </p>
@@ -88,11 +85,10 @@ function HeroSection() {
           Fungo na unha em Fortaleza
         </h1>
         <p className="mt-6 max-w-xl text-base leading-8 text-[#4B5650] md:text-lg">
-          Avaliação para unha amarelada, grossa, frágil ou com odor persistente.
-          O atendimento monta um protocolo com cuidado em casa, retorno e laser
-          quando indicado, sem promessa de cura rápida.
+          O tratamento de fungos custa R$ 100 por unha, por sessão. Já o protocolo
+          avançado é cobrado por sessão. Confirme a indicação e o número de unhas antes de marcar.
         </p>
-        <div className="mt-8 grid gap-3 text-sm text-[#26302B] sm:grid-cols-2">
+        <div className="clinic-tariff mt-8 grid gap-3 text-sm text-[#26302B] sm:grid-cols-2">
           {zlFungusPrices.map((price) => (
             <PriceCard
               key={price.label}
@@ -101,7 +97,7 @@ function HeroSection() {
             />
           ))}
         </div>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row" data-cta-placement="hero">
           <ZlPrimaryLink
             href={ZL_FUNGUS_WHATSAPP_HREF}
             label="Avaliar meu caso"
@@ -113,6 +109,7 @@ function HeroSection() {
             icon={<ZlPinIcon />}
           />
         </div>
+        <p className="clinic-time">Terça a sexta, 9h às 16h · Sábado, 9h às 12h</p>
         <p className="mt-5 max-w-xl text-sm leading-6 text-[#6B746F]">
           ZL Podologia fica na Parquelândia, na Av. Bezerra de Menezes, 2203,
           Sala 5, Galeria José Bernardo. Onicomicose não é tratamento de sessão
@@ -124,7 +121,8 @@ function HeroSection() {
           src={ZL_FUNGUS_HERO_IMAGE}
           alt="Atendimento podológico para fungo na unha na ZL Podologia Fortaleza"
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="(min-width: 768px) 46vw, 100vw"
           className="object-cover"
         />
@@ -172,7 +170,7 @@ function FaqSection() {
         title="FAQ sobre onicomicose"
         body="Respostas objetivas para quem suspeita de fungo na unha e quer entender preço, tempo e papel do laser."
       />
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
+      <div className="clinic-steps mt-8 grid gap-4 md:grid-cols-3">
         {zlFungusFaqs.map((item) => (
           <article
             key={item.question}

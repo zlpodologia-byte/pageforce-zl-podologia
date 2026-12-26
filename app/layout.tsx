@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import "./clinic.css";
 import { display, sans } from "@/lib/fonts";
 import {
   DEFAULT_OG_IMAGE_PATH,
@@ -59,7 +59,6 @@ export default function RootLayout({
     <html lang="pt-BR" className={`${display.variable} ${sans.variable}`}>
       <body>
         {children}
-        <Analytics />
         <script
           id="organization-jsonld"
           type="application/ld+json"

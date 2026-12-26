@@ -3,8 +3,10 @@ import type {
   ZlSeoStep,
 } from "@/components/zl-podologia/zlSeoLandingTypes";
 
+import { zlLocation } from "./zlPodologiaContent";
+
 const LOCATION =
-  "O atendimento ocorre na clínica da Parquelândia. ZL Podologia fica na Parquelândia, na Av. Bezerra de Menezes, 2203, Sala 5, Galeria José Bernardo; não temos unidade nesse bairro.";
+  "O atendimento ocorre na clínica da Parquelândia, na Av. Bezerra de Menezes, 2203, sala 5, Galeria José Bernardo.";
 const HERO_IMAGE =
   "/zl-podologia/social/edited-pro/ambiente/sala-wide-institucional-pro.jpg";
 const PROOF_IMAGE =
@@ -32,7 +34,7 @@ export function makeNeighborhoodPage(
   const steps: readonly ZlSeoStep[] = [
     {
       title: "Você descreve a queixa",
-      body: `A triagem entende se ${input.neighborhoodName} está buscando dor, unha encravada, fungos, calosidades ou manutenção preventiva.`,
+      body: `Antes de sair de ${input.neighborhoodName}, conte à equipe o que você procura e consulte os horários pelo WhatsApp.`,
     },
     {
       title: "A ZL orienta o melhor cuidado",
@@ -40,13 +42,18 @@ export function makeNeighborhoodPage(
     },
     {
       title: "Atendimento na Parquelândia",
-      body: "O horário é presencial na Av. Bezerra de Menezes, com endereço real e rota clara antes do deslocamento.",
+      body: "Abra a rota para a Galeria José Bernardo e procure a sala 5. Confirme o horário antes de sair.",
     },
   ];
 
   return {
     ...input,
-    eyebrow: "Podologia com endereço real",
+    routeHref: `https://www.google.com/maps/dir/?${new URLSearchParams({
+      api: "1",
+      origin: `${input.neighborhoodName}, Fortaleza, CE`,
+      destination: `${zlLocation.latitude},${zlLocation.longitude}`,
+    })}`,
+    eyebrow: "Unidade na Parquelândia",
     ctaLabel: "Perguntar pelo WhatsApp",
     ctaMessage: `Oi, moro ou circulo por ${input.neighborhoodName} e quero atendimento na ZL Podologia.`,
     heroImage: HERO_IMAGE,
@@ -58,9 +65,9 @@ export function makeNeighborhoodPage(
     ],
     steps,
     proof: {
-      eyebrow: "Transparência local",
-      title: "Página de orientação, não endereço alternativo",
-      body: `Esta página existe para orientar ${input.sourceAngle}. A ZL não afirma ter unidade fora da Parquelândia e evita falsa localização.`,
+      eyebrow: "Como chegar",
+      title: "Procure a sala 5 na Galeria José Bernardo",
+      body: `A entrada da galeria fica na Av. Bezerra de Menezes, 2203. Para planejar a saída de ${input.neighborhoodName}, consulte a rota no mapa e confirme seu horário com a equipe.`,
       image: PROOF_IMAGE,
       imageAlt: "Fachada da ZL Podologia em Fortaleza",
     },

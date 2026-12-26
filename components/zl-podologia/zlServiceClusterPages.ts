@@ -117,7 +117,7 @@ export const zlPodoprofilaxiaPage: ZlSeoLandingPageDefinition = {
     "Podoprofilaxia em Fortaleza na ZL Podologia, em Parquelândia. Limpeza técnica, corte de unhas, desbaste de calosidades e hidratação.",
   eyebrow: "Limpeza técnica dos pés",
   intro:
-    "Podoprofilaxia é a profilaxia técnica dos pés, com leitura clínica antes da conduta. A sessão inclui corte técnico, desbaste de calos e calosidades, limpeza, esfoliação e hidratação final.",
+    "A podoprofilaxia é a limpeza dos pés. A sessão inclui corte técnico das unhas, desbaste de calos e calosidades, esfoliação e hidratação.",
   locationNote:
     "ZL Podologia fica na Parquelândia, na Av. Bezerra de Menezes, 2203, Sala 5, Galeria José Bernardo. Se houver dor intensa, ferida aberta, secreção, alteração de sensibilidade ou diabetes, a triagem precisa ser mais cuidadosa.",
   ctaLabel: "Agendar podoprofilaxia",
@@ -129,7 +129,7 @@ export const zlPodoprofilaxiaPage: ZlSeoLandingPageDefinition = {
   heroAlt: "Podoprofilaxia com motor rotativo na ZL Podologia Fortaleza",
   prices: [
     { label: "Dinheiro ou Pix", value: "R$ 100" },
-    { label: "Cartão", value: "R$ 105 cartão" },
+    { label: "Cartão", value: "R$ 105" },
   ],
   primaryChecklist: {
     title: "O que inclui",
@@ -224,7 +224,7 @@ export const zlDiabeticFootPage: ZlSeoLandingPageDefinition = {
     "Cuidado podológico para pé diabético em Fortaleza, na ZL Podologia em Parquelândia. Atendimento preventivo e orientação segura.",
   eyebrow: "Cuidado preventivo com cautela",
   intro:
-    "diabetes exige cuidado contínuo com pele, unhas, sensibilidade e pontos de pressão. Na ZL, o atendimento para pé diabético é adaptado para reduzir trauma e aumentar segurança.",
+    "O atendimento custa R$ 120. Se você está agendando para um familiar, confirme com a equipe o horário e os cuidados necessários antes da visita.",
   locationNote:
     "ZL Podologia fica na Parquelândia, na Av. Bezerra de Menezes, 2203, Sala 5, Galeria José Bernardo. Esse cuidado não substitui acompanhamento médico com endocrinologista, vascular, dermatologista ou urgência quando houver sinais de risco.",
   ctaLabel: "Perguntar com segurança",

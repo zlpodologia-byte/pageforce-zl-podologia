@@ -90,7 +90,11 @@ try {
   assert.match(sitemap, /^<\?xml[^>]*>/);
   assert.match(sitemap, /<urlset[^>]*>[\s\S]*<\/urlset>/);
   const locations = extractLocations(sitemap);
-  assert.equal(locations.length, 12);
+  assert.equal(locations.length, 14);
+  assert.equal(new Set(locations).size, 14);
+  for (const path of ["/massagem-relaxante-pes-fortaleza", "/reflexologia-podal-fortaleza"]) {
+    assert.ok(locations.includes(CANONICAL_ORIGIN + path));
+  }
 
   for (const location of locations) {
     const canonicalUrl = new URL(location);

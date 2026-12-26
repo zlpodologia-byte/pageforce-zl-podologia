@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ZL · Agenda e aquisição</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f9faf5;
+      color: #143f33;
+      font:
+        16px/1.5 "Segoe UI",
+        sans-serif;
+    }
+    header {
+      background: #103e33;
+      color: #fff;
+      padding: 38px 5%;
+    }
+    header p {
+      color: #c8ded3;
+    }
+    main {
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+    h1,
+    h2 {
+      font:
+        400 clamp(30px, 4vw, 56px) Georgia,
+        serif;
+      margin: 10px 0;
+    }
+    h2 {
+      font-size: 28px;
+    }
+    p {
+      max-width: 75ch;
+    }
+    small {
+      letter-spacing: 2px;
+    }
+    label,
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+    input,
+    button,
+    select {
+      border: 1px solid #b6ccbf;
+      background: white;
+      border-radius: 10px;
+      min-height: 42px;
+      padding: 6px;
+      color: inherit;
+    }
+    button {
+      padding: 10px 20px;
+      background: #125745;
+      color: white;
+      cursor: pointer;
+    }
+    input {
+      width: 100%;
+      min-width: 86px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th,
+    td {
+      text-align: left;
+      padding: 10px 6px;
+      border-bottom: 1px solid #cadacf;
+    }
+    tr > *:first-child {
+      min-width: 140px;
+      position: sticky;
+      left: 0;
+      background: #f9faf5;
+    }
+    section {
+      overflow: auto;
+      margin-block: 25px;
+    }
+    output {
+      display: block;
+      color: #114d37;
+      margin: 12px 0;
+    }
+    div {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    article {
+      background: #e0ede2;
+      flex: 1;
+      min-width: 135px;
+      padding: 16px;
+      border-radius: 12px;
+    }
+    strong {
+      display: block;
+      font: 32px Georgia;
+    }
+  </style>
+  <header>
+    <small>ZL PODOLOGIA　/　CONTROLE LOCAL</small>
+    <h1>Da conversa à consulta</h1>
+    <p>Uma linha por origem. Registre somente totais, sem dados pessoais.</p>
+  </header>
+  <main>
+    <div>
+      <label for="period">Semana de entrada</label
+      ><select id="period"></select
+      ><button id="csv">Exportar todas as semanas</button>
+    </div>
+    <p>
+      Acompanhe cada grupo na semana da primeira conversa. Atualize a mesma
+      linha quando o paciente marcar ou comparecer. Conte cada pessoa uma vez.
+      Registre a receita recebida pelas primeiras consultas.
+    </p>
+    <div id="stats" aria-live="polite"></div>
+    <section>
+      <table>
+        <thead>
+          <tr>
+            <th>Origem</th>
+            <th>Conversas</th>
+            <th>Qualificadas</th>
+            <th>Agendadas</th>
+            <th>Realizadas</th>
+            <th>Receita (R$)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <output id="status"></output>
+    <h2>Como contar</h2>
+    <p>
+      Qualificada significa que a pessoa procura um serviço oferecido e quer
+      marcar. Clique no WhatsApp não prova que houve conversa. Pergunte como a
+      pessoa encontrou a clínica. Separe Google, Maps e assistentes de IA. Use
+      “Não informado” quando não houver resposta.
+    </p>
+    <p>
+      Os dados ficam neste navegador, neste arquivo. Exporte o CSV após cada
+      revisão. Mudança de navegador, limpeza de dados ou mudança de caminho pode
+      remover o acesso aos valores.
+    </p>
+  </main>
+  <script>
+    const key = "zl.agenda.v1",
+      select = document.querySelector("select"),
+      tbody = document.querySelector("tbody"),
+      notice = document.querySelector("output");
+    const channels = [
+      "Google",
+      "Maps",
+      "Instagram",
+      "ChatGPT",
+      "Gemini",
+      "Outra IA",
+      "Indicação",
+      "Outro",
+      "Não informado",
+    ];
+    let data = {},
+      storageOK = true;
+    try {
+      data = JSON.parse(localStorage.getItem(key) || "{}");
+    } catch {
+      storageOK = false;
+    }
+    const today = new Date();
+    today.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+    for (let i = -12; i <= 26; i++) {
+      const day = new Date(today);
+      day.setDate(day.getDate() + i * 7);
+      const value = day.toLocaleDateString("pt-BR");
+      select.add(new Option(value, value, false, i === 0));
+    }
+    function calc() {
+      const totals = [0, 0, 0, 0, 0];
+      const invalid = [];
+      const week = Array.from(tbody.rows, (tr, i) => {
+        const row = Array.from(tr.querySelectorAll("input"), (input, j) => {
+          const n = Number(input.value);
+          if (!input.validity.valid) invalid.push(channels[i]);
+          totals[j] += n;
+          return input.value;
+        });
+        if (row.slice(1, 4).some((n, k) => Number(n) > Number(row[k])))
+          invalid.push(channels[i]);
+        return row;
+      });
+      const ratio = (a, b) =>
+        b
+          ? ((100 * a) / b).toLocaleString("pt-BR", {
+              maximumFractionDigits: 1,
+            }) + "%"
+          : "—";
+      const values = [
+        [
+          "Origem conhecida",
+          ratio(totals[0] - Number(week.at(-1)[0]), totals[0]),
+        ],
+        ["Agendadas / qualificadas", ratio(totals[2], totals[1])],
+        ["Comparecimento", ratio(totals[3], totals[2])],
+        ["Consultas", totals[3]],
+        [
+          "Receita",
+          totals[4].toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL",
+          }),
+        ],
+      ];
+      document.querySelector("#stats").innerHTML = values
+        .map(
+          ([name, value]) =>
+            "<article>" + name + "<strong>" + value + "</strong></article>",
+        )
+        .join("");
+      document.querySelector("#csv").disabled = invalid.length > 0;
+      if (invalid.length) {
+        notice.textContent =
+          "Revise os números em " +
+          [...new Set(invalid)].join(", ") +
+          ". A etapa seguinte não pode superar a anterior. Alterações ainda não salvas.";
+        return;
+      }
+      data[select.value] = week;
+      try {
+        if (storageOK) localStorage.setItem(key, JSON.stringify(data));
+      } catch {
+        storageOK = false;
+      }
+      notice.textContent = storageOK
+        ? "Salvo localmente."
+        : "Armazenamento indisponível. Exporte o CSV antes de fechar.";
+    }
+    function render() {
+      tbody.replaceChildren();
+      channels.forEach((channel, i) => {
+        const tr = tbody.insertRow();
+        tr.insertCell().textContent = channel;
+        for (let j = 0; j < 5; j++) {
+          const input = document.createElement("input");
+          input.type = "number";
+          input.min = "0";
+          input.step = j === 4 ? "0.01" : "1";
+          input.placeholder = "0";
+          input.setAttribute(
+            "aria-label",
+            channel +
+              " · " +
+              document.querySelectorAll("th")[j + 1].textContent,
+          );
+          input.value = data[select.value]?.[i]?.[j] ?? "";
+          tr.insertCell().append(input);
+        }
+      });
+      calc();
+    }
+    tbody.oninput = calc;
+    select.onchange = render;
+    document.querySelector("#csv").onclick = () => {
+      const lines = [
+        "Semana;Origem;Conversas;Qualificadas;Agendadas;Realizadas;Receita",
+      ];
+      for (const [date, rows] of Object.entries(data)) {
+        rows.forEach((row, i) => {
+          if (row.some(Boolean))
+            lines.push(
+              [date, channels[i], ...row.map((n) => n.replace(".", ","))].join(
+                ";",
+              ),
+            );
+        });
+      }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob(["\ufeff" + lines.join("\r\n")], {
+          type: "text/csv;charset=utf-8",
+        }),
+      );
+      a.download = "ZL-aquisicao.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    render();
+  </script>
+</html>

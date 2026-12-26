@@ -10,7 +10,7 @@ export const zlAldeotaPage = makeNeighborhoodPage({
   neighborhoodName: "Aldeota",
   sourceAngle: "pacientes da Aldeota que procuram podologia em Fortaleza",
   intro:
-    "Esta página é voltada para pacientes da Aldeota que buscam podologia em Fortaleza sem falsa promessa de unidade no bairro. A rotina com sapatos fechados, deslocamentos e eventos pode aumentar queixas de unha encravada, calosidades e desconfortos.",
+    "Se o sapato aperta ou a unha incomoda, consulte a equipe antes de sair da Aldeota. O atendimento é com hora marcada na Parquelândia.",
   primaryChecklist: {
     title: "Queixas comuns",
     items: [
@@ -60,7 +60,7 @@ export const zlCentroPage = makeNeighborhoodPage({
   sourceAngle:
     "pacientes do Centro de Fortaleza que podem se deslocar até a clínica",
   intro:
-    "Esta página é direcionada a pacientes do Centro de Fortaleza que passam muitas horas em pé ou se deslocam bastante e procuram cuidado para unha encravada, calos e desconforto ao caminhar.",
+    "Trabalha no Centro e passa o dia em pé? Consulte os horários de limpeza dos pés ou de avaliação de calos antes de seguir para a Parquelândia.",
   primaryChecklist: {
     title: "Rotina de muito deslocamento",
     items: [
@@ -109,7 +109,7 @@ export const zlCidadeDosFuncionariosPage = makeNeighborhoodPage({
   sourceAngle:
     "pacientes da Cidade dos Funcionários que buscam podologia em Fortaleza",
   intro:
-    "Esta página ajuda pacientes da Cidade dos Funcionários a entender quando procurar atendimento podológico em Fortaleza. O foco é manutenção, idosos, unhas espessas, fungos, calosidades e prevenção.",
+    "Para agendar o cuidado dos pés de um familiar, fale com a equipe pelo WhatsApp. Confira o valor para idosos e a rota até a Parquelândia.",
   primaryChecklist: {
     title: "Perfil preventivo",
     items: [
@@ -156,7 +156,7 @@ export const zlMarapongaPage = makeNeighborhoodPage({
   neighborhoodName: "Maraponga",
   sourceAngle: "pacientes da Maraponga que procuram atendimento podológico",
   intro:
-    "Esta página é para pacientes da Maraponga que procuram podologia em Fortaleza. O foco principal é unha alterada, suspeita de fungos, unha encravada, calosidades e orientação antes do deslocamento.",
+    "Se você sai da Maraponga, confirme primeiro o valor por unha e por sessão. O atendimento para fungos acontece na Parquelândia.",
   primaryChecklist: {
     title: "Unhas alteradas",
     items: [
@@ -204,7 +204,7 @@ export const zlMessejanaPage = makeNeighborhoodPage({
   neighborhoodName: "Messejana",
   sourceAngle: "pacientes de Messejana interessados em atendimento podológico",
   intro:
-    "Esta página é direcionada a pacientes de Messejana que buscam podologia em Fortaleza. Dor na lateral da unha, pressão no calçado, unha encravada e incômodo ao caminhar merecem avaliação.",
+    "A unha incomoda ao calçar o sapato? Antes de sair de Messejana, confirme o horário e o preço inicial do atendimento na Parquelândia.",
   primaryChecklist: {
     title: "Dor e unha encravada",
     items: [

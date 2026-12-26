@@ -28,6 +28,8 @@
     "zl:measure": "node scripts/zl-measure-fullpage.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/lora": "^6.0.0",
+    "@fontsource-variable/outfit": "^6.0.0",
     "@vercel/analytics": "^2.0.1",
     "framer-motion": "^11.15.0",
     "gsap": "^3.12.5",

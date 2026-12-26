@@ -1,3 +1,5 @@
+import { ZlClinicHeader } from "./ZlClinicHeader";
+import { ZlCookieBanner } from "./ZlCookieBanner";
 import Image from "next/image";
 import Link from "next/link";
 import { ZlAnalytics } from "@/components/zl-podologia/ZlAnalytics";
@@ -27,11 +29,25 @@ export function ZlSeoLandingPage({
   return (
     <>
       <ZlAnalytics />
+      <ZlClinicHeader />
       <main
-        className="min-h-screen bg-[#F8F7F4] text-[#26302B]"
+        className="clinic-service min-h-screen bg-[#F8F7F4] text-[#26302B]"
         data-service-view={analyticsService}
       >
         <HeroSection page={page} whatsappHref={whatsappHref} />
+        <ZlCookieBanner />
+        {["reflexologia_podal", "massagem_relaxante_pes"].includes(analyticsService) && (
+          <section className="clinic-wellness clinic-width">
+            <h2>Massagem ou reflexologia?</h2>
+            <p>Compare os valores antes de escolher seu horário.</p>
+            <dl>
+              <div><dt>Massagem relaxante nos pés</dt><dd>R$ 100 a R$ 150</dd></div>
+              <div><dt>Reflexologia relaxante</dt><dd>R$ 80 a R$ 100</dd></div>
+              <div><dt>Reflexologia terapêutica</dt><dd>R$ 100 a R$ 150</dd></div>
+              <div><dt>Podoprofilaxia com reflexologia</dt><dd>R$ 180</dd></div>
+            </dl>
+          </section>
+        )}
         <section className="border-y border-[#E4E0D8] bg-white">
           <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-2 md:px-8">
             <Checklist checklist={page.primaryChecklist} />
@@ -44,7 +60,7 @@ export function ZlSeoLandingPage({
             title="Atendimento com leitura do caso e orientação clara"
             body="A conduta é definida depois da avaliação. Quando há sinal de risco ou necessidade médica, a orientação vem antes de qualquer procedimento."
           />
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="clinic-steps mt-8 grid gap-4 md:grid-cols-3">
             {page.steps.map((step, index) => (
               <article
                 key={step.title}
@@ -80,12 +96,6 @@ function HeroSection({
   return (
     <section className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-16 pt-8 md:grid-cols-[1.05fr_0.95fr] md:px-8 md:pb-20 md:pt-12">
       <div className="flex flex-col justify-center">
-        <Link
-          href="/"
-          className="mb-8 w-fit rounded-full border border-[#D9DAD7] bg-white/70 px-4 py-2 text-xs font-medium text-[#0F6B46] transition hover:border-[#0F6B46]"
-        >
-          ZL Podologia
-        </Link>
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6B46]">
           {page.eyebrow}
         </p>
@@ -95,7 +105,7 @@ function HeroSection({
         <p className="mt-6 max-w-xl text-base leading-8 text-[#4B5650] md:text-lg">
           {page.intro}
         </p>
-        <div className="mt-8 grid gap-3 text-sm text-[#26302B] sm:grid-cols-2">
+        <div className="clinic-tariff mt-8 grid gap-3 text-sm text-[#26302B] sm:grid-cols-2">
           {page.prices.map((price) => (
             <PriceCard
               key={price.label}
@@ -111,11 +121,12 @@ function HeroSection({
             icon={<ZlWhatsappIcon />}
           />
           <ZlSecondaryLink
-            href={zlLinks.maps}
+            href={page.routeHref ?? zlLinks.maps}
             label="Ver rota"
             icon={<ZlPinIcon />}
           />
         </div>
+        <p className="clinic-time">Terça a sexta, 9h às 16h · Sábado, 9h às 12h</p>
         <p className="mt-5 max-w-xl text-sm leading-6 text-[#6B746F]">
           {page.locationNote}
         </p>
@@ -123,9 +134,11 @@ function HeroSection({
       <div className="relative min-h-[420px] overflow-hidden rounded-[28px] border border-[#E4E0D8] bg-white shadow-[0_24px_70px_rgba(38,48,43,0.12)]">
         <Image
           src={page.heroImage}
+          quality={78}
           alt={page.heroAlt}
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="(min-width: 768px) 46vw, 100vw"
           className="object-cover"
         />
@@ -173,7 +186,7 @@ function FaqSection({
         title="FAQ"
         body="Respostas objetivas para decidir se vale chamar a ZL agora ou procurar orientação médica primeiro."
       />
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
+      <div className="clinic-steps mt-8 grid gap-4 md:grid-cols-3">
         {page.faqs.map((item) => (
           <article
             key={item.question}

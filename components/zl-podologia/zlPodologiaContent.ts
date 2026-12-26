@@ -146,10 +146,10 @@ export const zlContact = {
 /**
  * Google Business Profile metrics — fonte única de verdade.
  * Atualizar aqui quando a contagem crescer no Google.
- * Última verificação: 2026-04-30 — 5,0 com 34 avaliações públicas.
+ * Última verificação: 2026-12-26 — 5,0 com 36 avaliações públicas.
  */
 export const ZL_GOOGLE_RATING = "5,0" as const;
-export const ZL_GOOGLE_REVIEW_COUNT = 34 as const;
+export const ZL_GOOGLE_REVIEW_COUNT = 36 as const;
 
 export const zlHeroProof = [
   { label: "Nota Google", value: ZL_GOOGLE_RATING, caption: `${ZL_GOOGLE_REVIEW_COUNT} avaliações públicas, cuidado artesanal.` },
@@ -994,7 +994,7 @@ export const zlTeamValues = [
 
 /**
  * Urgência honesta (Fix 6 da reflexão E) — converte a "pequenez" da ZL
- * (34 reviews) em vantagem narrativa. Usado na Faixa Fiduciaria e na
+ * (36 reviews) em vantagem narrativa. Usado na Faixa Fiduciaria e na
  * seção de Equipe/Pricing conforme espaço permitir.
  */
 export const zlUrgencyCopy = {
@@ -1034,7 +1034,7 @@ export interface ZlProfessional {
   };
 }
 
-export const zlProfessionals: readonly ZlProfessional[] = [
+export const zlProfessionals = [
   {
     name: "Zucarina",
     role: "Podóloga responsável",
@@ -1068,7 +1068,7 @@ export const zlProfessionals: readonly ZlProfessional[] = [
       cropProtected: false,
     },
   },
-] as const;
+] as const satisfies readonly ZlProfessional[];
 
 export const zlTeamHeadline = {
   eyebrow: "Quem cuida dos seus pés",
@@ -1104,6 +1104,18 @@ export const zlPodologyFacts = [
 ] as const;
 
 export const zlFaq = [
+  {
+    q: "A ZL Podologia abre no sábado?",
+    a: "Sim, das 9h às 12h, com hora marcada. De terça a sexta atendemos das 9h às 16h. Fechamos no domingo e na segunda-feira.",
+  },
+  {
+    q: "Quanto custa a limpeza dos pés?",
+    a: "A podoprofilaxia inclui corte técnico, limpeza, desbaste e hidratação. O valor começa em R$ 100 no Pix ou dinheiro.",
+  },
+  {
+    q: "O retorno está incluído no preço?",
+    a: "A necessidade de retorno depende do procedimento. Antes de marcar, peça à equipe que confirme o que está incluído no valor e quanto custaria uma nova sessão.",
+  },
   {
     q: "Como confirmar disponibilidade de atendimento na ZL Podologia?",
     a: "A ZL trabalha com hora marcada. Confirme os horários disponíveis diretamente pelo WhatsApp; o site não garante encaixe imediato.",
@@ -1535,7 +1547,7 @@ export function buildQuizWhatsappLink(answers: {
 
 /**
  * Depoimentos públicos reais, coletados das avaliações públicas do perfil
- * da ZL Podologia no Google Maps (Fortaleza, 5,0 com 34 avaliações). Atualizar pela constante ZL_GOOGLE_REVIEW_COUNT.
+ * da ZL Podologia no Google Maps (Fortaleza, 5,0 com 36 avaliações). Atualizar pela constante ZL_GOOGLE_REVIEW_COUNT.
  * Por serem reviews públicos, podem ser citados textualmente.
  */
 export interface ZlTestimonial {
