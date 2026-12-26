@@ -141,3 +141,58 @@ test("homepage preserves the full clinic journey and service shortcuts", async (
     .click();
   await expect(page.locator("#zl-map iframe")).toBeVisible();
 });
+
+test("all eight services fit, with readable prices and keyboard tabs", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByText("Recusar", { exact: true }).click();
+  const picker = page.locator(".clinic-service-picker button");
+  await expect(picker).toHaveCount(8);
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const item of await picker.all()) {
+      await item.click();
+      await expect(item).toHaveAttribute("aria-pressed", "true");
+      const heading = page.locator("#service-summary h3");
+      expect(await heading.evaluate((e) => e.clientWidth)).toBeGreaterThan(210);
+      const broken = await page
+        .locator("#servicos")
+        .evaluate((e) =>
+          [...e.querySelectorAll("button,h3,p,[role=tablist]")]
+            .filter(
+              (node) =>
+                node.clientWidth && node.scrollWidth > node.clientWidth + 3,
+            )
+            .map((n) => n.textContent),
+        );
+      expect(broken).toEqual([]);
+    }
+  }
+  await page.locator(".clinic-protocol-link").click();
+  const current = page.getByRole("tab", { selected: true });
+  await expect(current).toHaveText("Protocolo");
+  await current.press("ArrowRight");
+  await expect(current).toHaveText("Preço e agendar");
+});
+
+test("collapsed FAQs fully hide answers and the footer clears the mobile bar", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByText("Recusar", { exact: true }).click();
+  const faq = page.locator("#duvidas [data-zl-faq-item]").nth(1);
+  const answer = faq.locator("[data-zl-faq-answer]");
+  await expect(answer).toBeHidden();
+  await faq.getByRole("button").click();
+  await expect(answer).toBeVisible();
+  await faq.getByRole("button").click();
+  await expect(answer).toBeHidden();
+  await expect(page.locator("[data-storyteller-card]")).toHaveCount(5);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const policy = page.locator('footer a[href="/politica-de-imagens"]');
+  await expect(policy).toBeInViewport();
+  expect(
+    await policy.evaluate((e) => e.getBoundingClientRect().bottom),
+  ).toBeLessThan(844 - 76);
+});

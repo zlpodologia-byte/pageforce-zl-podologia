@@ -8,9 +8,9 @@ Na pasta do clone, execute os comandos abaixo. Use npm.cmd ci somente se as depe
 
     npm.cmd ci
     npm.cmd run build
-    npm.cmd run start -- --hostname 127.0.0.1 --port 3265
+    npm.cmd run start -- --hostname 127.0.0.1 --port 3267
 
-O endereço da versão nova é http://127.0.0.1:3265/ e o da anterior é http://127.0.0.1:3261/. Para reiniciar a antiga, use o comando de start em work/antes com a porta 3261.
+O endereço da versão nova é http://127.0.0.1:3267/ e o da anterior é http://127.0.0.1:3261/. Para reiniciar a antiga, use o comando de start em work/antes com a porta 3261.
 
 ## Conferência da clínica
 
@@ -34,7 +34,7 @@ O endereço da versão nova é http://127.0.0.1:3265/ e o da anterior é http://
     npm.cmd run check:sacred-catalog
     npx.cmd playwright test tests/zl-mobile.spec.ts tests/zl-seo-public.spec.ts
 
-O teste HTTP pressupõe build pronto e porta 3017 livre. O Playwright padrão do repositório usa a porta 3001 e Chromium. Para a aferição local de produção foi usado Chrome com um arquivo de configuração externo apontando à porta 3265.
+O teste HTTP pressupõe build pronto e porta 3017 livre. O Playwright padrão do repositório usa a porta 3001 e Chromium. Para a aferição local de produção foi usado Chrome com um arquivo de configuração externo apontando à porta 3267.
 
 ## Depois da aprovação
 

@@ -33,9 +33,9 @@ export function ZlTeamSection() {
                 delay={130}
                 className="max-w-[50ch] text-[0.88rem] leading-[1.62] text-[#6F746F] lg:justify-self-end"
               >
-                Zucarina conduz a frente clínica da podologia. Jannié atua
-                como reflexoterapeuta podal, mantendo acolhimento, EPI e atenção
-                individual no mesmo ritmo calmo da clínica.
+                Na primeira visita, conte o que está incomodando e tire suas dúvidas.
+                A equipe explica cada etapa do cuidado e usa equipamentos
+                de proteção individual durante o atendimento.
               </Reveal>
             </div>
 

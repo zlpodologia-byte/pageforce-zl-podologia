@@ -166,14 +166,14 @@ export function ZlIngrownStoryteller() {
               data-index={idx}
               className="group relative w-[82%] shrink-0 snap-center transition-transform duration-500 [transition-timing-function:var(--ease-haptic)] hover:-translate-y-1 sm:w-[55%] lg:w-auto"
             >
-              <div className="zl-integrated-photo zl-photo-feather aspect-[4/5] w-full">
+              <div className="relative overflow-hidden rounded-xl bg-white aspect-[4/5] w-full">
                 <Image
                   src={slide.src}
                   alt={slide.alt}
                   fill
                   sizes="(min-width: 1024px) 18vw, (min-width: 640px) 50vw, 80vw"
                   loading="lazy"
-                  className="object-cover transition-transform duration-[900ms] [transition-timing-function:var(--ease-haptic)] group-hover:scale-[1.03]"
+                  className="object-contain"
                 />
                 {/* Roman numeral in the corner - display serif, large,
                     italic. It is the signature of the section. */}

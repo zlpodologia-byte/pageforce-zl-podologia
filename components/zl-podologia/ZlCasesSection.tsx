@@ -52,9 +52,9 @@ export function ZlCasesSection() {
                     Como observar
                   </p>
                   <p className="mt-4 text-[0.92rem] leading-[1.68] text-[#6F746F]">
-                    Em unha encravada, o foco é aliviar a dor. Em fungos,
-                    mostrar continuidade de protocolo. Em podoprofilaxia,
-                    mostrar técnica e acabamento clínico.
+                    Na unha encravada, observe a borda da unha. Nos casos de fungos,
+                    acompanhe a sequência das sessões. Na podoprofilaxia,
+                    veja os detalhes da limpeza e do acabamento.
                   </p>
                 </div>
               </div>

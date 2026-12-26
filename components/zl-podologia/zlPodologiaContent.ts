@@ -1599,7 +1599,7 @@ export const zlTestimonialsCopy = {
   eyebrow: "Avaliações públicas",
   title: "Pacientes que avaliaram a clínica no Google.",
   body: `Depoimentos públicos da ficha da ZL Podologia, com nota ${ZL_GOOGLE_RATING} em ${ZL_GOOGLE_REVIEW_COUNT} avaliações.`,
-  allReviewsCta: "Ver todos os 11 no Google",
+  allReviewsCta: `Ver as ${ZL_GOOGLE_REVIEW_COUNT} avaliações no Google`,
 } as const;
 
 /* ------------------------------------------------------------------ */

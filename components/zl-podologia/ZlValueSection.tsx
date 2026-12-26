@@ -104,7 +104,7 @@ export function ZlValueSection() {
                 >
                   {bucketAliases[group.bucket].title}
                 </h3>
-                <p className="mt-2 text-[0.78rem] leading-[1.46] text-[#6F746F]">
+                <p className="mt-2 text-[0.92rem] leading-[1.46] text-[#6F746F]">
                   {bucketAliases[group.bucket].subtitle}
                 </p>
               </div>
@@ -118,21 +118,21 @@ export function ZlValueSection() {
                     <div className="grid gap-2">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <p className="text-[0.82rem] font-medium leading-[1.25] text-[#26302B]">
+                          <p className="text-[0.97rem] font-medium leading-[1.25] text-[#26302B]">
                             {row.label}
                           </p>
                           {row.tone === "accent" ?(
-                            <span className="rounded-full bg-[#EFEAE4] px-2 py-0.5 text-[0.52rem] uppercase tracking-[0.16em] text-[#0F6B46]">
+                            <span className="rounded-full bg-[#EFEAE4] px-2 py-0.5 text-[0.65rem] uppercase tracking-[0.16em] text-[#0F6B46]">
                               principal
                             </span>
                           ) : null}
                         </div>
-                        <p className="mt-1 text-[0.72rem] leading-[1.38] text-[#6F746F]">
+                        <p className="mt-1 text-[0.89rem] leading-[1.38] text-[#6F746F]">
                           {row.note}
                         </p>
                       </div>
                       <p
-                        className="max-w-full justify-self-start whitespace-normal rounded-full border border-[#D9DAD7] bg-white/90 px-2.5 py-1 text-left text-[0.7rem] leading-[1.18] tracking-[-0.01em] text-[#26302B]"
+                        className="max-w-full justify-self-start whitespace-normal rounded-full border border-[#D9DAD7] bg-white/90 px-2.5 py-1 text-left text-[0.91rem] leading-[1.18] tracking-[-0.01em] text-[#26302B]"
                         style={{
                           fontFamily: "var(--font-display)",
                           fontWeight: 500,
@@ -172,7 +172,7 @@ export function ZlValueSection() {
               {zlPricingFooterNotes.map((note) => (
                 <li
                   key={note}
-                  className="flex items-start gap-3 text-[0.8rem] leading-[1.5] text-[#6F746F]"
+                  className="flex items-start gap-3 text-[0.92rem] leading-[1.5] text-[#6F746F]"
                 >
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F6B46]" />
                   <span>{note}</span>
@@ -188,7 +188,7 @@ export function ZlValueSection() {
               />
             </div>
 
-            <div className="mt-5 rounded-[1.2rem] border border-[#D9DAD7] bg-[#FAF2EC] px-4 py-4 text-[0.82rem] leading-[1.56] text-[#6F746F]">
+            <div className="mt-5 rounded-[1.2rem] border border-[#D9DAD7] bg-[#FAF2EC] px-4 py-4 text-[0.97rem] leading-[1.56] text-[#6F746F]">
               <strong className="font-medium text-[#26302B]">
                 {zlUrgencyCopy.title}
               </strong>{" "}
@@ -211,7 +211,7 @@ export function ZlValueSection() {
             </div>
             <PackageOrbitPreview />
             <div className="border-l border-[#D9DAD7] pl-4 xl:col-span-2">
-              <p className="max-w-[72ch] text-[0.8rem] leading-[1.55] text-[#6F746F]">
+              <p className="max-w-[72ch] text-[0.92rem] leading-[1.55] text-[#6F746F]">
                 {zlOfertaProtocolo.closing}
               </p>
               <p className="mt-2 text-[0.62rem] leading-[1.4] text-[#6F746F]">
@@ -278,7 +278,7 @@ function ExperienceCard({ card }: { card: ExperienceCardData }) {
             {card.includes.slice(0, 2).map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-2.5 text-[0.82rem] leading-[1.45] text-white/84"
+                className="flex items-start gap-2.5 text-[0.97rem] leading-[1.45] text-white/84"
               >
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D8DDBB]" />
                 <span>{item}</span>
@@ -305,7 +305,7 @@ function ExperienceCard({ card }: { card: ExperienceCardData }) {
             target="_blank"
             rel="noreferrer"
             onClick={handleClick}
-            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/18 bg-white px-4 py-2.5 text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[#26302B] transition-all duration-300 hover:-translate-y-0.5"
+            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/18 bg-white px-4 py-2.5 text-[0.89rem] font-medium uppercase tracking-[0.14em] text-[#26302B] transition-all duration-300 hover:-translate-y-0.5"
           >
             <ZlWhatsappIcon />
             <span>{card.ctaLabel}</span>

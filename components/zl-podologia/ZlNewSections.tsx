@@ -470,7 +470,7 @@ export function ZlSymptomGrid({ onPick }: ZlSymptomGridProps) {
                   ))}
                 </div>
                 <span className="inline-flex items-center gap-1 text-[0.78rem] font-medium text-[#174F3F] transition-transform duration-300 group-hover:translate-x-1">
-                  Ver cuidado indicado -&gt;
+                  Ver cuidado indicado →
                 </span>
               </button>
             </Reveal>
@@ -655,7 +655,7 @@ export function ZlHeroJourneySection() {
           ))}
         </div>
 
-        {/* Botao "Ver todos os 11 no Google" */}
+        {/* Avaliações no Google */}
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <ZlSecondaryLink
             href={zlLinks.googleBusinessProfile}
@@ -870,7 +870,7 @@ function QuizStep({
                 {option.label}
               </span>
               <span className="mt-2 block text-[0.62rem] uppercase tracking-[0.16em] text-[#6F746F]">
-                Selecionar -&gt;
+                Selecionar →
               </span>
             </button>
           );

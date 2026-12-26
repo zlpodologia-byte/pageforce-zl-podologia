@@ -315,17 +315,11 @@ export function ZlPodologiaLanding() {
 
   const handlePickSymptom = useCallback((serviceId: ZlServiceId) => {
     setActiveServiceId(serviceId);
-    if (typeof window !== "undefined") {
-      const el = document.getElementById("servicos");
-      if (el) {
-        el.scrollIntoView({
-          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "instant"
-            : "smooth",
-          block: "start",
-        });
-      }
-    }
+    requestAnimationFrame(() => {
+      const el = document.getElementById("service-summary");
+      el?.focus({ preventScroll: true });
+      el?.scrollIntoView({ behavior: "instant", block: "start" });
+    });
   }, []);
 
   return (
@@ -361,13 +355,13 @@ export function ZlPodologiaLanding() {
                 Atendimento delicado e real. Precisa de um encaixe hoje?
                 Consulte a disponibilidade antes de sair.
               </p>
-              <ZlOpenStatus variant="inline" />
+              <ZlOpenStatus variant="inline" className="mt-4 text-sm" />
             </div>
             <div>
               <BodyText
                 as="p"
                 size="md"
-                className="mt-6 max-w-[38ch] text-[0.96rem] leading-[1.62] text-[#6F746F] sm:text-[1rem]"
+                className="max-w-[48ch] text-[0.96rem] leading-[1.62] text-[#6F746F] sm:text-[1rem]"
               >
                 Podologia clínica especializada em onicocriptose, onicomicose,
                 podoprofilaxia, órtese ungueal, laserterapia, verruga plantar,

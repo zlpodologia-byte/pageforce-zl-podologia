@@ -770,7 +770,7 @@ export function ZlFaqSection() {
           </div>
         </div>
 
-        <div className="mt-8 grid gap-3 md:grid-cols-2 md:gap-4">
+        <div className="mt-8 grid items-start gap-3 md:grid-cols-2 md:gap-4">
           {zlFaq.map((item, index) => (
             <FaqItem key={item.q} q={item.q} a={item.a} index={index} />
           ))}
@@ -812,24 +812,26 @@ function FaqItem({
           {q}
         </span>
         <span
-          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all ${
+          className={`relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all ${
             open ?"border-[#0F6B46] bg-[#EFEAE4] text-[#174F3F]" : "border-[#D9DAD7] bg-white text-[#6F746F]"
           }`}
           aria-hidden="true"
         >
+          <span className="absolute h-[1.5px] w-3 bg-current" />
           <span className={`block h-[1.5px] w-3 bg-current transition-all ${open ?"rotate-0" : "rotate-90"}`} />
         </span>
       </button>
       <div
+        aria-hidden={!open}
         className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ${
           open ?"grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
         <div
           data-zl-faq-answer
-          className="min-h-0 overflow-hidden px-5 pb-5 text-[0.92rem] leading-[1.68] text-[#6F746F]"
+          className="min-h-0 overflow-hidden px-5 text-[0.92rem] leading-[1.68] text-[#6F746F]"
         >
-          {a}
+          <p className="pb-5">{a}</p>
         </div>
       </div>
     </Reveal>

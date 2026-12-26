@@ -90,6 +90,13 @@ export function ZlServiceExplorer({
       service: id,
     });
     onChange?.(id);
+    requestAnimationFrame(() => {
+      const summary = document.getElementById("service-summary");
+      if (summary && summary.getBoundingClientRect().top > window.innerHeight * 0.55) {
+        summary.focus({ preventScroll: true });
+        summary.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    });
   };
 
   return (
@@ -133,7 +140,7 @@ export function ZlServiceExplorer({
             </Reveal>
           </div>
 
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
+          <div className="clinic-service-picker">
             {mainServices.map((service) => {
               const active = service.id === selectedId;
               const isPriority = ZL_PRIORITY_SERVICE_IDS.includes(service.id);
@@ -143,15 +150,15 @@ export function ZlServiceExplorer({
                   type="button"
                   onClick={() => handleSelect(service.id)}
                   aria-pressed={active}
-                  className={`group flex shrink-0 items-center gap-3 rounded-[1.1rem] border px-4 py-3 text-left transition-all duration-300 lg:min-w-[13rem] lg:flex-1 lg:justify-between xl:min-w-[15rem] ${
+                  className={`group flex items-center justify-between gap-2 rounded-2xl border p-3 text-left transition-colors ${
                     active
                       ?"border-[#0F6B46] bg-white shadow-[0_14px_36px_rgba(23,79,63,0.22)]"
                       : "border-[#D9DAD7] bg-white/70 hover:border-[#0F6B46] hover:bg-white"
                   }`}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex min-w-0 items-center gap-2">
                     <span
-                      className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
                         active
                           ?"bg-[linear-gradient(135deg,#174F3F_0%,#174F3F_100%)] text-white"
                           : "bg-[#EFEAE4] text-[#174F3F]"
@@ -160,7 +167,7 @@ export function ZlServiceExplorer({
                       <ServiceGlyph kind={service.id} />
                     </span>
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-1">
                         <p
                           className={`text-[0.82rem] font-medium leading-[1.15] tracking-[0.01em] ${
                             active ?"text-[#26302B]" : "text-[#6F746F]"
@@ -174,7 +181,7 @@ export function ZlServiceExplorer({
                           </span>
                         ) : null}
                       </div>
-                      <p className="hidden max-w-[12rem] text-[0.7rem] leading-[1.25] text-[#6F746F] lg:block">
+                      <p className="hidden mt-1 text-[0.82rem] leading-[1.25] text-[#6F746F] lg:block">
                         {service.price}
                       </p>
                     </div>
@@ -187,7 +194,7 @@ export function ZlServiceExplorer({
                     }`}
                     aria-hidden="true"
                   >
-                    -&gt;
+                    →
                   </span>
                 </button>
               );
@@ -232,9 +239,9 @@ function ServiceCard({ service }: { service: ZlInteractiveService }) {
 
   // Keyboard arrow navigation across the tablist.
   const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    if (["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) {
       e.preventDefault();
-      const delta = e.key === "ArrowRight" ?1 : -1;
+      const delta = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1;
       const next = (currentIndex + delta + SERVICE_TABS.length) % SERVICE_TABS.length;
       handleTabSelect(SERVICE_TABS[next].id);
       const el = document.getElementById(`tab-${service.id}-${SERVICE_TABS[next].id}`);
@@ -250,8 +257,8 @@ function ServiceCard({ service }: { service: ZlInteractiveService }) {
     >
 
       {/* Header do card: titulo, dor principal e CTA em uma unica faixa */}
-      <div className="px-5 pt-5 md:px-6 md:pt-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <div id="service-summary" tabIndex={-1} className="clinic-service-summary">
+        <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_minmax(15rem,0.7fr)]">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <span
@@ -259,9 +266,10 @@ function ServiceCard({ service }: { service: ZlInteractiveService }) {
               >
                 {service.menuLabel}
               </span>
-              <span className="max-w-full rounded-full border border-[#D9DAD7] bg-white px-3 py-1 text-[0.68rem] uppercase leading-[1.25] tracking-[0.18em] text-[#6F746F] sm:max-w-[25rem]">
-                {service.price}
-              </span>
+              <a className="clinic-protocol-link" href={`#tab-${service.id}-protocolo`}
+                onClick={() => handleTabSelect("protocolo")}>
+                Ver protocolo <span aria-hidden="true">↓</span>
+              </a>
             </div>
 
             <h3
@@ -276,15 +284,17 @@ function ServiceCard({ service }: { service: ZlInteractiveService }) {
             </p>
           </div>
 
-          <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+          <div className="flex min-w-0 flex-col gap-2 md:items-end">
             <p className="text-[0.62rem] uppercase tracking-[0.2em] text-[#6F746F]">
               Referência
             </p>
             <p
-              className="max-w-[16rem] text-left text-[1.18rem] leading-[1.15] tracking-[-0.02em] text-[#26302B] sm:text-right"
+              className="max-w-[16rem] text-left text-[1.18rem] leading-[1.15] tracking-[-0.02em] text-[#26302B] md:text-right"
               style={{ fontFamily: "var(--font-display)", fontWeight: 500 }}
             >
-              {service.price}
+              {service.price.split(" | ").map((part) => (
+                <span key={part} className="block">{part.replaceAll("R$ ", "R$\u00a0")}</span>
+              ))}
             </p>
             <div onClick={handleCtaClick} className="pt-1">
               <ZlPrimaryLink
@@ -302,7 +312,7 @@ function ServiceCard({ service }: { service: ZlInteractiveService }) {
       </div>
 
       {/* Split 2-col: foto + tabs */}
-      <div className="mt-4 grid gap-5 px-5 pb-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-stretch md:gap-5 md:px-6 md:pb-6">
+      <div className="mt-6 grid gap-5 pb-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-stretch md:gap-5 md:px-6 md:pb-6">
         {/* Foto editorial / arte 2D */}
         <ServiceVisual service={service} />
 
@@ -311,7 +321,7 @@ function ServiceCard({ service }: { service: ZlInteractiveService }) {
           <div
             role="tablist"
             aria-label={`Detalhes de ${service.menuLabel}`}
-            className="flex flex-wrap items-center gap-1.5 rounded-[1rem] border border-[#D9DAD7] bg-[#FFFFFF] p-1"
+            className="flex flex-wrap items-center gap-1 rounded-[1rem] border border-[#D9DAD7] bg-[#FFFFFF] p-1"
           >
             {SERVICE_TABS.map((t, idx) => {
               const active = tab === t.id;
@@ -326,7 +336,7 @@ function ServiceCard({ service }: { service: ZlInteractiveService }) {
                   tabIndex={active ?0 : -1}
                   onClick={() => handleTabSelect(t.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  className={`flex-1 rounded-[0.72rem] px-3 py-2 text-[0.78rem] font-medium tracking-[0.02em] transition-all duration-200 ${
+                  className={`min-h-11 flex-1 rounded-[0.72rem] px-1 py-2 text-[0.83rem] font-medium tracking-[0.02em] transition-all duration-200 ${
                     active
                       ?"bg-white text-[#26302B] shadow-[0_8px_20px_rgba(23,79,63,0.22)] ring-1 ring-[#0F6B46]/50"
                       : "text-[#6F746F] hover:text-[#174F3F]"

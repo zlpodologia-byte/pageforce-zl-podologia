@@ -3,7 +3,6 @@
 import {
   createElement,
   useEffect,
-  useRef,
   useState,
   type CSSProperties,
   type JSX,
@@ -19,6 +18,7 @@ const REVEAL_THRESHOLD = 0.12;
 const REVEAL_ROOT_MARGIN = "0px 0px -10% 0px";
 
 interface RevealProps {
+  [key: `data-${string}`]: string | number | boolean | undefined;
   children: ReactNode;
   as?: RevealTag;
   className?: string;
@@ -44,19 +44,14 @@ export function Reveal({
   delay = 0,
   variant = "fade",
   style,
+  ...attributes
 }: RevealProps) {
   const reducedMotion = useReducedMotionPreference();
-  const elementRef = useRef<HTMLElement | null>(null);
+  const [node, setNode] = useState<HTMLElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    if (reducedMotion) {
-      setIsVisible(true);
-      return;
-    }
-
-    const node = elementRef.current;
-    if (!node || isVisible) {
+    if (reducedMotion || !node || isVisible) {
       return;
     }
 
@@ -81,11 +76,7 @@ export function Reveal({
     return () => {
       observer.disconnect();
     };
-  }, [isVisible, reducedMotion]);
-
-  const setElementRef = (node: HTMLElement | null) => {
-    elementRef.current = node;
-  };
+  }, [isVisible, reducedMotion, node]);
 
   const fadeStyle: CSSProperties = {
     ...style,
@@ -94,7 +85,7 @@ export function Reveal({
     transition: reducedMotion
       ? "none"
       : `opacity 900ms ${REVEAL_EASING} ${delay}ms, transform 900ms ${REVEAL_EASING} ${delay}ms`,
-    willChange: "opacity, transform",
+    willChange: isVisible || reducedMotion ? "auto" : "opacity, transform",
   };
 
   const lineOuterStyle: CSSProperties = {
@@ -115,12 +106,12 @@ export function Reveal({
   if (variant === "line") {
     return createElement(
       as,
-      { ref: setElementRef, className, style: lineOuterStyle },
+      { ...attributes, ref: setNode, className, style: lineOuterStyle },
       createElement("span", { style: lineInnerStyle }, children),
     );
   }
 
-  return createElement(as, { ref: setElementRef, className, style: fadeStyle }, children);
+  return createElement(as, { ...attributes, ref: setNode, className, style: fadeStyle }, children);
 }
 
 export function RevealLines({

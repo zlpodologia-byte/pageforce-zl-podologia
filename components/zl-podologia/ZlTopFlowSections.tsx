@@ -73,12 +73,12 @@ export function ZlLegitimacySection() {
                 <Reveal as="div" delay={0}>
                   <EyebrowLabel tone="accent">Clínica, endereço e horário</EyebrowLabel>
                 </Reveal>
-                <Reveal as="div" delay={70} className="mt-4 max-w-[16ch]">
+                <Reveal as="div" delay={70} className="mt-4 text-balance">
                   <DisplayHeading as="h2" size="md">
                     Atendimento com hora marcada e endereço fácil de encontrar.
                   </DisplayHeading>
                 </Reveal>
-                <Reveal as="div" delay={140} className="mt-5 max-w-[38ch]">
+                <Reveal as="div" delay={140} className="mt-5 max-w-[48ch]">
                   <BodyText as="p" size="md">
                     A ZL atende com triagem prévia pelo WhatsApp, horário
                     marcado e cuidado individual em Fortaleza.
@@ -225,7 +225,7 @@ export function ZlDecisionGuideSection({
               <EyebrowLabel tone="muted">
                 Queixas frequentes
               </EyebrowLabel>
-              <DisplayHeading as="h2" size="md" className="mt-4 max-w-[14ch]">
+              <DisplayHeading as="h2" size="md" className="mt-4 text-balance">
                 Qual destas situações se parece com o seu caso?
               </DisplayHeading>
               <BodyText as="p" size="md" className="mt-5 max-w-[42ch]">
@@ -261,7 +261,7 @@ export function ZlDecisionGuideSection({
                       </p>
                       <span className="mt-5 flex items-center justify-between gap-3 text-[0.72rem] font-medium uppercase tracking-[0.16em] text-[#0F6B46]">
                         <span>{active ?"Cuidado indicado" : "Ver indicação"}</span>
-                        <span aria-hidden="true">{"->"}</span>
+                        <span aria-hidden="true">→</span>
                       </span>
                     </button>
                   </Reveal>
@@ -276,7 +276,7 @@ export function ZlDecisionGuideSection({
                 <p className="text-[0.66rem] uppercase tracking-[0.28em] text-[#0F6B46]">
                   {zlComparePodology.eyebrow}
                 </p>
-                <DisplayHeading as="h3" size="sm" className="mt-4 max-w-[14ch]">
+                <DisplayHeading as="h3" size="sm" className="mt-4 text-balance">
                   {zlComparePodology.title}
                 </DisplayHeading>
                 <BodyText as="p" size="sm" className="mt-4 text-[0.94rem] leading-[1.68]">
