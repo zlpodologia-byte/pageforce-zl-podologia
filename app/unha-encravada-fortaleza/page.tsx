@@ -1,3 +1,4 @@
+import { fortaleza } from "@/components/zl-podologia/zlSeoLandingMeta";
 import type { Metadata } from "next";
 import { ZlIngrownServicePage } from "@/components/zl-podologia/ZlIngrownServicePage";
 import {
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
       {
         url: ZL_INGROWN_HERO_IMAGE,
         width: 1200,
-        height: 900,
+        height: 1600,
         alt: "Atendimento podológico para unha encravada na ZL Podologia Fortaleza",
       },
     ],
@@ -75,25 +76,29 @@ function buildJsonLd(): JsonLdObject {
         alternateName: "Onicocriptose",
         serviceType: "Podologia clínica",
         provider: { "@id": `${ZL_CANONICAL_URL}#business` },
-        areaServed: {
-          "@type": "City",
-          name: "Fortaleza",
-          addressRegion: "CE",
-          addressCountry: "BR",
-        },
+        areaServed: fortaleza,
+        url: ZL_INGROWN_PAGE_URL,
+        description: ZL_INGROWN_DESCRIPTION,
+        image: new URL(ZL_INGROWN_HERO_IMAGE, ZL_CANONICAL_URL).href,
         offers: [
           {
             "@type": "Offer",
             name: "Unha encravada grau 1",
-            price: 150,
-            priceCurrency: "BRL",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: 150,
+              priceCurrency: "BRL",
+            },
             url: ZL_INGROWN_PAGE_URL,
           },
           {
             "@type": "Offer",
             name: "Unha encravada graus 2 e 3",
-            price: 200,
-            priceCurrency: "BRL",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: 200,
+              priceCurrency: "BRL",
+            },
             url: ZL_INGROWN_PAGE_URL,
           },
         ],

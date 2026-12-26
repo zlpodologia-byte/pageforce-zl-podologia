@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { zlOpenHours } from "@/components/zl-podologia/zlPodologiaContent";
 
 /**
@@ -10,7 +10,7 @@ import { zlOpenHours } from "@/components/zl-podologia/zlPodologiaContent";
  * com base no horario oficial (Ter-Sex 9:00-16:00 / Sab 9:00-12:00).
  *
  * Renderiza:
- *  - Aberto: bolinha verde + "Aberto agora - fechamos as HH:MM"
+ *  - Aberto: bolinha verde + "Aberto agora - fechamos às HH:MM"
  *  - Fechado: bolinha cinza + "Atendemos [proximo dia] a partir de 09:00"
  *
  * SSR: retorna o fallback passivo ("Ter-Sex 9-16h / Sab 9-12h") ate o
@@ -44,7 +44,7 @@ function computeStatus(now: Date): Computed {
     return {
       open: true,
       label: "Aberto agora",
-      secondary: `fechamos as ${minutesToHuman(today.closeMinutes)}`,
+      secondary: `fechamos às ${minutesToHuman(today.closeMinutes)}`,
     };
   }
 
@@ -54,7 +54,7 @@ function computeStatus(now: Date): Computed {
     return {
       open: false,
       label: "Fechado agora",
-      secondary: `abrimos hoje as ${minutesToHuman(today.openMinutes)}`,
+      secondary: `abrimos hoje às ${minutesToHuman(today.openMinutes)}`,
     };
   }
 
@@ -84,6 +84,39 @@ function computeStatus(now: Date): Computed {
   };
 }
 
+const listeners = new Set<() => void>();
+let timer: number;
+const currentMinute = () => Math.floor(Date.now() / 60_000);
+
+function refreshClock() {
+  clearTimeout(timer);
+  if (document.hidden || !listeners.size) return;
+  listeners.forEach((notify) => notify());
+  timer = window.setTimeout(refreshClock, 60_000 - Date.now() % 60_000);
+}
+
+function subscribeClock(notify: () => void) {
+  listeners.add(notify);
+  if (listeners.size === 1) {
+    document.addEventListener("visibilitychange", refreshClock);
+    refreshClock();
+  }
+  return () => {
+    listeners.delete(notify);
+    if (!listeners.size) {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refreshClock);
+    }
+  };
+}
+
+function fortalezaTime(minute: number) {
+  const local = new Date(minute * 60_000).toLocaleString("sv-SE", {
+    timeZone: "America/Fortaleza",
+  });
+  return new Date(local.replace(" ", "T"));
+}
+
 export interface ZlOpenStatusProps {
   /**
    * Layout variant. `inline` e uma linha simples (usada na Faixa
@@ -106,33 +139,23 @@ export function ZlOpenStatus({
   dateOverride,
   className = "",
 }: ZlOpenStatusProps) {
-  const [hydrated, setHydrated] = useState(false);
-  const [status, setStatus] = useState<Computed | null>(null);
-
-  useEffect(() => {
-    const update = () => {
-      const local = new Date().toLocaleString("sv-SE", { timeZone: "America/Fortaleza" });
-      setStatus(computeStatus(dateOverride ?? new Date(local.replace(" ", "T"))));
-    };
-    update();
-    setHydrated(true);
-    // Re-avalia a cada 5 minutos pra pegar virada de dia / fim de expediente.
-    const id = window.setInterval(update, 5 * 60 * 1000);
-    return () => window.clearInterval(id);
-  }, [dateOverride]);
+  const minute = useSyncExternalStore(subscribeClock, currentMinute, () => null);
+  const status = dateOverride
+    ? computeStatus(dateOverride)
+    : minute === null ? null : computeStatus(fortalezaTime(minute));
 
   // Fallback SSR/no-JS: estado neutro, so mostra o horario padrao.
-  if (!hydrated || !status) {
+  if (!status) {
     return (
       <span
         className={`inline-flex items-center gap-2 ${className}`}
-        aria-label="Horario de atendimento"
+        aria-label="Horário de atendimento"
       >
         <span
           aria-hidden="true"
           className="flex h-2 w-2 shrink-0 rounded-full bg-[#0F6B46]"
         />
-        <span>Ter-Sex 9h-16h | Sab 9h-12h</span>
+        <span>Terça a sexta, 9h às 16h · Sábado, 9h às 12h</span>
       </span>
     );
   }

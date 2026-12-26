@@ -11,7 +11,7 @@ type TypographyToken = Readonly<{
 
 export const zlPalette = {
   ink: "#26302B",
-  inkMuted: "#6F746F",
+  inkMuted: "#495F55",
   accent: "#0F6B46",
   accentStrong: "#174F3F",
   paper: "#F8F7F4",

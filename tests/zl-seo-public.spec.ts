@@ -241,3 +241,22 @@ test("keeps visible FAQ copy aligned with FAQPage JSON-LD", async ({ page }) => 
     );
   }
 });
+
+test("public pages declare matching social images and one clinic address", async ({ page }) => {
+  const { default: sharp } = await import("sharp");
+  for (const path of PUBLIC_STATIC_ROUTES) {
+    await page.goto(path);
+    const meta = (name: string) => page.locator(`meta[property="${name}"]`).getAttribute("content");
+    expect(new URL((await meta("og:url"))!).pathname).toBe(path);
+    const image = new URL((await meta("og:image"))!);
+    const response = await page.request.get(image.pathname);
+    expect(response.ok(), path).toBeTruthy();
+    const { width, height } = await sharp(await response.body()).metadata();
+    expect(await meta("og:image:width")).toBe(String(width));
+    expect(await meta("og:image:height")).toBe(String(height));
+    const clinic = JSON.parse((await page.locator("#organization-jsonld").textContent())!);
+    expect(clinic.address.addressLocality).toBe("Fortaleza");
+    expect(clinic.address.streetAddress).toContain("2203");
+    expect(clinic.openingHoursSpecification).toHaveLength(5);
+  }
+});

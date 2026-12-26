@@ -76,6 +76,12 @@ export function ClinicGallery({
       <div
         className={story ? "clinic-story-rail" : "gallery-rail"}
         ref={rail}
+        tabIndex={0}
+        onKeyDown={(event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          move(event.key === "ArrowLeft" ? -1 : 1);
+        }}
         onScroll={sync}
       >
         {children}

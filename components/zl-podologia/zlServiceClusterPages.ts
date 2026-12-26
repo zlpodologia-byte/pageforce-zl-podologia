@@ -24,6 +24,7 @@ export const zlOrthonyxiaPage: ZlSeoLandingPageDefinition = {
   ctaSource: "service_orthosis_page",
   analyticsService: "ortonixia",
   heroImage: ORTHOSIS_IMAGE,
+  heroSize: { width: 1600, height: 1200 },
   heroAlt: "Aplicação de órtese para unha na ZL Podologia Fortaleza",
   prices: [
     { label: "Órtese simples", value: "R$ 60 por unha" },
@@ -126,6 +127,7 @@ export const zlPodoprofilaxiaPage: ZlSeoLandingPageDefinition = {
   ctaSource: "service_podoprofilaxia_page",
   analyticsService: "podoprofilaxia",
   heroImage: PODO_IMAGE,
+  heroSize: { width: 1536, height: 2048 },
   heroAlt: "Podoprofilaxia com motor rotativo na ZL Podologia Fortaleza",
   prices: [
     { label: "Dinheiro ou Pix", value: "R$ 100" },
@@ -233,6 +235,7 @@ export const zlDiabeticFootPage: ZlSeoLandingPageDefinition = {
   ctaSource: "service_diabetic_page",
   analyticsService: "pe_diabetico",
   heroImage: DIABETIC_IMAGE,
+  heroSize: { width: 1536, height: 2048 },
   heroAlt: "Cuidado podológico sensível para pés na ZL Podologia Fortaleza",
   prices: [
     { label: "Pé diabético", value: "R$ 120" },

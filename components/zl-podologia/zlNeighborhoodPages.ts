@@ -46,6 +46,11 @@ export const zlAldeotaPage = makeNeighborhoodPage({
       answer:
         "Procure avaliação podológica para entender unha, calosidade, atrito ou outro ponto de pressão.",
     },
+    {
+      question: "Como confirmar um horário antes de sair da Aldeota?",
+      answer:
+        "Pelo WhatsApp da ZL Podologia, (85) 99435-8505. Informe o que está incomodando e o dia de preferência. Aguarde a confirmação do horário na Parquelândia antes de sair.",
+    },
   ],
 });
 
@@ -95,6 +100,11 @@ export const zlCentroPage = makeNeighborhoodPage({
       answer:
         "Pode ajudar quando há calosidades, unhas pressionando, fissuras ou excesso de atrito.",
     },
+    {
+      question: "Quanto custa a limpeza dos pés para quem trabalha no Centro?",
+      answer:
+        "Na ZL Podologia, a podoprofilaxia custa R$ 100 no Pix ou em dinheiro e R$ 105 no cartão. O atendimento é na Parquelândia, com hora marcada.",
+    },
   ],
 });
 
@@ -142,6 +152,11 @@ export const zlCidadeDosFuncionariosPage = makeNeighborhoodPage({
       question: "Quando fazer manutenção?",
       answer:
         "Quando há unhas difíceis de cortar, calos recorrentes, pele ressecada, dor ou necessidade de prevenção.",
+    },
+    {
+      question: "Quanto custa o atendimento para idosos na ZL?",
+      answer:
+        "O valor varia de R$ 100 a R$ 180, conforme o caso. Antes de sair da Cidade dos Funcionários com seu familiar, confirme o procedimento e o horário pelo WhatsApp.",
     },
   ],
 });
@@ -191,6 +206,11 @@ export const zlMarapongaPage = makeNeighborhoodPage({
       answer:
         "Não. Pode ter relação com trauma, pressão do calçado, idade ou outras causas.",
     },
+    {
+      question: "Quanto custa uma sessão para fungos nas unhas?",
+      answer:
+        "O tratamento custa R$ 100 por unha, por sessão. O protocolo avançado custa R$ 100 por sessão. Confirme com a equipe qual opção se aplica e quantas unhas serão atendidas antes de sair da Maraponga.",
+    },
   ],
 });
 
@@ -239,6 +259,11 @@ export const zlMessejanaPage = makeNeighborhoodPage({
       question: "Devo cortar a unha encravada em casa?",
       answer:
         "Não é recomendado cortar profundamente sem avaliação, pois pode piorar dor, inflamação ou ferimentos.",
+    },
+    {
+      question: "Quanto custa cuidar de uma unha encravada na ZL?",
+      answer:
+        "O valor começa em R$ 150 para grau 1 e em R$ 200 para graus 2 e 3. A podóloga confirma o grau e o valor na avaliação presencial na Parquelândia.",
     },
   ],
 });

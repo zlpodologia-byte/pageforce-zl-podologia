@@ -3,6 +3,9 @@ import "./globals.css";
 import "./clinic.css";
 import "./editorial.css";
 import "./guide.css";
+import {
+  zlLinks, zlLocation, zlContact, zlScheduleSchema, ZL_WHATSAPP_NUMBER,
+} from "@/components/zl-podologia/zlPodologiaContent";
 import { display, sans } from "@/lib/fonts";
 import {
   DEFAULT_OG_IMAGE_PATH,
@@ -11,6 +14,35 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/site";
+
+// Keep each standalone page linked to the same physical clinic.
+const clinic = {
+  ...ORGANIZATION_JSON_LD,
+  "@type": ["Organization", "HealthAndBeautyBusiness"],
+  telephone: "+" + ZL_WHATSAPP_NUMBER,
+  email: zlContact.email,
+  hasMap: zlLinks.maps,
+  sameAs: [zlLinks.instagram, zlLinks.facebook, zlLinks.linktree],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: zlLocation.streetAddress,
+    addressLocality: "Fortaleza",
+    addressRegion: zlLocation.state,
+    addressCountry: zlLocation.country,
+    postalCode: zlLocation.zipcode,
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: zlLocation.latitude,
+    longitude: zlLocation.longitude,
+  },
+  openingHoursSpecification: zlScheduleSchema.map(({ day, open, close }) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: day,
+    opens: open,
+    closes: close,
+  })),
+};
 
 export const metadata: Metadata = {
   title: SITE_NAME,
@@ -65,7 +97,7 @@ export default function RootLayout({
           id="organization-jsonld"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(ORGANIZATION_JSON_LD),
+            __html: JSON.stringify(clinic).replace(/</g, "\\u003c"),
           }}
         />
       </body>

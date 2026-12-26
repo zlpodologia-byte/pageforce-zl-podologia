@@ -62,6 +62,7 @@ test.describe("ZL WhatsApp attribution", () => {
     });
 
     await page.addInitScript(() => {
+      localStorage.setItem("zl-cookie-consent", "accepted");
       window.dataLayer = [];
     });
 
@@ -106,7 +107,7 @@ test.describe("ZL WhatsApp attribution", () => {
             event.event === "service_select" &&
             event.service === "reflexology" &&
             event.source === "service_menu" &&
-            typeof event.session_id === "string"
+            event.page_path === "/" && !("session_id" in event)
         )
       )
       .toBe(true);

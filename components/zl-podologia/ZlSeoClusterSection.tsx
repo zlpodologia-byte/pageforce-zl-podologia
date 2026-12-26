@@ -37,6 +37,7 @@ export function ZlSeoClusterSection() {
           {zlSeoServiceLinks.map((item, index) => (
             <Reveal key={item.href} as="div" delay={80 + index * 40}>
               <Link
+                prefetch={false}
                 href={item.href}
                 className="group flex h-full flex-col gap-3 rounded-[1.25rem] border border-[#D9DAD7] bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0F6B46] hover:shadow-[0_14px_34px_rgba(15,107,70,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6B46]"
               >
@@ -79,6 +80,7 @@ export function ZlSeoClusterSection() {
             {zlSeoNeighborhoodLinks.map((item, index) => (
               <Reveal key={item.href} as="li" delay={300 + index * 40}>
                 <Link
+                  prefetch={false}
                   href={item.href}
                   className="group flex h-full flex-col gap-2 rounded-[0.85rem] border border-[#D9DAD7] bg-white px-4 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0F6B46] hover:shadow-[0_10px_24px_rgba(15,107,70,0.1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6B46]"
                 >

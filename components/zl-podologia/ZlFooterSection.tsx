@@ -188,6 +188,7 @@ export function ZlFooterSection() {
               {zlSeoServiceLinks.map((item) => (
                 <li key={item.href}>
                   <Link
+                    prefetch={false}
                     href={item.href}
                     className="text-white/80 underline-offset-[6px] transition-colors hover:text-white hover:underline"
                   >
@@ -205,6 +206,7 @@ export function ZlFooterSection() {
               {zlSeoNeighborhoodLinks.map((item) => (
                 <li key={item.href}>
                   <Link
+                    prefetch={false}
                     href={item.href}
                     className="text-white/80 underline-offset-[6px] transition-colors hover:text-white hover:underline"
                   >
@@ -223,6 +225,7 @@ export function ZlFooterSection() {
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <Link
+              prefetch={false}
               href={zlLinks.imagePolicy}
               className="text-white/70 underline-offset-4 hover:underline"
             >

@@ -127,7 +127,7 @@ function FaqSection({
     <section id="perguntas" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
       <SectionHeader
         eyebrow="Dúvidas rápidas"
-        title="FAQ"
+        title={`FAQ · ${page.neighborhoodName ?? page.h1}`}
         body="Respostas objetivas para decidir se vale chamar a ZL agora ou procurar orientação médica primeiro."
       />
       <div className="clinic-steps mt-8 grid gap-4 md:grid-cols-3">
@@ -196,6 +196,7 @@ export function ZlRelatedLinks({
       <div className="mt-5 grid gap-3 md:grid-cols-3">
         {links.map((link) => (
           <Link
+            prefetch={false}
             key={link.href}
             href={link.href}
             className="rounded-[18px] border border-[#D9DAD7] bg-white p-4 transition hover:border-[#0F6B46]"

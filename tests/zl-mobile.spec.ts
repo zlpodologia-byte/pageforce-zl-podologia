@@ -324,3 +324,38 @@ test("guides keep local navigation, booking and neighborhood directions", async 
   }
   expect(requests).toEqual([]);
 });
+
+test("counts only actual contact links and keeps map origins out of analytics", async ({ page }) => {
+  const actions: {event: string; source: string; service?: string}[] = [];
+  await page.addInitScript(() => {
+    localStorage.setItem("zl-cookie-consent", "accepted");
+    document.addEventListener("click", (event) => {
+      if ((event.target as Element).closest('a[target="_blank"]')) event.preventDefault();
+    }, true);
+  });
+  await page.route("**/api/zl-events", (route) => {
+    const body = route.request().postDataJSON();
+    if (["maps_click", "wa_click"].includes(body.event)) actions.push(body);
+    return route.fulfill({ status: 204 });
+  });
+  await page.goto("/");
+  await page.getByText(/Respondemos pessoalmente/).click();
+  await page.locator('#duvidas a[href*="/api/wa"]').click();
+  await page.locator('#fechar a[href*="/api/wa"]').click();
+  await expect.poll(() => actions.map((e) => e.source)).toEqual(["faq_wa", "cta_final"]);
+  await page.goto("/podologia-aldeota");
+  await page.locator(".guide-route a").click();
+  await expect.poll(() => actions.map((e) => e.event)).toEqual(["wa_click", "wa_click", "maps_click"]);
+  expect(actions[2].source).toBe("directions");
+  expect(JSON.stringify(actions)).not.toMatch(/origin=|destination=|phone=|text=/);
+});
+
+test("keeps clinic hours aligned with Fortaleza when a Saturday session ends", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-12T14:59:30Z") });
+  await page.goto("/");
+  const status = page.locator("#cuidado [aria-live]");
+  await expect(status).toContainText("Aberto agora");
+  await page.clock.fastForward(31_000);
+  await expect(status).toContainText("Fechado agora");
+  await expect(status).toContainText("terça");
+});

@@ -5,6 +5,12 @@ import {
   zlLocation,
 } from "@/components/zl-podologia/zlPodologiaContent";
 
+export const fortaleza = {
+  "@type": "City",
+  name: "Fortaleza",
+  containedInPlace: { "@type": "State", name: "Ceará" },
+};
+
 type JsonLdObject = Record<string, unknown>;
 
 export function createZlSeoLandingMetadata(
@@ -27,8 +33,7 @@ export function createZlSeoLandingMetadata(
       images: [
         {
           url: page.heroImage,
-          width: 1200,
-          height: 900,
+          ...page.heroSize,
           alt: page.heroAlt,
         },
       ],
@@ -78,19 +83,30 @@ export function buildZlSeoLandingJsonLd(
         alternateName: page.schema.alternateName,
         serviceType: page.schema.serviceType,
         provider: { "@id": `${ZL_CANONICAL_URL}#business` },
-        areaServed: {
-          "@type": "City",
-          name: "Fortaleza",
-          addressRegion: "CE",
-          addressCountry: "BR",
-        },
+        areaServed: page.neighborhoodName
+          ? [fortaleza, {
+              "@type": "Place",
+              name: page.neighborhoodName,
+              containedInPlace: fortaleza,
+            }]
+          : fortaleza,
+        url,
+        description: page.intro,
+        image: new URL(page.heroImage, ZL_CANONICAL_URL).href,
         offers: page.schema.offers.map((offer) => ({
           "@type": "Offer",
           name: offer.name,
           description: offer.description,
-          ...(offer.price === undefined
-            ? {}
-            : { price: offer.price, priceCurrency: "BRL" }),
+          ...(offer.maxPrice !== undefined
+            ? { priceSpecification: {
+                "@type": "PriceSpecification",
+                minPrice: offer.price,
+                maxPrice: offer.maxPrice,
+                priceCurrency: "BRL",
+              } }
+            : offer.price !== undefined
+              ? { price: offer.price, priceCurrency: "BRL" }
+              : {}),
           url,
         })),
       },

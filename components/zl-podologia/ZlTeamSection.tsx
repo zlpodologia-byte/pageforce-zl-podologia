@@ -210,7 +210,7 @@ function TeamContextRail({ items }: { items: readonly string[] }) {
       {items.map((item) => (
         <div
           key={item}
-          className="flex items-start gap-3 text-[0.82rem] leading-[1.48] text-[#6F746F]"
+          className="flex items-start gap-3 text-[0.82rem] leading-[1.48] text-[#495F55]"
         >
           <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F6B46]" />
           <p>{item}</p>

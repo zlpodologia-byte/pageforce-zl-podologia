@@ -2,10 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { zlContact, zlLinks } from "@/components/zl-podologia/zlPodologiaContent";
 
+const title = "Política de uso de imagens | ZL Podologia Fortaleza";
+const description =
+  "Política LGPD da ZL Podologia Fortaleza sobre uso de imagens de profissionais, pacientes e ambiente clínico. Remoção de imagens pelo WhatsApp ou e-mail.";
+
 export const metadata: Metadata = {
-  title: "Política de uso de imagens | ZL Podologia Fortaleza",
-  description:
-    "Política LGPD da ZL Podologia Fortaleza sobre uso de imagens de profissionais, pacientes e ambiente clínico. Remoção de imagens pelo WhatsApp ou e-mail.",
+  title,
+  description,
+  openGraph: {
+    title, description, type: "website", locale: "pt_BR",
+    url: zlLinks.imagePolicy, siteName: "ZL Podologia",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ZL Podologia" }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
   alternates: { canonical: "/politica-de-imagens" },
   robots: { index: true, follow: true },
 };
@@ -17,7 +26,7 @@ export default function ZlImagePolicyPage() {
         <nav aria-label="breadcrumb" className="mb-10 text-[0.78rem] text-[#6F746F]">
           <ol className="flex flex-wrap items-center gap-1.5">
             <li>
-              <Link
+              <Link prefetch={false}
                 href="/"
                 className="underline-offset-4 hover:underline"
               >
@@ -121,7 +130,7 @@ export default function ZlImagePolicyPage() {
         </article>
 
         <div className="mt-12 flex flex-wrap gap-3">
-          <Link
+          <Link prefetch={false}
             href="/"
             className="inline-flex items-center gap-2 rounded-full border border-[#D9DAD7] bg-white px-5 py-2.5 text-[0.82rem] font-medium text-[#26302B] hover:border-[#0F6B46]"
           >

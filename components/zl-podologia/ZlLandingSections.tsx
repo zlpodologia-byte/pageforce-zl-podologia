@@ -18,6 +18,7 @@ import { trackZlEvent } from "@/components/zl-podologia/ZlAnalytics";
 import {
   ZL_GOOGLE_RATING,
   ZL_GOOGLE_REVIEW_COUNT,
+  buildWhatsappLink,
   zlBrandSignature,
   zlConsultFlow,
   zlContact,
@@ -763,8 +764,11 @@ export function ZlFaqSection() {
             title="Dúvidas frequentes antes do agendamento."
             body="Respostas diretas sobre atendimento, valores e agendamento. Se precisar, fale com a clínica pelo WhatsApp."
           />
-          <div className="flex flex-wrap items-center gap-3 lg:justify-self-end" onClick={handleFaqWaClick}>
-            <ZlPrimaryLink href={zlLinks.whatsapp} label="Falar no WhatsApp" icon={<ZlWhatsappIcon />} />
+          <div className="flex flex-wrap items-center gap-3 lg:justify-self-end">
+            <ZlPrimaryLink
+              onClick={handleFaqWaClick}
+              href={buildWhatsappLink("Olá, quero agendar um horário na ZL Podologia em Fortaleza.", "faq_wa")}
+              label="Falar no WhatsApp" icon={<ZlWhatsappIcon />} />
             <p className="max-w-[24ch] text-[0.84rem] leading-[1.5] text-[#6F746F]">
               Respondemos pessoalmente, sem bot, no horário de atendimento.
             </p>
@@ -805,6 +809,7 @@ function FaqItem({
         onClick={() => setOpen((prev) => !prev)}
         className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
         aria-expanded={open}
+        aria-controls={`faq-answer-${index}`}
       >
         <span
           data-zl-faq-question
@@ -823,6 +828,7 @@ function FaqItem({
         </span>
       </button>
       <div
+        id={`faq-answer-${index}`}
         aria-hidden={!open}
         className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ${
           open ?"grid-rows-[1fr]" : "grid-rows-[0fr]"
@@ -905,12 +911,13 @@ export function ZlFinalCtaSection() {
             </p>
               <div className="mt-6 flex flex-wrap gap-3">
               <ZlPrimaryLink
+                onClick={() => trackZlEvent("wa_click", { source: "cta_final" })}
                 href={zlLinks.whatsappFinalCta}
                 label="Falar com a ZL pelo WhatsApp"
                 icon={<ZlWhatsappIcon />}
               />
-              <span onClick={handleMapsClick}>
-                <ZlSecondaryLink href={zlLinks.maps} label="Abrir rota no Maps" icon={<ZlPinIcon />} />
+              <span>
+                <ZlSecondaryLink onClick={handleMapsClick} href={zlLinks.maps} label="Abrir rota no Maps" icon={<ZlPinIcon />} />
               </span>
               <ZlSecondaryLink href={zlLinks.instagram} label="Seguir no Instagram" icon={<ZlInstagramIcon />} />
             </div>

@@ -31,6 +31,7 @@ export interface ZlSeoRelatedLink {
 export interface ZlSeoOffer {
   name: string;
   price?: number;
+  maxPrice?: number;
   description?: string;
 }
 
@@ -43,12 +44,14 @@ export interface ZlSeoLandingPageDefinition {
   intro: string;
   locationNote: string;
   routeHref?: string;
+  neighborhoodName?: string;
   ctaLabel: string;
   ctaMessage: string;
   ctaSource: ZlWhatsappSource;
   /** Servico no padrao do GA4 (ex: "reflexologia_podal"). Default: ctaSource. */
   analyticsService?: string;
   heroImage: string;
+  heroSize: { width: number; height: number };
   heroAlt: string;
   prices: readonly ZlSeoPriceCard[];
   primaryChecklist: ZlSeoChecklist;

@@ -629,6 +629,7 @@ export function ZlHeroJourneySection() {
                   </div>
                   <div
                     className="ml-auto inline-flex items-center gap-0.5 text-[#8EA08E]"
+                    role="img"
                     aria-label={`${t.rating} de 5 estrelas`}
                   >
                     {Array.from({ length: t.rating }).map((_, i) => (
@@ -967,8 +968,12 @@ function QuizResult({
       </div>
 
       <div className="mt-7 flex flex-wrap items-center gap-3">
-        <div onClick={() => trackZlEvent("quiz_cta_click", { recommended_service: recommendedId })}>
+        <div>
           <ZlPrimaryLink
+            onClick={() => {
+              trackZlEvent("quiz_cta_click", { recommended_service: recommendedId });
+              trackZlEvent("wa_click", { source: "quiz_result" });
+            }}
             href={href}
             label={zlQuizCopy.resultCta}
             icon={<ZlWhatsappIcon />}

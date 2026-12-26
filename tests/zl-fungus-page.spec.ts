@@ -23,7 +23,10 @@ test.describe("ZL onicomicose page", () => {
     const cta = page.locator(
       'a[href*="/api/wa"][href*="source=service_fungus_page"]',
     );
-    await expect(cta).toHaveCount(2);
+    await expect(cta).toHaveCount(3);
+    expect(await cta.evaluateAll((nodes) =>
+      nodes.map((node) => node.closest("[data-cta-placement]")?.getAttribute("data-cta-placement")),
+    )).toEqual(["hero", "guide", "faq_end"]);
 
     const canonical = page.locator(
       'link[rel="canonical"][href="https://www.zlpodologia.com.br/onicomicose-fortaleza"]',

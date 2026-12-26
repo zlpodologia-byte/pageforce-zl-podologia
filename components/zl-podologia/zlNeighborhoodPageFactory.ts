@@ -57,6 +57,7 @@ export function makeNeighborhoodPage(
     ctaLabel: "Perguntar pelo WhatsApp",
     ctaMessage: `Oi, moro ou circulo por ${input.neighborhoodName} e quero atendimento na ZL Podologia.`,
     heroImage: HERO_IMAGE,
+    heroSize: { width: 1536, height: 2048 },
     heroAlt: "Sala de atendimento da ZL Podologia na Parquelândia em Fortaleza",
     locationNote: LOCATION,
     prices: [

@@ -1,3 +1,4 @@
+import { fortaleza } from "@/components/zl-podologia/zlSeoLandingMeta";
 import type { Metadata } from "next";
 import { ZlFungusServicePage } from "@/components/zl-podologia/ZlFungusServicePage";
 import {
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
       {
         url: ZL_FUNGUS_HERO_IMAGE,
         width: 1200,
-        height: 900,
+        height: 1600,
         alt: "Atendimento para fungo na unha na ZL Podologia Fortaleza",
       },
     ],
@@ -75,12 +76,10 @@ function buildJsonLd(): JsonLdObject {
         alternateName: "Onicomicose",
         serviceType: "Podologia clínica",
         provider: { "@id": `${ZL_CANONICAL_URL}#business` },
-        areaServed: {
-          "@type": "City",
-          name: "Fortaleza",
-          addressRegion: "CE",
-          addressCountry: "BR",
-        },
+        areaServed: fortaleza,
+        url: ZL_FUNGUS_PAGE_URL,
+        description: ZL_FUNGUS_DESCRIPTION,
+        image: new URL(ZL_FUNGUS_HERO_IMAGE, ZL_CANONICAL_URL).href,
         offers: [
           {
             "@type": "Offer",

@@ -5,10 +5,11 @@ type ZlCtaLinkProps = {
   href: string;
   label: string;
   icon?: ReactNode;
+  onClick?: () => void;
   tone?: "whatsapp" | "blush" | "ghost";
 };
 
-export function ZlPrimaryLink({ href, label, icon, tone = "whatsapp" }: ZlCtaLinkProps) {
+export function ZlPrimaryLink({ href, label, icon, onClick, tone = "whatsapp" }: ZlCtaLinkProps) {
   // Mantem o enum legado, mas a semantica visual agora segue a marca ZL:
   // verde institucional, porcelana e linhas clinicas discretas.
   const toneClasses =
@@ -27,6 +28,7 @@ export function ZlPrimaryLink({ href, label, icon, tone = "whatsapp" }: ZlCtaLin
   return (
     <Link
       prefetch={false}
+      onClick={onClick}
       href={href}
       target="_blank"
       rel="noreferrer"
@@ -46,10 +48,11 @@ export function ZlPrimaryLink({ href, label, icon, tone = "whatsapp" }: ZlCtaLin
   );
 }
 
-export function ZlSecondaryLink({ href, label, icon }: ZlCtaLinkProps) {
+export function ZlSecondaryLink({ href, label, icon, onClick }: ZlCtaLinkProps) {
   return (
     <Link
       prefetch={false}
+      onClick={onClick}
       href={href}
       target="_blank"
       rel="noreferrer"

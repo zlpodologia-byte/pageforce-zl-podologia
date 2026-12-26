@@ -1,3 +1,13 @@
+/* Contrast over the pale backgrounds used in the clinic sections. */
+#biosseguranca [class*="text-[#6F746F]"],
+#valores [class*="text-[#6F746F]"] {
+  color: #495f55;
+}
+#queixas [class*="text-[#3A8C70]"] { color: #14644b }
+.clinic-gallery [tabindex]:focus-visible {
+  outline: 3px solid var(--fern);
+  outline-offset: 3px;
+}
 /* Shared editorial palette and scale. The lead image retains its own 3D scene. */
 :where(.clinic, .clinic-policy, .clinic-service, .clinic-header, footer) {
   --forest: #103e33;

@@ -19,7 +19,7 @@ const servicePages = [
     source: "service_podoprofilaxia_page",
     requiredText: [
       "Dinheiro ou Pix",
-      "R$ 105 cartão",
+      "R$ 105 no cartão",
       "corte técnico",
       "desbaste de calos e calosidades",
       "ZL Podologia fica na Parquelândia",
@@ -32,7 +32,7 @@ const servicePages = [
     requiredText: [
       "R$ 120",
       "não substitui acompanhamento médico",
-      "diabetes exige cuidado contínuo",
+      "Diabetes descompensada ou problema vascular",
       "sensibilidade",
       "ZL Podologia fica na Parquelândia",
     ],
@@ -57,7 +57,10 @@ test.describe("ZL remaining service pages", () => {
       const cta = page.locator(
         `a[href*="/api/wa"][href*="source=${pageData.source}"]`,
       );
-      await expect(cta).toHaveCount(2);
+      await expect(cta).toHaveCount(3);
+      expect(await cta.evaluateAll((nodes) =>
+        nodes.map((node) => node.closest("[data-cta-placement]")?.getAttribute("data-cta-placement")),
+      )).toEqual(["hero", "guide", "faq_end"]);
 
       const canonical = page.locator(
         `link[rel="canonical"][href="https://www.zlpodologia.com.br${pageData.path}"]`,

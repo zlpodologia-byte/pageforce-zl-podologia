@@ -47,15 +47,18 @@ test.describe("ZL neighborhood pages", () => {
 
       const body = page.locator("body");
       await expect(body).toContainText(pageData.localityText);
-      await expect(body).toContainText("ZL Podologia fica na Parquelândia");
-      await expect(body).toContainText("não temos unidade nesse bairro");
+      await expect(page.locator(".guide-note")).toContainText("O atendimento ocorre na clínica da Parquelândia");
+      await expect(page.locator(".guide-eyebrow")).toHaveText("Unidade na Parquelândia");
       await expect(body).toContainText("Av. Bezerra de Menezes, 2203");
-      await expect(body).toContainText("unha encravada");
+      await expect(page.locator('main a[href="/unha-encravada-fortaleza"]')).toBeVisible();
 
       const cta = page.locator(
         `a[href*="/api/wa"][href*="source=${pageData.source}"]`,
       );
-      await expect(cta).toHaveCount(2);
+      await expect(cta).toHaveCount(3);
+      expect(await cta.evaluateAll((nodes) =>
+        nodes.map((node) => node.closest("[data-cta-placement]")?.getAttribute("data-cta-placement")),
+      )).toEqual(["hero", "guide", "faq_end"]);
 
       const canonical = page.locator(
         `link[rel="canonical"][href="https://www.zlpodologia.com.br${pageData.path}"]`,

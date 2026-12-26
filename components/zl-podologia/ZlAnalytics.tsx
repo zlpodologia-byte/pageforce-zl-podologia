@@ -230,9 +230,15 @@ export function ZlAnalytics() {
     const onClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
       const anchor = target?.closest?.(
-        'a[href*="/api/wa"]',
+        'a[href*="/api/wa"], a[href^="https://www.google.com/maps/"]',
       ) as HTMLAnchorElement | null;
       if (!anchor || !serviceHost.contains(anchor)) return;
+
+      if (anchor.hostname === "www.google.com") {
+        const source = anchor.closest(".guide-route") ? "directions" : "hero";
+        trackZlEvent("maps_click", { source, service });
+        return;
+      }
 
       let source: string | undefined;
       try {

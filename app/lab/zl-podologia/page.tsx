@@ -40,8 +40,8 @@ export const metadata: Metadata = {
         // oficial de redes, mas o hero visual da landing principal e
         // clinico/humano.
         url: "/zl-podologia/social/edited-pro/equipe/profissional-close-autoridade-pro.jpg",
-        width: 1200,
-        height: 1256,
+        width: 1536,
+        height: 2048,
         alt: "Zucarina, podóloga da ZL Podologia Fortaleza, em atendimento clínico com jaleco, touca, máscara e luvas",
       },
     ],
@@ -55,7 +55,6 @@ export const metadata: Metadata = {
     ],
   },
   other: {
-    "theme-color": "#F8F7F4",
     "geo.region": "BR-CE",
     "geo.placename": "Fortaleza",
     "geo.position": `${zlLocation.latitude};${zlLocation.longitude}`,

@@ -27,7 +27,7 @@ const wellnessPages = [
       "R$ 100 a R$ 150",
       "Jannié",
       "ZL Podologia fica na Parquelândia",
-      "Momento Essencial",
+      "Para a massagem avulsa, confirme a composição da sessão",
     ],
   },
 ] as const;
@@ -51,7 +51,10 @@ test.describe("ZL wellness pages", () => {
       const ctas = page.locator(
         `a[href*="/api/wa"][href*="source=${pageData.source}"]`
       );
-      await expect(ctas).toHaveCount(2);
+      await expect(ctas).toHaveCount(3);
+      expect(await ctas.evaluateAll((nodes) =>
+        nodes.map((node) => node.closest("[data-cta-placement]")?.getAttribute("data-cta-placement")),
+      )).toEqual(["hero", "guide", "faq_end"]);
 
       const firstHref = await ctas.first().getAttribute("href");
       const waUrl = new URL(firstHref!, "http://127.0.0.1:3001");
@@ -148,11 +151,12 @@ test.describe("ZL wellness pages", () => {
     });
 
     // Evita navegacao externa ao clicar no CTA do hero.
-    await page.route("**/api.whatsapp.com/**", async (route) => {
-      await route.abort();
+    await page.context().route("**/api/wa?*", async (route) => {
+      await route.fulfill({ status: 204 });
     });
 
     await page.addInitScript(() => {
+      localStorage.setItem("zl-cookie-consent", "accepted");
       window.dataLayer = [];
     });
 

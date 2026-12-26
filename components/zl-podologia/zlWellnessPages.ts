@@ -40,6 +40,7 @@ export const zlReflexologyPage: ZlSeoLandingPageDefinition = {
     },
   ],
   heroImage: REFLEXOLOGY_HERO_IMAGE,
+  heroSize: { width: 1365, height: 2048 },
   heroAlt: "Sessão de reflexologia podal na ZL Podologia em Fortaleza",
   prices: [
     { label: "Reflexologia Relaxante", value: "R$ 80 a R$ 100" },
@@ -149,11 +150,13 @@ export const zlReflexologyPage: ZlSeoLandingPageDefinition = {
       {
         name: "Reflexologia Relaxante",
         price: 80,
+        maxPrice: 100,
         description: "Faixa de R$ 80 a R$ 100 conforme a sessão.",
       },
       {
         name: "Reflexologia Terapêutica",
         price: 100,
+        maxPrice: 150,
         description: "Faixa de R$ 100 a R$ 150 conforme a sessão.",
       },
     ],
@@ -188,6 +191,7 @@ export const zlFootMassagePage: ZlSeoLandingPageDefinition = {
     },
   ],
   heroImage: MASSAGE_HERO_IMAGE,
+  heroSize: { width: 1200, height: 1600 },
   heroAlt: "Massagem relaxante nos pés em sala reservada na Parquelândia",
   prices: [{ label: "Massagem relaxante nos pés", value: "R$ 100 a R$ 150" }],
   primaryChecklist: {
@@ -286,6 +290,7 @@ export const zlFootMassagePage: ZlSeoLandingPageDefinition = {
       {
         name: "Massagem relaxante nos pés",
         price: 100,
+        maxPrice: 150,
         description: "Faixa de R$ 100 a R$ 150 conforme a sessão.",
       },
     ],
