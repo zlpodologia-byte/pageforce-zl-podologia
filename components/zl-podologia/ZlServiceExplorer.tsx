@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { Reveal } from "@/components/reveal/Reveal";
+import { Reveal } from "./ClinicReveal";
 import {
   ZlPrimaryLink,
   ZlWhatsappIcon,

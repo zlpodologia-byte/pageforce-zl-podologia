@@ -1,8 +1,22 @@
 "use client";
-import { Children, useRef, useState, type ReactNode } from "react";
+import {
+  Children,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 
-export function ClinicGallery({ children }: { children: ReactNode }) {
-  const rail = useRef<HTMLDivElement>(null);
+export function ClinicGallery({
+  children,
+  storyRef,
+}: {
+  children: ReactNode;
+  storyRef?: RefObject<HTMLDivElement | null>;
+}) {
+  const ownRef = useRef<HTMLDivElement>(null);
+  const rail = storyRef ?? ownRef;
+  const story = Boolean(storyRef);
   const [index, setIndex] = useState(0);
   const count = Children.count(children);
   function move(direction: number) {
@@ -27,7 +41,11 @@ export function ClinicGallery({ children }: { children: ReactNode }) {
       );
   }
   return (
-    <div className="clinic-gallery" role="group" aria-label="Fotos do ambiente">
+    <div
+      className="clinic-gallery"
+      role="group"
+      aria-label={story ? "Etapas do cuidado" : "Fotos do ambiente"}
+    >
       <div className="gallery-controls">
         <span aria-live="polite" aria-atomic="true">
           0{index + 1} / 0{count}
@@ -43,19 +61,23 @@ export function ClinicGallery({ children }: { children: ReactNode }) {
         <button
           type="button"
           onClick={() => move(-1)}
-          aria-label="Ambiente anterior"
+          aria-label={story ? "Etapa anterior" : "Ambiente anterior"}
         >
           ←
         </button>
         <button
           type="button"
           onClick={() => move(1)}
-          aria-label="Próximo ambiente"
+          aria-label={story ? "Próxima etapa" : "Próximo ambiente"}
         >
           →
         </button>
       </div>
-      <div className="gallery-rail" ref={rail} onScroll={sync}>
+      <div
+        className={story ? "clinic-story-rail" : "gallery-rail"}
+        ref={rail}
+        onScroll={sync}
+      >
         {children}
       </div>
     </div>

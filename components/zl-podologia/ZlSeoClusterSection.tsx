@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Reveal } from "@/components/reveal/Reveal";
+import { Reveal } from "./ClinicReveal";
 import {
   zlSeoNeighborhoodLinks,
   zlSeoServiceLinks,

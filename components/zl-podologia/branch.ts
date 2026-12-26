@@ -143,7 +143,7 @@ export function grow(
       l.rotation.y = l.userData.roll + 0.23 * Math.sin(s + i * 0.7);
     });
     renderer.render(scene, camera);
-    canvas.dataset.ready = "true";
+    if (!canvas.dataset.ready) canvas.dataset.ready = "true";
   }
   function sync() {
     cancelAnimationFrame(frame);

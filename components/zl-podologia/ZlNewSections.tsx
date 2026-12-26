@@ -1,10 +1,10 @@
-﻿"use client";
+"use client";
 
 import { ClinicGallery } from "./ClinicGallery";
 import { ClinicAccent } from "./ClinicAccent";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Reveal } from "@/components/reveal/Reveal";
+import { Reveal } from "./ClinicReveal";
 import {
   ZlPrimaryLink,
   ZlSecondaryLink,
@@ -715,6 +715,7 @@ export function ZlDiagnosticQuiz() {
 
   const total = zlQuizQuestions.length;
   const isResult = step >= total;
+  const questionNumber = Math.min(step + 1, total);
 
   const handlePick = (id: keyof QuizAnswers, value: string) => {
     // Fire quiz_start the first time someone answers anything.
@@ -810,18 +811,21 @@ export function ZlDiagnosticQuiz() {
             <div ref={panel} className="overflow-hidden rounded-[calc(2rem-0.375rem)] bg-white/95 p-5 backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] md:p-7">
             {/* Progress */}
             <div className="mb-5 flex items-center gap-4">
-              <div className="flex h-1.5 flex-1 overflow-hidden rounded-full bg-[#EFEAE4]">
+              <div role="progressbar" aria-label="Pergunta atual" aria-valuemin={1}
+                aria-valuemax={total} aria-valuenow={questionNumber}
+                aria-valuetext={isResult ? "Concluído" : zlQuizCopy.progress(questionNumber, total)}
+                className="flex h-1.5 flex-1 overflow-hidden rounded-full bg-[#EFEAE4]">
                 <div
-                  className="h-full rounded-full bg-[linear-gradient(90deg,#174F3F_0%,#174F3F_100%)] transition-all duration-300"
+                  className="h-full w-full origin-left rounded-full bg-[#174F3F] transition-transform duration-300"
                   style={{
-                    width: `${Math.min(100, ((isResult ?total : step) / total) * 100)}%`,
+                    transform: `scaleX(${questionNumber / total})`,
                   }}
                 />
               </div>
               <span className="text-[0.72rem] uppercase tracking-[0.22em] text-[#0F6B46]">
                 {isResult
                   ?"Concluído"
-                  : zlQuizCopy.progress(Math.min(step + 1, total), total)}
+                  : zlQuizCopy.progress(questionNumber, total)}
               </span>
             </div>
 
@@ -870,7 +874,7 @@ function QuizStep({
               key={option.value}
               type="button"
               onClick={() => onPick(option.value)}
-              className={`group relative rounded-[1.1rem] border px-4 py-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 ${
+              className={`group relative rounded-[1.1rem] border px-4 py-3.5 text-left transition-colors duration-200 ${
                 active
                   ?"border-[#0F6B46] bg-[#EFEAE4] shadow-[0_12px_32px_rgba(23,79,63,0.22)]"
                   : "border-[#D9DAD7] bg-white hover:border-[#0F6B46]"

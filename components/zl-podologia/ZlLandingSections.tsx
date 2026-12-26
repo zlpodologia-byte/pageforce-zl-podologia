@@ -4,7 +4,7 @@ import { ClinicAccent } from "./ClinicAccent";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Reveal } from "@/components/reveal/Reveal";
+import { Reveal } from "./ClinicReveal";
 import {
   ZlInstagramIcon,
   ZlPinIcon,
@@ -1030,7 +1030,7 @@ export function ZlMobileStickyCta() {
       />
 
     <div
-      className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pb-[max(12px,env(safe-area-inset-bottom))] transition-all duration-500 [transition-timing-function:var(--ease-haptic)] md:hidden ${
+      className={`clinic-sticky pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pb-[max(12px,env(safe-area-inset-bottom))] transition-all duration-500 [transition-timing-function:var(--ease-haptic)] md:hidden ${
         visible ?"translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
       aria-hidden={!visible}
@@ -1055,7 +1055,7 @@ export function ZlMobileStickyCta() {
           className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-[#14644b] px-3 py-2.5 text-[0.78rem] font-medium text-white shadow-[0_12px_32px_rgba(18,140,126,0.32)]"
         >
           <ZlWhatsappIcon />
-          <span className="truncate">Agendar pelo WhatsApp</span>
+          <span>Agendar pelo WhatsApp</span>
         </a>
         <a
           href={zlLinks.maps}

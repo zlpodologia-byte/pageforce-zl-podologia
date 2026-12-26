@@ -202,7 +202,7 @@ test("mobile gallery keeps the three photos and quiz moves focus with each answe
 }) => {
   await page.goto("/");
   await page.getByText("Recusar", { exact: true }).click();
-  const gallery = page.locator(".clinic-gallery");
+  const gallery = page.locator("#ambiente .clinic-gallery");
   await expect(gallery.locator("figure")).toHaveCount(3);
   for (const n of [2, 3, 1]) {
     await gallery.getByRole("button", { name: "Próximo ambiente" }).click();
@@ -221,4 +221,72 @@ test("mobile gallery keeps the three photos and quiz moves focus with each answe
   await expect(quiz.locator("dd")).toHaveCount(3);
   await quiz.getByRole("button", { name: "Refazer quiz" }).click();
   await expect(quiz.locator("button[aria-pressed]").first()).toBeVisible();
+});
+
+test("narrow phones show the complete booking label and all five steps", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 690 });
+  await page.goto("/");
+  const story = page.locator("#storyteller-encravada .clinic-gallery");
+  await story.evaluate((e) =>
+    e.scrollIntoView({ block: "start", behavior: "instant" }),
+  );
+  const booking = page.locator(".clinic-sticky a").nth(1);
+  await expect(booking).toBeInViewport();
+  expect(
+    await booking.evaluate(
+      (e) =>
+        e.clientHeight >= 44 &&
+        e.scrollWidth <= e.clientWidth &&
+        e.querySelector("span")!.scrollWidth <=
+          e.querySelector("span")!.clientWidth,
+    ),
+  ).toBe(true);
+  for (const index of [2, 3, 4, 5, 1]) {
+    await story.getByRole("button", { name: "Próxima etapa" }).click();
+    await expect(story.locator("[aria-live]")).toHaveText(
+      "0" + index + " / 05",
+    );
+    await expect(story.locator("figure").nth(index - 1)).toBeInViewport({
+      ratio: 0.8,
+    });
+  }
+  await story.getByRole("button", { name: "Etapa anterior" }).click();
+  await expect(story.locator("[aria-live]")).toHaveText("05 / 05");
+  await expect(page.locator("#equipe article h3")).toHaveText([
+    "Zucarina",
+    "Jannié",
+  ]);
+  await expect(page.locator("#equipe article img")).toHaveCount(2);
+});
+
+test("clinic copy remains visible without hydration", async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 844 },
+  });
+  try {
+    await page.goto("/");
+    const titles = page.locator("main h2");
+    expect(await titles.count()).toBeGreaterThan(12);
+    expect(
+      await titles.evaluateAll((nodes) =>
+        nodes.every((node) => {
+          let el: Element | null = node;
+          while (el) {
+            if (getComputedStyle(el).opacity === "0") return false;
+            el = el.parentElement;
+          }
+          return true;
+        }),
+      ),
+    ).toBe(true);
+  } finally {
+    await page.close();
+  }
 });

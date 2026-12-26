@@ -1,8 +1,9 @@
-﻿"use client";
+"use client";
 
+import { ClinicGallery } from "./ClinicGallery";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { Reveal } from "@/components/reveal/Reveal";
+import { Reveal } from "./ClinicReveal";
 import { ZlPrimaryLink, ZlWhatsappIcon } from "@/components/zl-podologia/ZlCtaLink";
 import { trackZlEvent } from "@/components/zl-podologia/ZlAnalytics";
 import { buildWhatsappLink } from "@/components/zl-podologia/zlPodologiaContent";
@@ -153,10 +154,7 @@ export function ZlIngrownStoryteller() {
         </div>
 
         {/* Horizontal scroll carousel. */}
-        <div
-          ref={trackRef}
-          className="mt-8 -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 scroll-smooth [scrollbar-width:thin] md:gap-5 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0"
-        >
+        <ClinicGallery storyRef={trackRef}>
           {SLIDES.map((slide, idx) => (
             <Reveal
               key={slide.src}
@@ -164,7 +162,7 @@ export function ZlIngrownStoryteller() {
               delay={idx * 70}
               data-storyteller-card=""
               data-index={idx}
-              className="group relative w-[82%] shrink-0 snap-center transition-transform duration-500 [transition-timing-function:var(--ease-haptic)] hover:-translate-y-1 sm:w-[55%] lg:w-auto"
+              className="group relative min-w-0"
             >
               <div className="relative overflow-hidden rounded-xl bg-white aspect-[4/5] w-full">
                 <Image
@@ -199,7 +197,7 @@ export function ZlIngrownStoryteller() {
               </figcaption>
             </Reveal>
           ))}
-        </div>
+        </ClinicGallery>
 
           {/* Âncora explicativa + CTA. */}
         <Reveal

@@ -1,8 +1,8 @@
-﻿"use client";
+"use client";
 
 import { ClinicAccent } from "./ClinicAccent";
 import Image from "next/image";
-import { Reveal } from "@/components/reveal/Reveal";
+import { Reveal } from "./ClinicReveal";
 import { ZlCaseArtwork } from "@/components/zl-podologia/ZlClinicIllustrations";
 import {
   zlIllustratedCases,

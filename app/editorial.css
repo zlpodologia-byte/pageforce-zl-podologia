@@ -814,39 +814,6 @@ footer [data-zl-seo-footer-links] a {
     border-radius: 43vw 43vw 12px 12px;
     aspect-ratio: 1/1.1;
   }
-  .gallery-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 16px;
-  }
-  .gallery-controls span {
-    font: italic 20px var(--font-display);
-  }
-  .gallery-controls > div {
-    height: 2px;
-    flex: 1;
-    background: var(--hairline);
-    margin: 0 12px;
-  }
-  .gallery-controls i {
-    display: block;
-    background: var(--brass);
-    height: 100%;
-    transition: transform 0.45s var(--soft-ease);
-  }
-  .gallery-controls button {
-    border-radius: 50%;
-    border: 1px solid #829c90;
-    color: var(--forest);
-    font-size: 21px;
-    width: 46px;
-    height: 46px;
-  }
-  .gallery-controls button:active {
-    background: var(--forest);
-    color: white;
-  }
   #avaliacoes .clinic-reviews article > div {
     padding: 22px;
   }
@@ -1021,17 +988,6 @@ footer [data-zl-seo-footer-links] a {
 #storyteller-encravada > .container-x > .py-8 {
   padding-block: 0;
 }
-#equipe article .zl-integrated-photo .absolute.top-4 {
-  top: 42px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: 84%;
-  line-height: 1.4;
-  text-align: center;
-  border-radius: 99px;
-  letter-spacing: 0.1em;
-}
 #quiz .clinic-quiz-panel h3 {
   scroll-margin-top: 88px;
 }
@@ -1079,10 +1035,6 @@ footer [data-zl-seo-footer-links] a {
   }
 }
 @media (max-width: 760px) {
-  #ambiente .gallery-rail figure {
-    opacity: 1 !important;
-    transform: none !important;
-  }
   #quiz .clinic-quiz-panel button[aria-pressed] {
     display: flex;
     align-items: center;
@@ -1145,5 +1097,546 @@ footer [data-zl-seo-footer-links] a {
   }
   #ambiente .gallery-rail .zl-integrated-photo {
     aspect-ratio: 1 / 1.04;
+  }
+}
+
+@media (max-width: 1023px) {
+  :is(#ambiente, #storyteller-encravada) .gallery-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  :is(#ambiente, #storyteller-encravada) .gallery-controls span {
+    font: italic 20px var(--font-display);
+  }
+  :is(#ambiente, #storyteller-encravada) .gallery-controls > div {
+    height: 2px;
+    flex: 1;
+    background: var(--hairline);
+    margin: 0 12px;
+  }
+  :is(#ambiente, #storyteller-encravada) .gallery-controls i {
+    display: block;
+    background: var(--brass);
+    height: 100%;
+    transition: transform 0.45s var(--soft-ease);
+  }
+  :is(#ambiente, #storyteller-encravada) .gallery-controls button {
+    border-radius: 50%;
+    border: 1px solid #829c90;
+    color: var(--forest);
+    font-size: 21px;
+    width: 46px;
+    height: 46px;
+  }
+  :is(#ambiente, #storyteller-encravada) .gallery-controls button:active {
+    background: var(--forest);
+    color: white;
+  }
+}
+@media (min-width: 761px) {
+  #ambiente .gallery-controls {
+    display: none;
+  }
+}
+/* Make the horizontal clinical series accessible by tap as well as swipe. */
+.clinic-story-rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+}
+#storyteller-encravada .clinic-story-rail figure > div:first-child {
+  padding-top: 42px;
+  aspect-ratio: auto;
+  background: #fff;
+}
+#storyteller-encravada .clinic-story-rail figure > div:first-child::after {
+  content: "";
+  display: block;
+  aspect-ratio: 1;
+}
+#storyteller-encravada .clinic-story-rail figure img {
+  inset: 42px 0 0 !important;
+  height: calc(100% - 42px) !important;
+}
+#storyteller-encravada .clinic-story-rail figure span {
+  background: none;
+  box-shadow: none;
+  color: var(--fern);
+  padding: 0;
+  top: 13px;
+  font-size: 11px;
+}
+#storyteller-encravada .clinic-story-rail figure span:first-of-type {
+  top: 6px;
+  color: #966e35;
+  font-size: 24px;
+  filter: none;
+}
+#storyteller-encravada .clinic-story-rail figcaption {
+  padding: 14px 2px;
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.35;
+}
+#equipe .clinic-profile-label {
+  width: fit-content;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  background: var(--forest);
+  color: var(--ivory);
+  font-size: 11px;
+  border-radius: 32px;
+  letter-spacing: 0.08em;
+}
+#equipe article .italic {
+  font-size: 20px;
+  color: var(--fern);
+  line-height: 1.35;
+}
+#equipe article .italic + p,
+#equipe article .border-l p.flex {
+  font-size: 15px;
+}
+#equipe article .zl-integrated-photo .bottom-0 {
+  background: linear-gradient(transparent, #062b22ca);
+  padding-top: 58px;
+}
+#equipe article .zl-integrated-photo .bottom-0 p:last-child {
+  font-size: 15px;
+}
+#equipe article .zl-integrated-photo .bottom-0 .uppercase {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+#equipe article .zl-integrated-photo .bottom-0 h3 {
+  font-size: clamp(36px, 3vw, 52px);
+}
+#queixas [data-zl-system="display-heading"] {
+  margin-block: 14px !important;
+}
+#visita h2[data-zl-system],
+#queixas h2[data-zl-system] {
+  font-size: clamp(33px, min(9.4vw, 4vw + 20px), 58px) !important;
+  color: var(--forest) !important;
+  line-height: 1.06 !important;
+}
+#duvidas [data-zl-faq-item] button {
+  min-height: 72px;
+}
+#duvidas [data-zl-faq-answer] {
+  text-wrap: pretty;
+}
+#duvidas [data-zl-faq-item] button[aria-expanded="true"] {
+  padding-bottom: 12px;
+}
+#servicos [role="tablist"] {
+  padding: 5px;
+  border-radius: 18px;
+}
+#servicos [role="tab"] {
+  min-width: 0;
+  text-wrap: balance;
+  line-height: 1.25;
+}
+#servicos .clinic-service-picker button[aria-pressed="true"] p:first-child {
+  color: var(--ivory);
+}
+.clinic-sticky a:nth-child(2) {
+  min-height: 44px;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+.clinic-sticky a svg {
+  flex: none;
+}
+.clinic-sticky > div {
+  box-shadow: 0 4px 24px #092d2429;
+}
+.clinic-portrait {
+  touch-action: pan-y pinch-zoom;
+}
+.clinic-portrait button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.clinic-portrait figcaption {
+  background: linear-gradient(transparent, #062b22d9);
+}
+.clinic main :is(a, button, summary):focus-visible {
+  scroll-margin-block: 16px 90px;
+}
+.clinic-shortcuts > nav:first-child a:focus-visible {
+  outline-offset: -4px;
+}
+.clinic main h2 {
+  overflow-wrap: break-word;
+}
+.clinic .clinic-prices dl dd {
+  text-wrap: balance;
+}
+#valores article li .rounded-full {
+  line-height: 1.35;
+}
+#casos article h3 {
+  line-height: 1.2;
+}
+footer [data-zl-seo-footer-links] li + li {
+  border-top: 1px solid #ffffff1a;
+}
+footer [data-zl-seo-footer-links] a {
+  min-height: 46px;
+  font-size: 15px;
+}
+footer [data-zl-seo-footer-links] ul {
+  gap: 0;
+}
+@media (max-width: 1023px) {
+  .clinic-story-rail {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .clinic-story-rail figure {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+  #storyteller-encravada .clinic-gallery {
+    max-width: 500px;
+    margin-inline: auto;
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .clinic-intro h1 {
+    font-size: 5.65vw;
+  }
+  .clinic-hero .clinic-actions {
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 22px 0;
+  }
+  .clinic-actions .clinic-text {
+    white-space: nowrap;
+    font-size: 15px;
+    gap: 5px;
+  }
+  .clinic-actions .clinic-book {
+    font-size: 14px;
+    padding-inline: 14px;
+    gap: 7px;
+    min-height: 50px;
+  }
+  .clinic-intro .clinic-stars {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .clinic-intro .clinic-stars span {
+    font-size: 15px;
+  }
+  .clinic-art .clinic-portrait {
+    height: 50vw;
+  }
+  .clinic-portrait figcaption {
+    padding: 62px 18px 18px;
+    gap: 7px;
+    font-size: 13px;
+  }
+  .clinic-portrait strong {
+    font-size: 23px;
+  }
+  #precos h2,
+  #cuidado h2 {
+    font-size: 4.7vw;
+  }
+  .gallery-rail {
+    gap: 14px;
+  }
+  .gallery-rail figcaption {
+    padding: 60px 16px 20px;
+  }
+  .gallery-rail figcaption span:first-child {
+    font-size: 20px;
+  }
+  #fechar .clinic-contact .grid {
+    gap: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .clinic main .clinic-block {
+    padding-top: 44px;
+  }
+  #cuidado > div:first-child {
+    gap: 18px;
+  }
+  #cuidado blockquote {
+    font-size: 23px;
+  }
+  #visita h2[data-zl-system],
+  #queixas h2[data-zl-system] {
+    font-size: clamp(32px, 9.4vw, 44px) !important;
+  }
+  #servicos .container-x > div > div:first-child {
+    gap: 16px;
+  }
+  #servicos .container-x > div > div:first-child p {
+    max-width: none;
+  }
+  #servicos .container-x > div > div:first-child > p {
+    font-size: 15px;
+  }
+  #servicos .clinic-service-picker button {
+    min-height: 78px;
+  }
+  #servicos .clinic-service-picker button p:first-child {
+    line-height: 1.3;
+  }
+  #servicos .clinic-service-picker button > div {
+    gap: 7px;
+  }
+  #servicos .clinic-service-picker button > div > span {
+    width: 30px;
+    height: 30px;
+  }
+  #equipe .container-x .grid:has(> article) {
+    gap: 36px;
+  }
+  #equipe article .zl-integrated-photo {
+    min-height: 0;
+    aspect-ratio: 4/5;
+    border-radius: 45% 45% 12px 12px;
+  }
+  #equipe article .zl-integrated-photo img {
+    object-position: 50% 10%;
+  }
+  #equipe .container-x > div > div:first-child {
+    gap: 16px;
+  }
+  #equipe .container-x > div > div:first-child p:not(.uppercase) {
+    font-size: 16px;
+    max-width: none;
+  }
+  #equipe article .border-l {
+    border-color: #a17a3c;
+  }
+  #biosseguranca article > span {
+    margin-top: 0;
+  }
+  #biosseguranca article h3 {
+    line-height: 1.1;
+  }
+  #casos article > div:first-child {
+    flex-wrap: wrap;
+  }
+  #valores article:has(ul) {
+    padding: 20px 18px;
+    border-radius: 10px 32px 10px 10px;
+  }
+  #valores article li {
+    padding-block: 12px;
+  }
+  #valores article li .rounded-full {
+    padding-block: 6px;
+  }
+  #cuidados-podologicos-fortaleza a h3 {
+    font-size: 24px;
+  }
+  #cuidados-podologicos-fortaleza a {
+    gap: 10px;
+  }
+  #duvidas [data-zl-faq-item] button {
+    gap: 14px;
+  }
+  #duvidas [data-zl-faq-question] {
+    font-size: 22px;
+  }
+  #quiz .clinic-quiz-panel button[aria-pressed] {
+    min-height: 58px;
+  }
+  #fechar .clinic-contact a.group {
+    min-height: 50px;
+    text-wrap: balance;
+    padding: 10px 14px;
+  }
+  #creditos > div > div > div:last-child {
+    width: 100%;
+  }
+  #creditos a {
+    flex: 1;
+    text-align: center;
+    padding-inline: 10px;
+    text-wrap: balance;
+  }
+  .clinic-ribbon .clinic-width {
+    gap: 14px;
+  }
+  .clinic-ribbon .clinic-width > div {
+    align-items: start;
+  }
+  .clinic-ribbon .clinic-width > div > svg {
+    margin-top: 2px;
+  }
+  .clinic-ribbon a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+@media (max-width: 370px) {
+  .clinic-sticky > div {
+    gap: 4px;
+    margin-inline: 8px;
+    width: calc(100% - 16px);
+    padding: 5px;
+  }
+  .clinic-sticky a:nth-child(2) {
+    gap: 4px;
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  .clinic-intro .clinic-actions {
+    gap: 8px;
+  }
+  .clinic-intro .clinic-book {
+    padding-inline: 10px;
+  }
+  .clinic-intro h1 {
+    font-size: 11.6vw;
+  }
+  .clinic-portrait figcaption {
+    padding-inline: 14px;
+    font-size: 12px;
+  }
+  .clinic-portrait button {
+    width: 44px;
+    flex-shrink: 0;
+  }
+  #avaliacoes article > div > div.flex {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+  #avaliacoes article > div > div.flex > span {
+    grid-row: span 2;
+  }
+  #avaliacoes article > div > div.flex > .ml-auto {
+    grid-column: 2;
+  }
+  #avaliacoes .clinic-reviews article > div {
+    padding: 19px;
+  }
+  .clinic-shortcuts > nav:first-child a {
+    padding-inline: 10px;
+  }
+  #fechar .clinic-contact a.group {
+    gap: 6px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .clinic [data-clinic-enter] {
+    animation: zl-arrive 480ms var(--soft-ease) var(--enter-delay) backwards;
+  }
+  .clinic [data-clinic-enter]:focus-within {
+    animation: none;
+  }
+  .clinic .clinic-story-rail figure,
+  .clinic .gallery-rail figure {
+    animation: none;
+  }
+  .clinic-portrait [aria-live] strong {
+    animation: zl-arrive 0.4s var(--soft-ease);
+  }
+  #duvidas [aria-expanded] span[aria-hidden="true"] {
+    transition:
+      color 0.25s,
+      background 0.25s;
+  }
+  #duvidas [aria-expanded="true"] span[aria-hidden="true"] {
+    rotate: 180deg;
+    transition: rotate 0.35s var(--soft-ease);
+  }
+  #duvidas [aria-hidden="false"] [data-zl-faq-answer] p {
+    animation: zl-arrive 0.32s var(--soft-ease);
+  }
+  .clinic :is(.clinic-story-rail, .gallery-rail) {
+    scroll-behavior: smooth;
+  }
+  @supports (animation-timeline: view(inline)) {
+    @media (max-width: 760px) {
+      .clinic :is(.clinic-story-rail, .gallery-rail) figure > div:first-child {
+        animation: zl-snap linear both;
+        animation-timeline: view(inline);
+      }
+    }
+  }
+}
+@keyframes zl-arrive {
+  from {
+    opacity: 0.48;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes zl-snap {
+  0%,
+  100% {
+    opacity: 0.72;
+    scale: 0.975;
+  }
+  45%,
+  55% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.clinic-portrait img.portrait-loading {
+  visibility: hidden;
+  animation: none;
+}
+#servicos .clinic-service-summary .clinic-protocol-link {
+  width: auto;
+  margin: 0;
+  padding-inline: 0;
+}
+#servicos .clinic-service-summary .flex:has(> .clinic-protocol-link) {
+  justify-content: space-between;
+  gap: 4px;
+}
+@media (max-width: 760px) {
+  #servicos .clinic-service-summary .flex:has(> .clinic-protocol-link) > span {
+    letter-spacing: 0.1em;
+    font-size: 11px;
+    padding-inline: 9px;
+    background: var(--moss);
+  }
+  #servicos .clinic-service-summary h3 {
+    margin-top: 8px;
+  }
+  #servicos .clinic-service-summary .clinic-protocol-link {
+    font-size: 14px;
+  }
+  #storyteller-encravada .gallery-controls {
+    margin: 0 0 14px;
+  }
+  .clinic-sticky {
+    transition-property: opacity, translate, transform;
+    transition-duration: 300ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .clinic .clinic-portrait img.portrait-current {
+    animation: zl-portrait 0.44s var(--soft-ease) both;
+  }
+  #servicos [role="tablist"] button {
+    transition:
+      color 0.2s,
+      background-color 0.25s;
   }
 }

@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useState } from "react";
-import { Reveal } from "@/components/reveal/Reveal";
+import { useCallback, useRef, useState } from "react";
+import { Reveal } from "./ClinicReveal";
 import {
   ZlAnalytics,
   trackZlEvent,
@@ -78,22 +78,65 @@ const photos = [
 
 function Portrait() {
   const [index, change] = useState(0);
-  const photo = photos[index];
+  const [shown, setShown] = useState(0);
+  const photo = photos[shown];
+  const start = useRef<{ x: number; y: number } | null>(null);
+  function advance(delta: number) {
+    change((current) => (current + delta + photos.length) % photos.length);
+  }
   return (
-    <figure className="clinic-portrait" aria-label="Conheça a clínica">
-      <Image
-        key={photo.src}
-        src={photo.src}
-        alt={photo.alt}
-        fill
-        loading="eager"
-        fetchPriority={index === 0 ? "high" : "auto"}
-        quality={78}
-        sizes="(max-width: 760px) 100vw, (max-width: 1500px) 50vw, 720px"
-      />
+    <figure
+      className="clinic-portrait"
+      aria-label="Conheça a clínica"
+      onTouchStart={(event) => {
+        const point = event.touches[0];
+        start.current =
+          event.touches.length === 1 &&
+          !(event.target as Element).closest("button")
+            ? { x: point.clientX, y: point.clientY }
+            : null;
+      }}
+      onTouchCancel={() => {
+        start.current = null;
+      }}
+      onTouchEnd={(event) => {
+        const origin = start.current;
+        start.current = null;
+        if (!origin) return;
+        const point = event.changedTouches[0];
+        const dx = point.clientX - origin.x;
+        if (
+          Math.abs(dx) > 44 &&
+          Math.abs(dx) > Math.abs(point.clientY - origin.y) * 1.6
+        )
+          advance(dx < 0 ? 1 : -1);
+      }}
+    >
+      {photos.map((item, i) => {
+        if (i !== index && i !== shown) return null;
+        return (
+          <Image
+            key={item.src}
+            src={item.src}
+            alt={i === shown ? item.alt : ""}
+            fill
+            loading="eager"
+            fetchPriority={i === 0 ? "high" : "auto"}
+            quality={78}
+            sizes="(max-width: 760px) 100vw, (max-width: 1500px) 50vw, 720px"
+            className={i === shown ? "portrait-current" : "portrait-loading"}
+            onLoad={() => {
+              if (index === i) setShown(i);
+            }}
+            onError={() => {
+              if (index === i) change(shown);
+            }}
+          />
+        );
+      })}
       <figcaption>
         <span aria-live="polite">
-          <strong>{photo.title}</strong>
+          <strong key={photo.title}>{photo.title}</strong>
           {photo.note}
         </span>
         {[-1, 1].map((delta) => (
@@ -101,9 +144,7 @@ function Portrait() {
             type="button"
             key={delta}
             aria-label={delta < 0 ? "Foto anterior" : "Próxima foto"}
-            onClick={() =>
-              change((index + delta + photos.length) % photos.length)
-            }
+            onClick={() => advance(delta)}
           >
             <svg
               width="20"
@@ -441,7 +482,8 @@ export function ZlPodologiaLanding() {
 function ZlProjectCredits() {
   return (
     <section
-      id="creditos" aria-labelledby="zl-project-credits-title"
+      id="creditos"
+      aria-labelledby="zl-project-credits-title"
       className="border-t border-[#D9DAD7] bg-[#EFEAE4] px-5 py-8 sm:px-8 sm:py-9 lg:px-14 lg:py-10"
     >
       <div className="mx-auto max-w-[1180px]">
